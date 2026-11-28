@@ -6,11 +6,7 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Headless suite run, started by a trigger file in the config folder (Tools\Run-CombatTest.ps1
-    /// writes it into a throwaway -savedatafolder): opens a quick-test map, runs every check, writes
-    /// the report and quits.
-    /// </summary>
+    /// <summary>Headless suite run, started by a trigger file in the config folder: opens a quick-test map, runs every check, writes the report and quits.</summary>
     public static class AutoTest
     {
         public const string TriggerFileName = "vco_autotest.trigger";
@@ -28,7 +24,6 @@ namespace VanillaCombatOverhaul
 
         public static bool Requested => requested;
 
-        /// <summary>The seed in the trigger file, or 0.</summary>
         public static int Seed => seed;
 
         private static bool ReadRequested()
@@ -56,7 +51,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Takes the game from the main menu into a throwaway map, once.</summary>
         public static void BeginIfRequested()
         {
             if (started || !Requested)
@@ -94,7 +88,6 @@ namespace VanillaCombatOverhaul
             "GeneratingMap", false, GameAndMapInitExceptionHandlers.ErrorWhileGeneratingMap);
         }
 
-        /// <summary>Runs the suite, writes the report, and shuts the game down.</summary>
         public static void RunAndExit(Map map)
         {
             if (finished)
@@ -115,7 +108,6 @@ namespace VanillaCombatOverhaul
 
             try
             {
-                // Taken before any arena runs.
                 var fingerprint = Fingerprint(map);
                 // Generated maps can put walls, rock or water where the arenas spawn pawns.
                 var cleared = TestArenaUtility.PrepareArena(map);
@@ -192,7 +184,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>The world, map and clock the run actually got, for comparing two reports.</summary>
         private static string Fingerprint(Map map)
         {
             try

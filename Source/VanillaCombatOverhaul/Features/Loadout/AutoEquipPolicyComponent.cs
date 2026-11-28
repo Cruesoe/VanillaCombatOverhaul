@@ -5,7 +5,7 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>The colony's loadouts and manually locked weapons. Class name kept for save compatibility.</summary>
+    /// <summary>Class name kept for save compatibility.</summary>
     public sealed class AutoEquipPolicyComponent : GameComponent
     {
         private List<LoadoutPolicy> loadouts = new List<LoadoutPolicy>();
@@ -58,7 +58,6 @@ namespace VanillaCombatOverhaul
             SeedStock(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists);
         }
 
-        /// <summary>Gives each loadout without stock the carry settings of a colonist using it, or defaults.</summary>
         internal void SeedStock(IEnumerable<Pawn> colonists)
         {
             foreach (var loadout in loadouts)
@@ -79,8 +78,6 @@ namespace VanillaCombatOverhaul
                 loadout.stock = LoadoutStockUtility.StockFromPawn(source);
             }
         }
-
-        // ------------------------------------------------------------ database
 
         public LoadoutPolicy DefaultLoadout()
         {
@@ -143,7 +140,6 @@ namespace VanillaCombatOverhaul
             melee.weaponFilter = LoadoutUtility.NewWeaponFilter(ranged: false, melee: true);
         }
 
-        /// <summary>Turns each apparel policy's old weapon filter into a loadout and assigns it.</summary>
         internal void MigrateLegacyPolicies(List<AutoEquipPolicyRecord> legacy, IEnumerable<Pawn> pawns)
         {
             var byApparelPolicy = new Dictionary<int, LoadoutPolicy>();
@@ -169,8 +165,6 @@ namespace VanillaCombatOverhaul
             }
             Log.Message($"[VCO] Moved {byApparelPolicy.Count} weapon policies from apparel policies to loadouts.");
         }
-
-        // ------------------------------------------------------------ forced weapons
 
         public void ForceWeapon(Pawn pawn, Thing weapon)
         {

@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Body part groups marking which side of a target an attack can reach.</summary>
     [DefOf]
     public static class VCO_BodyPartGroupDefOf
     {

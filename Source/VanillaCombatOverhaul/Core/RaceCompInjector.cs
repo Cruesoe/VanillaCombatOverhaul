@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Adds the mod's pawn comps to every humanlike and tool-using race in one pass over the defs.</summary>
     [StaticConstructorOnStartup]
     public static class RaceCompInjector
     {

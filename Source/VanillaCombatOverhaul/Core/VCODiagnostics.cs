@@ -5,10 +5,7 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Counters and sampled values for how often each mechanic fires, recorded only with verbose
-    /// logging on (the test suite turns it on). Dumped on an interval or from the debug actions.
-    /// </summary>
+    /// <summary>Records only while verbose logging is on.</summary>
     public static class VCODiagnostics
     {
         private static readonly Dictionary<string, long> Counters = new Dictionary<string, long>();
@@ -24,21 +21,18 @@ namespace VanillaCombatOverhaul
             public double Average => Count > 0 ? Total / Count : 0d;
         }
 
-        /// <summary>Raw counter values, for the test harness to assert against.</summary>
         public static Dictionary<string, long> SnapshotCounters() =>
             new Dictionary<string, long>(Counters);
 
-        /// <summary>Raw sampled readings, for the test harness to assert against.</summary>
         public static Dictionary<string, Reading> SnapshotReadings() =>
             new Dictionary<string, Reading>(Samples);
 
-        /// <summary>Cheap gate so instrumentation costs nothing when switched off.</summary>
         public static bool Enabled => VCOMod.Settings?.verboseLogging ?? false;
 
-        /// <summary>Limits pawn-attributed events to the pawns under test; null records everything.</summary>
+        /// <summary>Pawns under test; null records everything.</summary>
         public static System.Func<Pawn, bool> SubjectFilter;
 
-        /// <summary>Test hook called with the parry formula's inputs at each roll; null in normal play.</summary>
+        /// <summary>Test hook for the parry formula's inputs; null in normal play.</summary>
         public static System.Action<Pawn, Pawn, float> ParryChanceProbe;
 
         public static void ProbeParryChance(Pawn defender, Pawn attacker, float directionFactor)
@@ -50,7 +44,6 @@ namespace VanillaCombatOverhaul
         private static bool Accepts(Pawn subject) =>
             SubjectFilter == null || subject == null || SubjectFilter(subject);
 
-        /// <summary>Counts an event attributed to a specific pawn, honoring the subject filter.</summary>
         public static void CountFor(Pawn subject, string key, long amount = 1)
         {
             if (!Enabled || !Accepts(subject))
@@ -60,7 +53,6 @@ namespace VanillaCombatOverhaul
             Count(key, amount);
         }
 
-        /// <summary>Samples a value attributed to a specific pawn, honoring the subject filter.</summary>
         public static void SampleFor(Pawn subject, string key, float value)
         {
             if (!Enabled || !Accepts(subject))
@@ -70,7 +62,7 @@ namespace VanillaCombatOverhaul
             Sample(key, value);
         }
 
-        /// <summary>Counter keys for each enum value (e.g. "parry.facing.Front"), indexed by the value, so hot paths avoid string building.</summary>
+        /// <summary>Counter keys per enum value, indexed by the value, so hot paths avoid string building.</summary>
         public static string[] KeyTable<TEnum>(string prefix) where TEnum : struct
         {
             var values = (TEnum[])System.Enum.GetValues(typeof(TEnum));
@@ -98,7 +90,6 @@ namespace VanillaCombatOverhaul
             Counters[key] = current + amount;
         }
 
-        /// <summary>Records a value so we can report its average and range, e.g. rolled parry chance.</summary>
         public static void Sample(string key, float value)
         {
             if (!Enabled)
@@ -133,7 +124,6 @@ namespace VanillaCombatOverhaul
             Samples.Clear();
         }
 
-        /// <summary>Ordered key/value pairs for the report.</summary>
         private static IEnumerable<KeyValuePair<string, string>> Lines()
         {
             foreach (var kv in Counters.OrderBy(k => k.Key))
@@ -166,7 +156,6 @@ namespace VanillaCombatOverhaul
                 sb.AppendLine("    " + line.Key.PadRight(width) + "  " + line.Value);
             }
 
-            // Derived rates.
             var attempts = Get("parry.attempt");
             if (attempts > 0)
             {

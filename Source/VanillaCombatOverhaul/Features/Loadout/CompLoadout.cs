@@ -11,7 +11,6 @@ namespace VanillaCombatOverhaul
         public CompProperties_Loadout() => compClass = typeof(CompLoadout);
     }
 
-    /// <summary>A pawn's assigned loadout, its carry settings, and the swap between its primary and a carried melee sidearm.</summary>
     public class CompLoadout : ThingComp
     {
         public const int CheckIntervalTicks = 30;
@@ -28,7 +27,6 @@ namespace VanillaCombatOverhaul
 
         public Pawn Pawn => parent as Pawn;
 
-        /// <summary>The assigned loadout, falling back to the default one.</summary>
         public LoadoutPolicy Loadout
         {
             get => loadout ??= AutoEquipPolicyComponent.Current?.DefaultLoadout();
@@ -37,7 +35,6 @@ namespace VanillaCombatOverhaul
 
         public bool HasAssignedLoadout(LoadoutPolicy policy) => loadout == policy;
 
-        /// <summary>Drops references to a deleted loadout.</summary>
         public void Notify_LoadoutDeleted(LoadoutPolicy policy)
         {
             if (loadout == policy)
@@ -50,10 +47,9 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>The primary weapon moved to inventory while the sidearm is in hand.</summary>
         public ThingWithComps SwappedPrimary => swappedPrimary;
 
-        /// <summary>The sidearm the player chose for this pawn, kept over any better one.</summary>
+        /// <summary>The sidearm the player chose, kept over any better one.</summary>
         public ThingWithComps LockedSidearm
         {
             get
@@ -67,10 +63,7 @@ namespace VanillaCombatOverhaul
             set => lockedSidearm = value;
         }
 
-        /// <summary>
-        /// False once the weapon is destroyed, wielded or carried by another pawn (outside a shared caravan),
-        /// or held off-map by something other than a pawn, such as a trader's stock.
-        /// </summary>
+        /// <summary>False once the weapon is destroyed, wielded or carried by another pawn (outside a shared caravan), or held off-map by something other than a pawn.</summary>
         private bool LockStillHolds(ThingWithComps weapon)
         {
             if (weapon.Destroyed)
@@ -192,7 +185,6 @@ namespace VanillaCombatOverhaul
             return job == JobDefOf.AttackMelee || job == JobDefOf.AttackStatic || job == JobDefOf.Wait_Combat;
         }
 
-        /// <summary>Manual switch between the primary and the carried sidearm.</summary>
         public void ToggleSidearm()
         {
             var pawn = Pawn;

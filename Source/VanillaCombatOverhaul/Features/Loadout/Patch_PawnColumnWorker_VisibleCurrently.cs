@@ -5,7 +5,6 @@ using RimWorld;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Hides the Assign tab columns whose settings loadouts now drive, while loadouts are on.</summary>
     [HarmonyPatch]
     public static class Patch_PawnColumnWorker_VisibleCurrently
     {

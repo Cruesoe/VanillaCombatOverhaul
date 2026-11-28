@@ -64,7 +64,6 @@ namespace VanillaCombatOverhaul
             return results;
         }
 
-        /// <summary>Fires real bullets near a hostile pawn and checks the build-up, pinning, penalties and decay.</summary>
         public static List<AssertionResult> MapTests(Map map)
         {
             var results = new List<AssertionResult>();
@@ -113,7 +112,6 @@ namespace VanillaCombatOverhaul
                     (SuppressionUtility.CompFor(ally)?.Level ?? 0f) == 0f && (SuppressionUtility.CompFor(shooter)?.Level ?? 0f) == 0f,
                     (SuppressionUtility.CompFor(ally)?.Level ?? 0f).ToString("F1")));
 
-                // Rounds at the assault rifle's burst spacing, without pausing between bursts.
                 var bulletDef = rifle.Verbs[0].defaultProjectile;
                 var rifleSpacing = rifle.Verbs[0].ticksBetweenBurstShots;
                 var shots = 1;
@@ -162,7 +160,6 @@ namespace VanillaCombatOverhaul
                     !target.Downed && target.CurJobDef == VCO_JobDefOf.VCO_PinnedDown && target.GetPosture() != PawnPosture.Standing,
                     $"{target.CurJobDef?.defName ?? "no job"}, {target.GetPosture()}"));
 
-                // Nothing left to fight while the level decays.
                 shooter.Destroy(DestroyMode.Vanish);
                 ally.Destroy(DestroyMode.Vanish);
                 HealthUtility.DamageUntilDowned(target, allowBleedingWounds: false);
@@ -197,7 +194,6 @@ namespace VanillaCombatOverhaul
             return results;
         }
 
-        /// <summary>Armor factor for real apparel sets against real bullets, reported for tuning against Combat Extended.</summary>
         private static List<AssertionResult> ArmorTests(Map map, IntVec3 cell, List<Pawn> spawned)
         {
             var results = new List<AssertionResult>();
@@ -220,7 +216,6 @@ namespace VanillaCombatOverhaul
             return results;
         }
 
-        /// <summary>A bullet flying past a hostile far from where it lands suppresses it; one beside the shooter is left alone.</summary>
         private static List<AssertionResult> FlybyTests(Map map, IntVec3 cell, ThingDef rifle, Faction enemy, List<Pawn> spawned)
         {
             var results = new List<AssertionResult>();
@@ -268,7 +263,6 @@ namespace VanillaCombatOverhaul
             return SuppressionUtility.OverallSharpArmor(pawn);
         }
 
-        /// <summary>An unarmed hostile pawn, so it cannot fire back while the test ticks the game.</summary>
         private static Pawn SpawnHostile(Map map, IntVec3 cell, Faction faction)
         {
             var kind = faction.def.basicMemberKind ?? PawnKindDefOf.Villager;
@@ -280,7 +274,6 @@ namespace VanillaCombatOverhaul
             return pawn;
         }
 
-        /// <summary>The pawn's shooter factor against a target with the weapon briefly in hand.</summary>
         private static float ShooterFactor(Pawn pawn, ThingDef weapon, Thing target)
         {
             var gun = (ThingWithComps)ThingMaker.MakeThing(weapon);
@@ -296,7 +289,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Launches one bullet from the shooter's weapon at a cell and ticks until it lands.</summary>
         private static void FireAt(Pawn shooter, ThingDef weaponDef, IntVec3 cell)
         {
             var bullet = Launch(shooter, weaponDef.Verbs[0].defaultProjectile, cell);
@@ -318,16 +310,12 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>
-        /// One full burst of each weapon's own bullets and spacing, landing a cell from a fresh hostile at 50% mood,
-        /// reporting the peak level reached (1 suppressed, 4 pinned).
-        /// </summary>
+        /// <summary>Reports the peak level reached (1 suppressed, 4 pinned).</summary>
         private static List<AssertionResult> BurstTests(Map map, IntVec3 cell, Faction enemyFaction, List<Pawn> spawned)
         {
             var results = new List<AssertionResult>();
             var settings = VCOMod.Settings;
             var wasPinning = settings.enableSuppressionPinning;
-            // Peak level only; the target stays standing on its cell.
             settings.enableSuppressionPinning = false;
             try
             {

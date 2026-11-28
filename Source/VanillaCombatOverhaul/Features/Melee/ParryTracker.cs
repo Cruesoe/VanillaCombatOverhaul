@@ -3,7 +3,7 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Caps parries per pawn within a short window, so being surrounded overwhelms a defender. Not saved.</summary>
+    /// <summary>Caps parries per pawn within a short window. Not saved.</summary>
     public class ParryTracker : GameComponent
     {
         private struct Record
@@ -21,7 +21,6 @@ namespace VanillaCombatOverhaul
         {
         }
 
-        /// <summary>True if the pawn has parry budget left in the current window.</summary>
         public bool CanParry(Pawn pawn)
         {
             var settings = VCOMod.Settings;
@@ -42,7 +41,6 @@ namespace VanillaCombatOverhaul
             return record.Count < settings.parryBudgetPerWindow;
         }
 
-        /// <summary>Spends one parry from the pawn's budget.</summary>
         public void RecordParry(Pawn pawn)
         {
             var settings = VCOMod.Settings;
@@ -76,7 +74,6 @@ namespace VanillaCombatOverhaul
             }
             lastSweepTick = now;
 
-            // Drops records whose window has ended.
             var window = VCOMod.Settings?.parryWindowTicks ?? 60;
             List<int> stale = null;
             foreach (var kv in records)

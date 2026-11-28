@@ -3,22 +3,18 @@
 
   <VCO_ModName>Vanilla Combat Overhaul</VCO_ModName>
 
-  <!-- Tabs -->
   <VCO_Tab_Combat>Combat</VCO_Tab_Combat>
   <VCO_Tab_Equipment>Equipment</VCO_Tab_Equipment>
 
-  <!-- Section headers -->
   <VCO_Section_Melee>Melee</VCO_Section_Melee>
   <VCO_Section_Armor>Armor</VCO_Section_Armor>
   <VCO_Section_Damage>Damage and hit location</VCO_Section_Damage>
   <VCO_Section_Ranged>Ranged</VCO_Section_Ranged>
 
-  <!-- Badges -->
   <VCO_RestartTag>[needs restart]</VCO_RestartTag>
   <VCO_RestartTag_Tip>This one changes how the game loads its data, so it only takes effect after you close and reopen RimWorld.</VCO_RestartTag_Tip>
   <VCO_RestartNeeded>Restart RimWorld for this setting to take effect.</VCO_RestartNeeded>
 
-  <!-- Melee -->
   <VCO_Parry>Pawns can parry melee attacks</VCO_Parry>
   <VCO_Parry_Tip>When someone swings at your pawn in melee, your pawn can turn the blow aside with the weapon they are holding and take no damage.\n\nThey must have a weapon in hand. Better melee fighters parry more often, and a strong attacker is harder to parry. Attacks from directly behind can never be parried.</VCO_Parry_Tip>
 
@@ -29,7 +25,6 @@
   <VCO_PointBlank_Tip>A skilled shooter stuck in melee sometimes fires their gun instead of swinging it.\n\nOnly pawns with Shooting 10 or higher can do this. The chance is 5% at Shooting 10 and rises to 50% at Shooting 20. The shot fires instantly at the pawn they were fighting, and otherwise works like any other shot from that weapon. It applies to everyone, including enemies.\n\nSocial fights, duels, finishing blows on downed pawns, and melee attacks you order directly always stay melee.</VCO_PointBlank_Tip>
   <VCO_PointBlankShot>Point-blank shot!</VCO_PointBlankShot>
 
-  <!-- Armor -->
   <VCO_AdvancedArmor>Good leftover armor stops hits</VCO_AdvancedArmor>
   <VCO_AdvancedArmor_Tip>Vanilla armor rarely says no. Even a suit that beats the gun's penetration usually turns the hit into a bruise instead of stopping it. You only always bounce a hit when leftover armor (armor minus penetration) reaches 200%.\n\nWith this on, leftover 100% actually stops the hit. Armor that only matches the gun still does nothing, so a charge rifle still dumps a flak vest. The half-damage bruise still happens when leftover is lower than the stop point.\n\nWeapon armor penetration is also raised, by the setting below.</VCO_AdvancedArmor_Tip>
   <VCO_PenetrationScale>Weapon armor penetration: ×{0}</VCO_PenetrationScale>
@@ -38,7 +33,6 @@
   <VCO_ArmorDurability>Damaged armor protects less</VCO_ArmorDurability>
   <VCO_ArmorDurability_Tip>Every hit wears armor down, even one it stops. Normally armor protects fully until it falls apart.\n\nWith this on, armor below half its hit points loses protection, down to half its armor rating at 0 hit points. Sustained fire wears down heavily armored enemies, and damaged gear is worth repairing or replacing.</VCO_ArmorDurability_Tip>
 
-  <!-- Damage / hit location -->
   <VCO_DirectionalDamage>Where you get hit depends on the angle</VCO_DirectionalDamage>
   <VCO_DirectionalDamage_Tip>Normally a shot picks a random body part. With this on, the side an attack comes from decides what it can hit.\n\nShoot someone from their left and you can hit their left arm, left eye or left lung, but not their right ones. The torso can be hit from any angle.\n\nThis applies to guns and bows. Turn on the option below to include melee too.</VCO_DirectionalDamage_Tip>
 
@@ -58,7 +52,6 @@
   <VCO_ProjectileWounds>Distinct bullet and arrow wounds</VCO_ProjectileWounds>
   <VCO_ProjectileWounds_Tip>Bullets fragment, pass through or mushroom according to their stopping power. Arrows can stab inward or slice across adjacent outer parts.</VCO_ProjectileWounds_Tip>
 
-  <!-- Ranged -->
   <VCO_AdvancedAccuracy>Skilled shooters overcome bad weapons and weather</VCO_AdvancedAccuracy>
   <VCO_AdvancedAccuracy_Tip>A good shooter partially overcomes penalties from a poor weapon at range and from bad weather.\n\nCover, smoke and target size are not affected — only equipment and weather factors.</VCO_AdvancedAccuracy_Tip>
 
@@ -71,7 +64,6 @@
   <VCO_VisibleTracers>Show vibrant tracers on shots</VCO_VisibleTracers>
   <VCO_VisibleTracers_Tip>Vanilla bullets are a one-pixel speck. This draws a short glowing streak behind each projectile so you can see the shot.\n\nColor follows the damage: bullets yellow, arrows orange, fire red, stun cyan. Shells, grenades and shotgun blasts are left alone.</VCO_VisibleTracers_Tip>
 
-  <!-- Run and gun, and option requirements -->
   <VCO_RunAndGun>Run and gun</VCO_RunAndGun>
   <VCO_RunAndGun_Tip>Drafted colonists with Fire at Will on shoot at enemies while walking to where you sent them, instead of stopping or holding fire.\n\nShooting on the move costs 10% accuracy, and the shooter walks 10% slower while aiming and firing, or 40% with a heavy weapon of 5 kg or more (LMG, minigun). Suppressed pawns and explosive or one-use weapons don't run and gun. Turn off Fire at Will to move a colonist without shooting.</VCO_RunAndGun_Tip>
   <VCO_RunAndGunNpcs>Enemies and allies run and gun too</VCO_RunAndGunNpcs>
@@ -98,7 +90,6 @@
   <VCO_StatPart_Crawling>Crawling under fire</VCO_StatPart_Crawling>
   <VCO_StatPart_SuppressionThreshold>From mood and nerves, suppressed at {0} suppression and pinned at {1}</VCO_StatPart_SuppressionThreshold>
 
-  <!-- Fire modes -->
   <VCO_Section_FireModes>Fire modes</VCO_Section_FireModes>
   <VCO_FireModes>Drafted pawns can choose a fire mode</VCO_FireModes>
   <VCO_FireModes_Tip>Drafted colonists with a gun get a fire mode button.\n\nPrecision: better aim, slower to aim, smaller bursts.\nShort Burst: a few extra rounds, slightly worse aim, quicker to fire.\nSuppression: many more rounds, much worse aim, fast to aim but slow to recover.\nAuto: picks one of those by distance to the target.\n\nThe mode only applies while drafted, so hunting and undrafted self-defense fire normally. Explosives, one-use launchers and abilities are never affected, and single-shot and beam weapons only offer Default and Precision.</VCO_FireModes_Tip>
@@ -190,7 +181,6 @@
   <VCO_TargetDodgeChance>Target dodge chance: {0}</VCO_TargetDodgeChance>
   <VCO_TargetParryChance>Enemy parry chance: {0}</VCO_TargetParryChance>
 
-  <!-- Stat explanations -->
   <VCO_StatPart_NoWeapon>No weapon to parry with</VCO_StatPart_NoWeapon>
   <VCO_StatPart_MeleeAbility>Melee ability</VCO_StatPart_MeleeAbility>
   <VCO_StatPart_ShootingAbility>Shooting ability</VCO_StatPart_ShootingAbility>
@@ -199,7 +189,6 @@
   <VCO_StatPart_FireMode>Fire mode ({0})</VCO_StatPart_FireMode>
   <VCO_StatPart_ArmorWear>Wear ({0} / {1} hit points)</VCO_StatPart_ArmorWear>
 
-  <!-- In-world text -->
   <VCO_Mote_Parried>Parried!</VCO_Mote_Parried>
 
 </LanguageData>

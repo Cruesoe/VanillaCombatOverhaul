@@ -6,9 +6,7 @@ namespace VanillaCombatOverhaul
 {
     public static class EvasionUtility
     {
-        /// <summary>
-        /// Multiplier applied to aim-on-target chance. 1.0 means no evasion; lower means harder to hit.
-        /// </summary>
+        /// <summary>1 means no evasion; lower means harder to hit.</summary>
         public static float HitChanceMultiplier(Pawn target, Thing shooter)
         {
             var settings = VCOMod.Settings;
@@ -47,9 +45,6 @@ namespace VanillaCombatOverhaul
             return rawMult;
         }
 
-        /// <summary>
-        /// Movement speed used for evasion. Matches Vanilla Combat Reloaded's velocity model.
-        /// </summary>
         public static float MovementVelocity(Pawn pawn)
         {
             if (pawn?.pather == null || !pawn.pather.MovingNow)
@@ -78,9 +73,6 @@ namespace VanillaCombatOverhaul
             return 60f * speedFactor / path;
         }
 
-        /// <summary>
-        /// Raw movement multiplier before stat cap and shooter contest.
-        /// </summary>
         public static float RawMovementMultiplier(Pawn pawn, float evasionFactor, float minSpeed)
         {
             var excess = Mathf.Max(MovementVelocity(pawn) - minSpeed, 0f);

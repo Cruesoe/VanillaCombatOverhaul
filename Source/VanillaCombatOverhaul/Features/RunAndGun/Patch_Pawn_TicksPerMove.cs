@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Slower movement while shooting on the move.</summary>
     [HarmonyPatch(typeof(Pawn), "TicksPerMove")]
     public static class Patch_Pawn_TicksPerMove
     {

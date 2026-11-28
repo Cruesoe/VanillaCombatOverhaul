@@ -4,7 +4,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Which weapons a pawn may use, whether it carries a melee sidearm, and what else it carries.</summary>
     public class LoadoutPolicy : Policy
     {
         public const int MaxItemCount = 75;
@@ -19,7 +18,7 @@ namespace VanillaCombatOverhaul
 
         protected override string LoadKey => "VCO_Loadout";
 
-        /// <summary>The entry for a carry group, added with defaults if the group is new.</summary>
+        /// <summary>Added with defaults if the group is new.</summary>
         public LoadoutStock StockFor(InventoryStockGroupDef group)
         {
             stock ??= LoadoutStockUtility.DefaultStock();

@@ -5,10 +5,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Chooses which body part an attack lands on based on the side it arrives from and,
-    /// optionally, the attacker's targeted height.
-    /// </summary>
     public static class DirectionalHitUtility
     {
         // Built once; see VCODiagnostics.KeyTable.
@@ -19,14 +15,10 @@ namespace VanillaCombatOverhaul
         [ThreadStatic] private static List<BodyPartRecord> pickParts;
         [ThreadStatic] private static List<float> pickWeights;
 
-        /// <summary>Whether the side an attack arrives from limits where it can land.</summary>
         public static bool SideActive(VCOSettings settings, bool melee) =>
             settings.enableDirectionalDamage && (!melee || settings.enableMeleeFlanking);
 
-        /// <summary>
-        /// A replacement hit part, or null to keep vanilla's. With no part at the targeted height it
-        /// falls back to the damage's own height on that side, then to vanilla's choice.
-        /// </summary>
+        /// <summary>Null keeps vanilla's part; with no part at the targeted height it falls back to the damage's own height on that side.</summary>
         public static BodyPartRecord TryPickDirectional(DamageInfo dinfo, Pawn pawn)
         {
             var settings = VCOMod.Settings;
@@ -111,7 +103,6 @@ namespace VanillaCombatOverhaul
             return null;
         }
 
-        /// <summary>Weighted choice of a hit part on the given side and height, without allocating.</summary>
         public static bool TryPick(Pawn pawn, DamageInfo dinfo, BodyPartGroupDef group,
                                    BodyPartHeight height, out BodyPartRecord result)
         {
@@ -130,7 +121,7 @@ namespace VanillaCombatOverhaul
                 var weight = part.coverageAbs * part.def.GetHitChanceFactorFor(dinfo.Def);
                 if (weight <= 0f)
                 {
-                    continue;   // A zero-weight part could never be selected anyway.
+                    continue;
                 }
                 parts.Add(part);
                 weights.Add(weight);

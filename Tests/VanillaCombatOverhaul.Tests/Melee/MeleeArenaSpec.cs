@@ -2,14 +2,12 @@ using System.Collections.Generic;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Parameters for one melee arena scenario, with fixed skills and weapons.</summary>
     public class MeleeArenaSpec
     {
         public string label = "default";
 
         public int pairs = 20;
 
-        /// <summary>Attackers per defender; more than one exercises the parry budget.</summary>
         public int attackersPerDefender = 1;
 
         /// <summary>Parry budget for this run only; 0 keeps the configured value.</summary>
@@ -20,7 +18,6 @@ namespace VanillaCombatOverhaul
         public string attackerWeapon = "MeleeWeapon_LongSword";
         public string defenderWeapon = "MeleeWeapon_LongSword";
 
-        /// <summary>Give the defender nothing to hold, to confirm the no-weapon gate.</summary>
         public bool defenderUnarmed = false;
 
         /// <summary>Shooting skill pinned on attackers; -1 leaves whatever was generated.</summary>
@@ -36,7 +33,6 @@ namespace VanillaCombatOverhaul
 
         public int ticks = 4000;
 
-        /// <summary>Ticks between healing and re-ordering the combatants.</summary>
         public int refreshEveryTicks = 120;
 
         /// <summary>Non-zero pins the RNG, making a run reproducible for regression checks.</summary>

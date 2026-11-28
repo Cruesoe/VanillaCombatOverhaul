@@ -2,7 +2,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>An item a loadout keeps in the pawn's inventory.</summary>
     public class LoadoutItem : IExposable
     {
         public ThingDef thingDef;

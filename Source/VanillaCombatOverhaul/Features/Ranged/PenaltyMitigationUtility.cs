@@ -4,13 +4,11 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Skilled shooters partly overcome weapon, weather and evasion penalties (Vanilla Combat Reloaded's statBump curve).</summary>
     public static class PenaltyMitigationUtility
     {
         // Shot reports are built many times a tick while AI picks targets; skill changes far more slowly.
         private const int SkillCacheTicks = 60;
 
-        /// <summary>Raises a penalty factor toward 1 by shooter skill; skill factor 1 leaves it unchanged.</summary>
         public static float MitigatePenalty(float factor, Thing shooter, float scale)
         {
             if (factor >= 1f || shooter == null || scale <= 0f)
@@ -20,7 +18,6 @@ namespace VanillaCombatOverhaul
             return MitigateBySkill(factor, ShooterSkillFactor(shooter, scale));
         }
 
-        /// <summary>Raises a penalty factor toward 1 by an already worked-out skill factor.</summary>
         public static float MitigateBySkill(float factor, float skillFactor)
         {
             if (factor >= 1f || skillFactor <= 1f)

@@ -27,10 +27,8 @@ namespace VanillaCombatOverhaul
         // Set during a counter-attack so it cannot be parried into another counter.
         [ThreadStatic] private static bool resolvingCounter;
 
-        /// <summary>True while a counter-attack is being made, so other features can leave it alone.</summary>
         internal static bool ResolvingCounter => resolvingCounter;
 
-        /// <summary>Rolls a parry before vanilla's hit and dodge rolls, applying its effects if it succeeds.</summary>
         public static bool TryParry(Verb_MeleeAttack verb)
         {
             var settings = VCOMod.Settings;
@@ -54,7 +52,6 @@ namespace VanillaCombatOverhaul
                 return false;
             }
 
-            // Surprise attacks and immobile targets cannot parry.
             if (SurpriseAttackRef(verb) || IsTargetImmobile(verb, verb.CurrentTarget))
             {
                 VCODiagnostics.CountFor(defender, "parry.reject.surpriseOrImmobile");
@@ -68,7 +65,6 @@ namespace VanillaCombatOverhaul
                 return false;
             }
 
-            // No parry while busy with a ranged attack.
             if (defender.stances?.curStance is Stance_Busy busy
                 && busy.verb != null
                 && !busy.verb.verbProps.IsMeleeAttack)
@@ -117,10 +113,7 @@ namespace VanillaCombatOverhaul
             return true;
         }
 
-        /// <summary>
-        /// Contested parry chance, Vanilla Combat Reloaded's curve: <c>aptitude ^ ((1/d) / (1 - attackerMelee))</c>,
-        /// with aptitude from the VCO_ParryChance stat and d the facing factor.
-        /// </summary>
+        /// <summary>Vanilla Combat Reloaded's curve: <c>aptitude ^ ((1/d) / (1 - attackerMelee))</c>, with d the facing factor.</summary>
         public static float ParryChanceAgainst(Pawn defender, Pawn attacker, float directionFactor)
         {
             if (directionFactor <= 0f)
@@ -142,7 +135,6 @@ namespace VanillaCombatOverhaul
             return Mathf.Clamp01(Mathf.Pow(aptitude, exponent));
         }
 
-        /// <summary>Facing factor from the settings; attacks from behind cannot be parried.</summary>
         private static float FacingFactor(AttackFacing facing, VCOSettings settings)
         {
             switch (facing)
@@ -153,7 +145,7 @@ namespace VanillaCombatOverhaul
                 case AttackFacing.Right:
                     return settings.parrySideFactor;
                 default:
-                    return 0f;   // Nothing is parried from behind.
+                    return 0f;
             }
         }
 
@@ -177,15 +169,12 @@ namespace VanillaCombatOverhaul
             MoteMaker.ThrowText(defender.DrawPos, defender.Map, "VCO_Mote_Parried".Translate(), 1.9f);
             ParrySound(verb, defender)?.PlayOneShot(new TargetInfo(defender.Position, defender.Map));
 
-            // Combat log entry for the deflected attack.
             verb.CreateCombatLog(m => m.combatLogRulesDeflect, alwaysShow: false);
 
-            // Melee XP for the defender.
             defender.skills?.Learn(SkillDefOf.Melee, 35f);
         }
 
-        // The counter runs once the parried swing has finished: a counter that kills the attacker
-        // mid-swing leaves vanilla finishing a cast for a pawn with no stance tracker.
+        // Runs once the parried swing has finished: a counter that kills the attacker mid-swing leaves vanilla finishing a cast for a pawn with no stance tracker.
         private static Verb pendingCounterVerb;
         private static Pawn pendingCounterAttacker;
         private static Pawn pendingCounterDefender;
@@ -198,7 +187,6 @@ namespace VanillaCombatOverhaul
             resolvingCounter = false;
         }
 
-        /// <summary>Makes the counter-attack queued by a parry of this verb's swing.</summary>
         internal static void ResolvePendingCounter(Verb verb)
         {
             if (pendingCounterVerb == null || pendingCounterVerb != verb)

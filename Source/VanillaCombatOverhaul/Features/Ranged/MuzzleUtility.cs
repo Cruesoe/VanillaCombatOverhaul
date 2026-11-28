@@ -9,7 +9,6 @@ namespace VanillaCombatOverhaul
         // Share of the weapon texture's length between its center and the muzzle.
         private const float BarrelShare = 0.45f;
 
-        /// <summary>Distance in cells from the launch origin to the muzzle, along the line of fire.</summary>
         public static float MuzzleDistance(Projectile projectile)
         {
             var equipment = projectile.EquipmentDef;
@@ -32,7 +31,7 @@ namespace VanillaCombatOverhaul
             return 0f;
         }
 
-        /// <summary>Moves drawLoc onto the muzzle-to-destination path; returns how far the projectile has traveled from the muzzle.</summary>
+        /// <summary>Returns how far the projectile has traveled from the muzzle.</summary>
         public static float ShiftToMuzzle(Projectile projectile, ref Vector3 drawLoc)
         {
             var origin = ProjectileAccess.Origin(projectile);

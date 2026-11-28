@@ -42,10 +42,7 @@ namespace VanillaCombatOverhaul
             return results;
         }
 
-        /// <summary>
-        /// Which damage types get bullet or arrow wounds: each one is dealt to a spawned pawn's torso and the
-        /// wound counters are read, so a damage worker that bypasses the wound patch is caught.
-        /// </summary>
+        /// <summary>Deals each damage type to a spawned pawn's torso and reads the wound counters, so a damage worker that bypasses the wound patch is caught.</summary>
         public static List<AssertionResult> MapTests(Map map)
         {
             var results = new List<AssertionResult>();
@@ -83,7 +80,6 @@ namespace VanillaCombatOverhaul
             return results;
         }
 
-        /// <summary>Deals one hit of the damage type to a fresh pawn's torso; returns how many bullet and arrow wounds the counters recorded.</summary>
         private static (long bullet, long arrow) DealWound(Map map, IntVec3 cell, DamageDef def)
         {
             var pawn = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist);

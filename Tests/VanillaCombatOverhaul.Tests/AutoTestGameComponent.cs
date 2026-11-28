@@ -2,7 +2,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Starts the headless suite once the map has loaded; the arenas drive ticks themselves.</summary>
     public class AutoTestGameComponent : GameComponent
     {
         public AutoTestGameComponent(Game game)
@@ -18,7 +17,6 @@ namespace VanillaCombatOverhaul
 
             Log.Message("[VCO] Map ready; queueing autotest run.");
 
-            // Deferred until loading has finished.
             LongEventHandler.ExecuteWhenFinished(delegate
             {
                 var map = Find.CurrentMap;

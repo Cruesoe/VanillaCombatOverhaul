@@ -25,7 +25,6 @@ namespace VanillaCombatOverhaul
             return results;
         }
 
-        /// <summary>Aiming needs Shooting 10 for shots and Melee 10 for melee attacks; needs a game for pawn generation.</summary>
         public static List<AssertionResult> AimSkillTests()
         {
             var results = new List<AssertionResult>();

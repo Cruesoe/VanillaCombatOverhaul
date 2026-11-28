@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Zero parry aptitude with nothing in hand.</summary>
     public class StatPart_ParryRequiresWeapon : StatPart
     {
         public override void TransformValue(StatRequest req, ref float val)

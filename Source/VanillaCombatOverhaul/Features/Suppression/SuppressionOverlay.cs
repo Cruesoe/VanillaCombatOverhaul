@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Icon drawn above a pawn's head for as long as it is suppressed or pinned.</summary>
     [StaticConstructorOnStartup]
     public static class SuppressionOverlay
     {

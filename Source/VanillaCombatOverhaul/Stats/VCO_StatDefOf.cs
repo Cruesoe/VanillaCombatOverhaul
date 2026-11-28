@@ -6,16 +6,12 @@ namespace VanillaCombatOverhaul
     [DefOf]
     public static class VCO_StatDefOf
     {
-        /// <summary>Chance to deflect an incoming melee attack with a held weapon.</summary>
         public static StatDef VCO_ParryChance;
 
-        /// <summary>Ability to overcome weapon and weather accuracy penalties.</summary>
         public static StatDef VCO_AccuracyMitigation;
 
-        /// <summary>Reduction to an attacker's chance to hit this pawn while it is moving.</summary>
         public static StatDef VCO_Evasion;
 
-        /// <summary>How strongly incoming fire suppresses this pawn.</summary>
         public static StatDef VCO_Suppressability;
 
         static VCO_StatDefOf()

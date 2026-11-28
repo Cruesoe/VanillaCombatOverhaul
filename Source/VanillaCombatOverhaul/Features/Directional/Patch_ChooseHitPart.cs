@@ -6,7 +6,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Redirects hit location to the side an attack arrives from, on every vanilla ChooseHitPart.</summary>
     [HarmonyPatch]
     public static class Patch_ChooseHitPart
     {
@@ -34,7 +33,7 @@ namespace VanillaCombatOverhaul
             var directional = DirectionalHitUtility.TryPickDirectional(dinfo, pawn);
             if (directional == null)
             {
-                return;   // Keeps vanilla's choice.
+                return;
             }
             // Stabs keep vanilla's chance of going straight through to an inner part of the chosen one.
             if (__instance is DamageWorker_Stab && directional.depth != BodyPartDepth.Inside

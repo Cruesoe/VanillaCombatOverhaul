@@ -12,7 +12,6 @@ namespace VanillaCombatOverhaul
         private const int WalkDistance = 14;
         private const int EnemyDistance = 12;
 
-        /// <summary>Walks a drafted rifleman past a hostile and checks it shoots without stopping, and holds fire with Fire at Will off.</summary>
         public static List<AssertionResult> MapTests(Map map)
         {
             var results = new List<AssertionResult>();
@@ -118,7 +117,6 @@ namespace VanillaCombatOverhaul
             return result;
         }
 
-        /// <summary>An origin whose walk north and the enemy's cell are open ground with sight lines along the walk.</summary>
         private static bool TryFindArena(Map map, out IntVec3 origin)
         {
             for (var i = 0; i < 400; i++)

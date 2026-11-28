@@ -5,7 +5,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Checks of the leftover-stretch maths, without pawns or a map.</summary>
     public static class ArmorAssertions
     {
         private const double Tolerance = 0.0005;

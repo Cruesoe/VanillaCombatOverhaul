@@ -7,10 +7,7 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Bullet and arrow wounds. Patched on the base worker (bullets, arrows) and on DamageWorker_Stab, which
-    /// replaces the method without calling the base one and handles thrown pila (RangedStab).
-    /// </summary>
+    /// <summary>Patched on the base worker and on DamageWorker_Stab, which replaces the method without calling the base one and handles thrown pila (RangedStab).</summary>
     [HarmonyPatch]
     public static class Patch_DamageWorker_AddInjury_ApplySpecialEffectsToPart
     {
@@ -57,10 +54,7 @@ namespace VanillaCombatOverhaul
                 AccessTools.DeclaredMethod(typeof(DamageWorker_AddInjury),
                     "CheckDuplicateDamageToOuterParts"));
 
-        /// <summary>
-        /// One wound, as vanilla's ApplySpecialEffectsToPart makes it: outside parts are spared unless overkilled,
-        /// and an inside hit also wounds the parts around it unless <paramref name="toOuterParts"/> is false.
-        /// </summary>
+        /// <summary>As vanilla's ApplySpecialEffectsToPart: outside parts are spared unless overkilled, and an inside hit also wounds the parts around it unless <paramref name="toOuterParts"/> is false.</summary>
         private static void AddWound(DamageWorker_AddInjury worker, Pawn pawn, float damage, DamageInfo dinfo,
                                      DamageWorker.DamageResult result, bool toOuterParts = true)
         {

@@ -8,12 +8,7 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Drives vanilla's per-pawn carry settings (Pawn_InventoryStockTracker) from the pawn's loadout, so
-    /// vanilla's fetch job and unload rules handle medicine and any mod's carry groups unchanged. Applied when
-    /// a colonist's loadout changes, a group is edited, or the primary weapon changes; settings changed
-    /// elsewhere (such as Dubs Mint Menus' gear menu) stay until then.
-    /// </summary>
+    /// <summary>Drives vanilla's per-pawn carry settings from the loadout; settings changed elsewhere (such as Dubs Mint Menus' gear menu) stay until the loadout, a group or the primary weapon changes.</summary>
     [StaticConstructorOnStartup]
     public static class LoadoutStockUtility
     {
@@ -77,7 +72,6 @@ namespace VanillaCombatOverhaul
                 matchWeapon = IsAmmunitionGroup(group)
             };
 
-        /// <summary>Copies a pawn's current carry settings into a loadout's stock.</summary>
         public static List<LoadoutStock> StockFromPawn(Pawn pawn)
         {
             var stock = DefaultStock();
@@ -96,7 +90,6 @@ namespace VanillaCombatOverhaul
             return stock;
         }
 
-        /// <summary>The refill the pawn's primary weapon (or swapped-out primary) uses, or null.</summary>
         public static ThingDef AmmunitionFor(Pawn pawn)
         {
             if (ConsumableDefProperty == null)
@@ -119,7 +112,6 @@ namespace VanillaCombatOverhaul
             return null;
         }
 
-        /// <summary>The item and count a loadout entry asks this pawn to carry.</summary>
         public static ThingDef ThingFor(LoadoutStock entry, Pawn pawn)
         {
             if (entry.matchWeapon)
@@ -139,7 +131,6 @@ namespace VanillaCombatOverhaul
                 ? entry.thingDef
                 : entry.group.DefaultThingDef;
 
-        /// <summary>Writes all of the loadout's stock into the pawn's vanilla carry settings where they differ.</summary>
         public static void Apply(Pawn pawn, LoadoutPolicy loadout)
         {
             if (pawn?.inventoryStock == null || loadout == null)
@@ -152,7 +143,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Writes one group of the loadout's stock into the pawn's carry settings where they differ.</summary>
         public static void ApplyGroup(Pawn pawn, LoadoutPolicy loadout, InventoryStockGroupDef group)
         {
             var tracker = pawn?.inventoryStock;
@@ -173,7 +163,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Re-applies the groups set to match the primary weapon, after the weapon changes.</summary>
         public static void ApplyWeaponMatch(Pawn pawn, LoadoutPolicy loadout)
         {
             if (pawn?.inventoryStock == null || loadout?.stock == null)
@@ -189,7 +178,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Applies one group of a loadout to every colonist using it, after the group is edited.</summary>
         public static void ApplyToUsers(LoadoutPolicy loadout, InventoryStockGroupDef group)
         {
             if (!LoadoutUtility.Enabled)

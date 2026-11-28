@@ -28,7 +28,7 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>The verb a weapon shoots with (its primary projectile verb, else any), or null for melee weapons; cached per def.</summary>
+        /// <summary>Null for melee weapons; cached per def.</summary>
         public static VerbProperties RangedVerbFor(ThingDef def)
         {
             if (!RangedVerbs.TryGetValue(def, out var verb))

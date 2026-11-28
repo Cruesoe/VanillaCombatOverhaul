@@ -6,11 +6,7 @@ using Verse.AI;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Incoming fire builds suppression on nearby hostile humanlikes. Suppressed pawns aim worse and
-    /// slower; pinned pawns drop prone. Works from any projectile's damage, so modded weapons need no
-    /// patches. Amount, armor reduction, threshold and fading follow Combat Extended's rules.
-    /// </summary>
+    /// <summary>Works from any projectile's damage, so modded weapons need no patches; amount, armor reduction, threshold and fading follow Combat Extended's rules.</summary>
     [StaticConstructorOnStartup]
     public static class SuppressionUtility
     {
@@ -60,7 +56,6 @@ namespace VanillaCombatOverhaul
         public static float ThresholdFor(Pawn pawn) =>
             ThresholdFor(pawn.needs?.mood?.CurLevel ?? 0.5f, pawn.mindState?.mentalBreaker?.BreakThresholdMajor ?? 0f);
 
-        /// <summary>0 below the suppressed level, rising to 1 at the pinned level.</summary>
         public static float Severity(float level)
         {
             if (level < SuppressedLevel)
@@ -77,7 +72,6 @@ namespace VanillaCombatOverhaul
         public static float AimTimeFor(float level) =>
             level < SuppressedLevel ? 1f : Mathf.Lerp(SuppressedAimTime, MaxAimTime, Severity(level));
 
-        /// <summary>Full strength at the impact cell, falling to EdgeFalloff at the radius.</summary>
         public static float Falloff(float distance, float radius)
         {
             if (radius <= 0f || distance > radius)
@@ -143,10 +137,8 @@ namespace VanillaCombatOverhaul
             return Mathf.Clamp(total * 2f, 0f, 2f);
         }
 
-        /// <summary>The projectile's armor penetration before this mod's penetrationScale.</summary>
         public static float RawPenetration(Projectile projectile) => RawPenetration(projectile.ArmorPenetration);
 
-        /// <summary>Armor penetration as shown on the weapon, with penetrationScale removed.</summary>
         public static float RawPenetration(float shown)
         {
             var settings = VCOMod.Settings;
@@ -159,7 +151,6 @@ namespace VanillaCombatOverhaul
 
         public static CompSuppression CompFor(Pawn pawn) => pawn?.TryGetComp<CompSuppression>();
 
-        /// <summary>A standing, conscious humanlike that is pinned with pinning switched on; it crawls whenever it moves.</summary>
         public static bool CrawlsWhenMoving(Pawn pawn)
         {
             var settings = VCOMod.Settings;
@@ -167,7 +158,6 @@ namespace VanillaCombatOverhaul
             {
                 return false;
             }
-            // Cheapest first: most pawns fail on race or level before the posture and capacity checks.
             if (!pawn.RaceProps.Humanlike || CompFor(pawn)?.Pinned != true)
             {
                 return false;
@@ -188,7 +178,6 @@ namespace VanillaCombatOverhaul
             return CompFor(pawn)?.Pressure ?? 0f;
         }
 
-        /// <summary>Spreads suppression from a projectile landing or exploding at a point.</summary>
         public static void ApplyImpact(Projectile projectile, Map map, Vector3 position, bool explosion)
         {
             var settings = VCOMod.Settings;
@@ -256,10 +245,7 @@ namespace VanillaCombatOverhaul
             HitThisImpact.Clear();
         }
 
-        /// <summary>
-        /// Suppresses pawns the projectile passed within FlybyRadius of, as Combat Extended does, except
-        /// pawns near the shooter or already suppressed by the impact.
-        /// </summary>
+        /// <summary>Skips pawns near the shooter or already suppressed by the impact.</summary>
         private static void ApplyFlyby(Map map, Vector3 origin, Vector3 end, float damage, float penetration, Thing launcher)
         {
             var path = (end - origin).Yto0();
@@ -307,7 +293,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Horizontal distance from a point to the segment starting at origin along path.</summary>
         public static float DistanceToSegment(Vector3 point, Vector3 origin, Vector3 path, float lengthSquared)
         {
             var offset = (point - origin).Yto0();
@@ -356,7 +341,6 @@ namespace VanillaCombatOverhaul
             return mode == FireMode.Suppression ? SuppressionModeFactor : 1f;
         }
 
-        /// <summary>Applies the shooter's suppression to a freshly built shot report.</summary>
         public static void ApplyToShotReport(ref ShotReport report, Thing caster)
         {
             var level = LevelOf(caster as Pawn);
@@ -373,7 +357,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Best nearby cell for cover from the source, or the pawn's own cell.</summary>
         public static IntVec3 FindCover(Pawn pawn, IntVec3 source, float radius)
         {
             var map = pawn.Map;

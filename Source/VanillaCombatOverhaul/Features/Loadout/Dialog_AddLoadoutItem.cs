@@ -5,7 +5,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Searchable list of items a loadout can carry.</summary>
     public class Dialog_AddLoadoutItem : Window
     {
         private const float RowHeight = 28f;
@@ -30,7 +29,6 @@ namespace VanillaCombatOverhaul
             absorbInputAroundWindow = true;
         }
 
-        /// <summary>Haulable items other than weapons, apparel and corpses.</summary>
         private static List<ThingDef> Carryable
         {
             get
@@ -53,7 +51,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Items a carry group (medicine, ammunition) handles, set in the loadout's stock rows instead.</summary>
         private static bool InStockGroup(ThingDef def)
         {
             foreach (var group in DefDatabase<InventoryStockGroupDef>.AllDefs)

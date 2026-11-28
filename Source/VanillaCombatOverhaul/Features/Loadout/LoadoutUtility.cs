@@ -27,7 +27,6 @@ namespace VanillaCombatOverhaul
         /// <summary>Simple Sidearms carries and swaps weapons itself, so loadout sidearms stay off.</summary>
         public static readonly bool SidearmsByOtherMod = ModsConfig.IsActive(SimpleSidearmsPackageId);
 
-        /// <summary>Whether loadouts carry and swap a melee sidearm.</summary>
         public static bool SidearmsEnabled => Enabled && !SidearmsByOtherMod;
 
         public static ThingFilter WeaponParentFilter => weaponParentFilter ??= NewWeaponFilter(ranged: true, melee: true);
@@ -56,7 +55,7 @@ namespace VanillaCombatOverhaul
 
         public static bool IsMelee(Thing weapon) => weapon != null && weapon.def.IsMeleeWeapon;
 
-        /// <summary>The best melee weapon in the pawn's inventory, other than a swapped-out primary.</summary>
+        /// <summary>Excludes a swapped-out primary.</summary>
         public static ThingWithComps CarriedSidearm(Pawn pawn)
         {
             var inventory = pawn.inventory?.innerContainer;
@@ -89,7 +88,6 @@ namespace VanillaCombatOverhaul
             return best;
         }
 
-        /// <summary>A job picking up a weapon as the sidearm and putting the carried one it replaces down in its place.</summary>
         public static Job TakeSidearmJob(Pawn pawn, Thing weapon)
         {
             var replaced = CarriedSidearm(pawn);
@@ -100,10 +98,7 @@ namespace VanillaCombatOverhaul
 
         private static readonly List<Thing> KeptWeaponBuffer = new List<Thing>();
 
-        /// <summary>
-        /// The exact weapons the loadout keeps in the pawn's inventory: the sidearm and a swapped-out primary.
-        /// Both unload patches read this, so they always agree. Fills a shared buffer; use it before the next call.
-        /// </summary>
+        /// <summary>Both unload patches read this, so they always agree. Fills a shared buffer; use it before the next call.</summary>
         private static List<Thing> KeptWeapons(Pawn pawn)
         {
             KeptWeaponBuffer.Clear();
@@ -130,11 +125,9 @@ namespace VanillaCombatOverhaul
             return KeptWeaponBuffer;
         }
 
-        /// <summary>How many of this def the pawn's loadout keeps in inventory as an item.</summary>
         public static int KeptCount(Pawn pawn, ThingDef def) =>
             Enabled && pawn != null && pawn.IsColonist ? LoadoutFor(pawn)?.CountFor(def) ?? 0 : 0;
 
-        /// <summary>Adds what the pawn's loadout keeps in inventory, so unloading leaves it there.</summary>
         public static void AddKeptItems(Pawn pawn, List<ThingDefCount> kept)
         {
             if (!Enabled || pawn == null || kept == null || !pawn.IsColonist)
@@ -188,10 +181,7 @@ namespace VanillaCombatOverhaul
         /// <summary>Point-blank chance from which a shooter who is better at Shooting than Melee keeps the gun up close.</summary>
         public const float KeepGunPointBlankChance = 0.17f;
 
-        /// <summary>
-        /// True when firing point-blank beats drawing the sidearm: point-blank shooting is on, the pawn's
-        /// chance is at least KeepGunPointBlankChance (Shooting 15), and its Melee is lower than its Shooting.
-        /// </summary>
+        /// <summary>Point-blank shooting is on, the chance is at least KeepGunPointBlankChance (Shooting 15), and Melee is lower than Shooting.</summary>
         public static bool KeepsGunUpClose(Pawn pawn)
         {
             if (!PointBlankUtility.Enabled)
@@ -231,7 +221,6 @@ namespace VanillaCombatOverhaul
         /// <summary>True while Swap moves weapons, so the equip hook leaves weapon-matched stock alone.</summary>
         public static bool Swapping { get; private set; }
 
-        /// <summary>Moves the primary into inventory and equips a carried weapon in its place.</summary>
         public static bool Swap(Pawn pawn, ThingWithComps carried)
         {
             Swapping = true;
@@ -279,7 +268,6 @@ namespace VanillaCombatOverhaul
             return true;
         }
 
-        /// <summary>Whether the pawn may pick this weapon up for its loadout.</summary>
         public static bool CanTake(Thing weapon, Pawn pawn, ThingFilter filter)
         {
             if (weapon == null || !weapon.Spawned || weapon.IsForbidden(pawn) || weapon.IsBurning()

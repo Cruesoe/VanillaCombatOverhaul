@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Sets accuracy mitigation to the pawn's shooting accuracy; left unchanged for pawns that cannot shoot.</summary>
     public class StatPart_AccuracyMitigationFromShooting : StatPart
     {
         public override void TransformValue(StatRequest req, ref float val)

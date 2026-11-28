@@ -8,10 +8,7 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Scales AP at the getters that fill both the inspect card and DamageInfo. The (Verb, Pawn)
-    /// overload is not patched because it forwards to a patched one.
-    /// </summary>
+    /// <summary>The (Verb, Pawn) overload is not patched because it forwards to a patched one.</summary>
     [HarmonyPatch]
     public static class Patch_ArmorPenetration
     {

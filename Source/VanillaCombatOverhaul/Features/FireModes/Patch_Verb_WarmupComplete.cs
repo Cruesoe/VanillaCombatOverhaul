@@ -22,7 +22,7 @@ namespace VanillaCombatOverhaul
 
         public static void Finalizer(Verb __state) => Current = __state;
 
-        /// <summary>The burst size a warmup would give this verb right now. For the arena.</summary>
+        /// <summary>For the test arena.</summary>
         internal static int ShotsPerBurstFor(Verb verb)
         {
             var previous = Current;

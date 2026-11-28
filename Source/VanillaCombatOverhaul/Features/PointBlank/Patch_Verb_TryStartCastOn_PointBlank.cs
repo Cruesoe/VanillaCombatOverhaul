@@ -4,7 +4,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Replaces the melee cast with a point-blank shot when the roll succeeds; the melee verb then does not run.</summary>
     [HarmonyPatch(typeof(Verb), nameof(Verb.TryStartCastOn), new[]
     {
         typeof(LocalTargetInfo), typeof(LocalTargetInfo), typeof(bool), typeof(bool), typeof(bool), typeof(bool)

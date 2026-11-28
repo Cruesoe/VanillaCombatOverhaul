@@ -167,7 +167,6 @@ namespace VanillaCombatOverhaul
             return shooting.Level == level;
         }
 
-        /// <summary>A colonist with hediffs, traits and apparel removed.</summary>
         private static Pawn MakeCleanPawn(int shootingSkill, bool requireSkill)
         {
             for (var attempt = 0; attempt < GenerationAttempts; attempt++)
@@ -221,7 +220,6 @@ namespace VanillaCombatOverhaul
             return pawn;
         }
 
-        /// <summary>Starts the target moving, trying each direction until one is reachable.</summary>
         private static void StartMoving(Pawn pawn, Map map, IntVec3 from)
         {
             foreach (var dir in new[] { IntVec3.North, IntVec3.South, IntVec3.East, IntVec3.West })
@@ -244,7 +242,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>True once the pawn is actually under way at a speed evasion can see.</summary>
         public static bool IsMoving(Pawn pawn) =>
             pawn?.pather != null && pawn.pather.MovingNow
             && EvasionUtility.MovementVelocity(pawn) > 0f;

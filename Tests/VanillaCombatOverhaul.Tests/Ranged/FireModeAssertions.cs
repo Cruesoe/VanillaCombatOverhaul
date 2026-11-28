@@ -7,7 +7,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Fire mode formula checks, then a drafted shooter run through every mode against a real target.</summary>
     public static class FireModeAssertions
     {
         private const double Tolerance = 0.001;

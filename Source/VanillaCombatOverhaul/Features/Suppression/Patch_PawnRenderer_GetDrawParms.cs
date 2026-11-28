@@ -5,7 +5,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Tilts the body of pinned pawns that crawl while standing, matching the crawling head angle vanilla already applies.</summary>
     [HarmonyPatch(typeof(PawnRenderer), "GetDrawParms")]
     public static class Patch_PawnRenderer_GetDrawParms
     {

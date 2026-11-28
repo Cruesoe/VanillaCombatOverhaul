@@ -6,9 +6,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Parameters for a controlled ranged accuracy check.
-    /// </summary>
     public class RangedArenaSpec
     {
         public string label = "default";

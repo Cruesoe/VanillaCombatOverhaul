@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Zero warmup for a point-blank cast only; everything else reads the weapon's real warmup.</summary>
     [HarmonyPatch(typeof(Verb), nameof(Verb.WarmupTime), MethodType.Getter)]
     public static class Patch_Verb_WarmupTime
     {

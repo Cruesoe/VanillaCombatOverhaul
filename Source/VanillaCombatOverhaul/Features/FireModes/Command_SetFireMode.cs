@@ -4,7 +4,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Fire mode menu, Auto included; with several pawns selected the choice applies to all of them.</summary>
     public class Command_SetFireMode : Command
     {
         public CompFireMode comp;

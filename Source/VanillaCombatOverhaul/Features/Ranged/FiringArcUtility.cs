@@ -7,7 +7,6 @@ namespace VanillaCombatOverhaul
     {
         public const int TypeCount = 6;
 
-        /// <summary>Scales the wild-miss radius with distance, using one of Vanilla Combat Reloaded's six distributions.</summary>
         public static float AdjustMissRadius(float vanillaRadius, IntVec3 dest, IntVec3 source,
                                              float arcDegrees, int arcType = 0)
         {
@@ -23,7 +22,7 @@ namespace VanillaCombatOverhaul
             return adjusted;
         }
 
-        /// <summary>Pure miss-radius maths, for tests. Does not consult settings.</summary>
+        /// <summary>For tests; does not read settings.</summary>
         public static float RadiusFor(float vanillaRadius, IntVec3 dest, IntVec3 source,
                                       float arcDegrees, int arcType)
         {
