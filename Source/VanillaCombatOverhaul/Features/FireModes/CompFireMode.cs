@@ -4,11 +4,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    public class CompProperties_FireMode : CompProperties
-    {
-        public CompProperties_FireMode() => compClass = typeof(CompFireMode);
-    }
-
     /// <summary>Kept across drafts; Auto stores its distance-picked mode separately.</summary>
     public class CompFireMode : ThingComp
     {

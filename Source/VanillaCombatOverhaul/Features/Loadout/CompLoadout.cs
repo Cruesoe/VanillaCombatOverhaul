@@ -6,11 +6,6 @@ using Verse.AI;
 
 namespace VanillaCombatOverhaul
 {
-    public class CompProperties_Loadout : CompProperties
-    {
-        public CompProperties_Loadout() => compClass = typeof(CompLoadout);
-    }
-
     public class CompLoadout : ThingComp
     {
         public const int CheckIntervalTicks = 30;

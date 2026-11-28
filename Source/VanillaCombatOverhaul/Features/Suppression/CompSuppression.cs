@@ -5,11 +5,6 @@ using Verse.AI;
 
 namespace VanillaCombatOverhaul
 {
-    public class CompProperties_Suppression : CompProperties
-    {
-        public CompProperties_Suppression() => compClass = typeof(CompSuppression);
-    }
-
     public class CompSuppression : ThingComp
     {
         public const float CoverSearchRadius = 5.9f;
