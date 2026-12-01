@@ -8,7 +8,7 @@ namespace VanillaCombatOverhaul
     [HarmonyPatch]
     public static class Patch_VehicleComponent_ReduceDamageFromArmor
     {
-        public static bool Prepare() => TargetMethod() != null;
+        public static bool Prepare() => VehicleArmorCheck.FrameworkActive && TargetMethod() != null;
 
         public static MethodBase TargetMethod() => AccessTools.Method("Vehicles.VehicleComponent:ReduceDamageFromArmor");
 
