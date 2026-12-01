@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Slower movement while crawling under fire.</summary>
     public class StatPart_SuppressionCrawl : StatPart
     {
         public override void TransformValue(StatRequest req, ref float val)

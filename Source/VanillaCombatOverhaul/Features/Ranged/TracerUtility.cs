@@ -6,7 +6,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Draws a short glowing streak behind in-flight projectiles, colored by damage type.</summary>
     [StaticConstructorOnStartup]
     public static class TracerUtility
     {
@@ -34,7 +33,6 @@ namespace VanillaCombatOverhaul
             }
 
             var sizeScale = Mathf.Clamp(settings.tracerScale, 0.5f, 2f);
-            // The tail never reaches back past the muzzle.
             var length = Mathf.Min(BaseLength * sizeScale, traveled);
             if (length < 0.05f)
             {
@@ -48,7 +46,6 @@ namespace VanillaCombatOverhaul
             var scale = new Vector3(width, 1f, length);
             var rotation = Quaternion.LookRotation(dir);
 
-            // One material lookup for both quads.
             var material = MatFor(projectile);
 
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(mid, rotation, scale),

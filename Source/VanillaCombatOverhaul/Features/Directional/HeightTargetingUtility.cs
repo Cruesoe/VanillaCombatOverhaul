@@ -28,7 +28,6 @@ namespace VanillaCombatOverhaul
         private static readonly Texture2D IconTop =
             ContentFinder<Texture2D>.Get("UI/Commands/VCO_AimHead");
 
-        /// <summary>The height band this attacker is aiming for with a melee or ranged attack, or Undefined.</summary>
         public static BodyPartHeight GetTargetHeight(Thing instigator, bool melee)
         {
             var comp = instigator?.TryGetComp<CompHeightTarget>();
@@ -57,7 +56,6 @@ namespace VanillaCombatOverhaul
             return melee || !(pawn.CurrentEffectiveVerb?.verbProps.CausesExplosion ?? true);
         }
 
-        /// <summary>Shooting (ranged) or Melee (melee) at MinimumSkill or higher.</summary>
         public static bool MeetsSkillRequirement(Pawn pawn, bool melee)
         {
             var skill = pawn?.skills?.GetSkill(melee ? SkillDefOf.Melee : SkillDefOf.Shooting);
@@ -66,7 +64,6 @@ namespace VanillaCombatOverhaul
                    && skill.Level >= MinimumSkill;
         }
 
-        /// <summary>Whether the pawn can aim either kind of attack, for the button and enemies' arrival pick.</summary>
         public static bool CanAimAny(Pawn pawn) =>
             MeetsSkillRequirement(pawn, melee: false) || MeetsSkillRequirement(pawn, melee: true);
 
@@ -123,7 +120,7 @@ namespace VanillaCombatOverhaul
                 comp = comp
             };
 
-        /// <summary>Chance the targeted height band lands, from its share of coverage on that side, raised by skill with advanced accuracy on.</summary>
+        /// <summary>The targeted band's share of coverage on that side, raised by skill with advanced accuracy on.</summary>
         public static float ChanceToLand(Thing caster, Pawn target, BodyPartGroupDef side,
                                          BodyPartHeight height, DamageDef damage, bool melee)
         {
@@ -159,7 +156,7 @@ namespace VanillaCombatOverhaul
             return Mathf.Clamp01(1f - Mathf.Pow(1f - relative, skill));
         }
 
-        /// <summary>Weighted coverage on one side at one height; the reference the tests check <see cref="CoveragePair"/> against.</summary>
+        /// <summary>The reference the tests check <see cref="CoveragePair"/> against.</summary>
         public static float Coverage(Pawn target, BodyPartGroupDef side, DamageDef damage,
                                      BodyPartHeight height)
         {
@@ -175,7 +172,6 @@ namespace VanillaCombatOverhaul
             return total;
         }
 
-        /// <summary>Coverage at the height and at any height on one side, from a single walk of the body.</summary>
         public static void CoveragePair(Pawn target, BodyPartGroupDef side, DamageDef damage,
                                         BodyPartHeight height, out float atHeight, out float anyHeight)
         {

@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Combat Extended's mood penalty for being shot at: under fire, suppressed, then pinned.</summary>
     public class ThoughtWorker_UnderFire : ThoughtWorker
     {
         protected override ThoughtState CurrentStateInternal(Pawn p)

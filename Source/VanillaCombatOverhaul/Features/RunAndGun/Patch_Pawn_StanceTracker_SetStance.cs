@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Ends run-and-gun tracking once the shot is over.</summary>
     [HarmonyPatch(typeof(Pawn_StanceTracker), nameof(Pawn_StanceTracker.SetStance))]
     public static class Patch_Pawn_StanceTracker_SetStance
     {

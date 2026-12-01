@@ -5,7 +5,7 @@ namespace VanillaCombatOverhaul
 {
     public static class CombatContext
     {
-        // A stack, because shot reports nest (a tooltip built while AI evaluates targets).
+        // A stack: shot reports nest (a tooltip built while AI evaluates targets).
         private const int MaxDepth = 8;
         private static readonly ShotContext[] Stack = new ShotContext[MaxDepth];
         private static int depth;
@@ -21,7 +21,6 @@ namespace VanillaCombatOverhaul
             return false;
         }
 
-        /// <summary>Pushes shot context for the lifetime of the returned scope.</summary>
         public static Scope PushShot(Thing caster, Verb verb)
         {
             if (depth >= MaxDepth)
@@ -36,7 +35,7 @@ namespace VanillaCombatOverhaul
             return new Scope(true);
         }
 
-        /// <summary>Clears all context. Called when a game is created or loaded.</summary>
+        /// <summary>Called when a game is created or loaded.</summary>
         public static void Reset() => depth = 0;
 
         public readonly struct Scope : IDisposable

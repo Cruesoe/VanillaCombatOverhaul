@@ -11,7 +11,6 @@ namespace VanillaCombatOverhaul
 
         public SettingsTab CurrentTab = SettingsTab.Combat;
 
-        // ---- Melee -------------------------------------------------------------
         public bool enableParry = Shipped;
         // Exponent divisors in the parry formula: higher is easier to parry.
         public float parryFrontFactor = 1.5f;
@@ -22,17 +21,14 @@ namespace VanillaCombatOverhaul
         public bool enableCounterAttack = Shipped;
         public bool enablePointBlank = Shipped;
 
-        // ---- Damage ------------------------------------------------------------
         public bool enableDirectionalDamage = Shipped;
         public bool enableMeleeFlanking = Shipped;
         public bool enableHeightTargeting = Shipped;
 
-        // ---- Projectile wounds ------------------------------------------------
         public bool enableBulletWorker = Shipped;
         public float bulletStoppingPowerCap = 10f;
         public bool enableArrowWorker = Shipped;
 
-        // ---- Ranged ------------------------------------------------------------
         public bool enableAdvancedAccuracy = Shipped;
         public float accuracyScale = 5f;
         public bool enableEvasion = Shipped;
@@ -45,13 +41,11 @@ namespace VanillaCombatOverhaul
         // Miss-spread distribution, 0 to 5 (see FiringArcUtility.RadiusFor).
         public int firingArcType = 0;
         public bool enableVisibleTracers = Shipped;
-        // Scales tracer length and width together.
         public float tracerScale = 1f;
         // Drafted colonists with Fire at Will shoot while walking; runAndGunForNpcs extends it to everyone else.
         public bool enableRunAndGun = Shipped;
         public bool runAndGunForNpcs = true;
 
-        // ---- Fire modes --------------------------------------------------------
         public bool enableFireModes = Shipped;
         // Non-player pawns always choose by distance; this turns that off.
         public bool fireModesForNpcs = true;
@@ -62,21 +56,17 @@ namespace VanillaCombatOverhaul
         public FireModeTuning shortBurstTuning = FireModeTuning.ShortBurstDefaults();
         public FireModeTuning suppressionTuning = FireModeTuning.SuppressionDefaults();
 
-        // ---- Suppression -------------------------------------------------------
         public bool enableSuppression = Shipped;
         public float suppressionStrength = 1f;
-        // Pinned pawns drop prone and hold fire, and crawl when they move.
         public bool enableSuppressionPinning = Shipped;
         public bool enableSuppressionMood = Shipped;
 
-        // ---- Armor -------------------------------------------------------------
         // armorScale 2 always blocks at 100% leftover armor; penetrationScale multiplies weapon AP.
         public bool enableAdvancedArmor = Shipped;
         public float armorScale = 2f;
         public float penetrationScale = 2f;
         public bool enableArmorDurability = Shipped;
 
-        // ---- Loadouts ----------------------------------------------------------
         // Saved under its original name so existing settings files keep their choice.
         public bool enableAutoEquip = Shipped;
         // A replacement must score this many times the allowed current weapon.
@@ -84,7 +74,6 @@ namespace VanillaCombatOverhaul
         // Off: no loadout chooses a primary weapon, whatever its own option says.
         public bool enableAutoPrimary = Shipped;
 
-        // ---- Apparel coverage -------------------------------------------------
         public bool enableHandFeetPatch = Shipped;
         public bool enableAcidHeatPatch = Shipped;
         public bool enableThumpBluntPatch = Shipped;
@@ -95,7 +84,7 @@ namespace VanillaCombatOverhaul
         public bool enableArrayHeadsetPatch = Shipped;
         public bool enableApparelTweaks = Shipped;
 
-        // ---- Internal diagnostics (not shown in player settings) ---------------
+        // Internal diagnostics, not shown in settings.
         public bool verboseLogging = false;
         // Ticks between diagnostic dumps to the log; 0 turns the periodic dump off.
         public int diagnosticDumpIntervalTicks = 2500;

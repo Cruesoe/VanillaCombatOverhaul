@@ -6,11 +6,7 @@ using Verse.AI;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Shooting on the move. A pawn walking a goto starts a shot without stopping; while it walks, that shot's
-    /// aim and cooldown stances stop counting as busy, so the pather keeps going. Gates run cheapest first and
-    /// the target search only happens every CheckInterval ticks, for a moving pawn, with a hostile on the map.
-    /// </summary>
+    /// <summary>While a shot started on the move, its aim and cooldown stances stop counting as busy so the pather keeps going; the target search runs every CheckInterval ticks.</summary>
     public static class RunAndGunUtility
     {
         public const int CheckInterval = 15;
@@ -22,7 +18,6 @@ namespace VanillaCombatOverhaul
         public const float HeavyWeaponMass = 5f;
         private const int PruneAbove = 32;
 
-        // Pawns whose current shot started on the move, with the verb firing it.
         private static readonly Dictionary<Pawn, Verb> Active = new Dictionary<Pawn, Verb>();
         private static readonly List<Pawn> PruneBuffer = new List<Pawn>();
 
@@ -30,7 +25,6 @@ namespace VanillaCombatOverhaul
 
         public static void ResetState() => Active.Clear();
 
-        /// <summary>Called from the pather for a moving pawn every CheckInterval ticks.</summary>
         public static void TryShoot(Pawn pawn)
         {
             var settings = VCOMod.Settings;
@@ -95,7 +89,6 @@ namespace VanillaCombatOverhaul
             return (Thing)AttackTargetFinder.BestShootTargetFromCurrentPosition(pawn, flags);
         }
 
-        /// <summary>The pawn is walking while its run-and-gun shot aims, fires or cools down.</summary>
         public static bool ShootingOnTheMove(Pawn pawn, Verb verb) =>
             Active.TryGetValue(pawn, out var active) && active == verb && pawn.pather != null && pawn.pather.Moving;
 
@@ -113,7 +106,6 @@ namespace VanillaCombatOverhaul
             Active.Remove(pawn);
         }
 
-        /// <summary>Ticks-per-cell factor while a run-and-gun shot is under way.</summary>
         public static float MoveTicksFactor(Pawn pawn)
         {
             if (!Active.TryGetValue(pawn, out var verb))
@@ -128,7 +120,6 @@ namespace VanillaCombatOverhaul
             return weapon != null && weapon.def.BaseMass >= HeavyWeaponMass ? HeavyMoveTicksFactor : LightMoveTicksFactor;
         }
 
-        /// <summary>Applies the moving-shooter penalty to a freshly built shot report.</summary>
         public static void ApplyToShotReport(ref ShotReport report, Thing caster, Verb verb)
         {
             if (Active.Count == 0 || !(caster is Pawn pawn) || !ShootingOnTheMove(pawn, verb))

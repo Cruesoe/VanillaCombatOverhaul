@@ -2,10 +2,7 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Tuning for one fire mode. Accuracy divides the distance exponent of the shooter factor
-    /// (1.5 aims as if the target were at two thirds of the range); burst size is scaled, then capped.
-    /// </summary>
+    /// <summary>Accuracy divides the distance exponent of the shooter factor (1.5 aims as if the target were at two thirds of the range); burst size is scaled, then capped.</summary>
     public class FireModeTuning : IExposable
     {
         public float accuracy = 1f;

@@ -6,10 +6,8 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Pass/fail checks from the melee arena's counters; expected parry chances use the live MeleeHitChance curve.</summary>
     public static class MeleeAssertions
     {
-        /// <summary>Below this many attempts, rates are noise and the run proves nothing.</summary>
         private const long MinimumAttempts = 200;
 
         private const double ChanceTolerance = 0.03;
@@ -18,7 +16,6 @@ namespace VanillaCombatOverhaul
         // Four standard errors: a false failure about once in 15,000 checks.
         private const double SigmaTolerance = 4d;
 
-        /// <summary>Share of attacks a duel may lose to the parry budget before it counts as throttled.</summary>
         private const double DuelBudgetShare = 0.01;
 
         public static void Evaluate(MeleeArenaResult r)
@@ -39,7 +36,6 @@ namespace VanillaCombatOverhaul
 
             if (attempts < MinimumAttempts)
             {
-                // Too few samples for the rate checks below.
                 return;
             }
 
@@ -51,7 +47,6 @@ namespace VanillaCombatOverhaul
 
             if (r.Spec.defenderUnarmed)
             {
-                // An unarmed defender must never roll.
                 AssertUnarmedCannotParry(r);
                 return;
             }
@@ -60,7 +55,6 @@ namespace VanillaCombatOverhaul
             AssertRollHonorsChance(r);
         }
 
-        /// <summary>The combatants' melee skills must match the scenario.</summary>
         private static void AssertCombatantsMatchSpec(MeleeArenaResult r)
         {
             CheckSkillPinned(r, "attacker", "measured.attackerSkill", r.Spec.attackerMeleeSkill);
@@ -87,7 +81,6 @@ namespace VanillaCombatOverhaul
                       (reading.Min < 0 ? " (-1 means the pawn has no skills tracker)" : "")));
         }
 
-        /// <summary>Every attack from behind must be rejected by the facing gate, with none slipping past.</summary>
         private static void AssertRearNeverParries(MeleeArenaResult r)
         {
             var rear = r.Counter("parry.facing.Rear");
@@ -98,7 +91,6 @@ namespace VanillaCombatOverhaul
                 $"{rejected:N0} rejected of {rear:N0} rear-facing attacks"));
         }
 
-        /// <summary>Every body must have parts on each side after the group seeder runs.</summary>
         private static void AssertSeederCoverage(MeleeArenaResult r)
         {
             var gaps = r.Counter("directional.keep.noPartsOnSide");
@@ -108,7 +100,6 @@ namespace VanillaCombatOverhaul
                 gaps == 0 ? "no gaps" : $"{gaps:N0} damage instances found no part on the exposed side"));
         }
 
-        /// <summary>No defender may parry more than the budget in one window.</summary>
         private static void AssertBudgetRespected(MeleeArenaResult r)
         {
             var overruns = r.Counter("parry.budget.overrun");
@@ -120,7 +111,6 @@ namespace VanillaCombatOverhaul
                     : $"{overruns:N0} parries were banked past the cap"));
         }
 
-        /// <summary>The budget must be negligible in a duel.</summary>
         private static void AssertBudgetScopedToBeingOutnumbered(MeleeArenaResult r)
         {
             var spent = r.Counter("parry.reject.budgetSpent");
@@ -154,7 +144,6 @@ namespace VanillaCombatOverhaul
                 $"{successes:N0} parries by an unarmed defender"));
         }
 
-        /// <summary>The chance rolled must match the formula for the measured inputs.</summary>
         private static void AssertChanceMatchesCurve(MeleeArenaResult r)
         {
             // From stat values measured during the run, since light and injuries move MeleeHitChance.
@@ -196,7 +185,6 @@ namespace VanillaCombatOverhaul
                 ? r.ReadingAverage("measured.expectedChance")
                 : -1;
 
-        /// <summary>The success rate of the rolls must track the average chance offered.</summary>
         private static void AssertRollHonorsChance(MeleeArenaResult r)
         {
             var success = r.Counter("parry.success");
@@ -224,7 +212,6 @@ namespace VanillaCombatOverhaul
                 + $"and {SigmaTolerance:F0}x sigma {sigma:P1})"));
         }
 
-        /// <summary>Parry chance predicted from the vanilla MeleeHitChance curve read from the def.</summary>
         public static double PredictParryChance(MeleeArenaSpec spec)
         {
             var curve = StatDefOf.MeleeHitChance?.postProcessCurve;
@@ -249,9 +236,6 @@ namespace VanillaCombatOverhaul
         private static AssertionResult Check(string name, bool passed, string detail) =>
             new AssertionResult { Name = name, Passed = passed, Detail = detail };
 
-        // ------------------------------------------------------------- unit checks
-
-        /// <summary>Direct checks of the facing maths, without combat.</summary>
         public static List<AssertionResult> FacingSelfTest()
         {
             var results = new List<AssertionResult>();

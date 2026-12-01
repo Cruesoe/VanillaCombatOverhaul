@@ -4,10 +4,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Shot readout: vanilla's lines with the raw factors restored, then the skill-adjusted factors,
-    /// fire mode, suppression, evasion, incoming side and targeted-height chance appended.
-    /// </summary>
     [HarmonyPatch(typeof(ShotReport), nameof(ShotReport.GetTextReadout))]
     public static class Patch_ShotReport_GetTextReadout
     {

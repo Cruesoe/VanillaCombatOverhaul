@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The in-game test suite, built as its own mod into Tests\Mod (never shipped); Run-CombatTest.ps1 loads it beside the mod. -->
+  <!-- Built as its own mod into Tests\Mod, never shipped. -->
   <PropertyGroup>
     <RootNamespace>VanillaCombatOverhaul</RootNamespace>
     <AssemblyName>VanillaCombatOverhaul.Tests</AssemblyName>

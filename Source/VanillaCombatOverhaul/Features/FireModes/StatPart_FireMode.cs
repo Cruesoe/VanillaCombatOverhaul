@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Fire mode factor on a pawn stat, for the verb being cast or, outside a cast, the primary weapon.</summary>
     public abstract class StatPart_FireMode : StatPart
     {
         protected abstract float FactorFor(FireModeTuning tuning);

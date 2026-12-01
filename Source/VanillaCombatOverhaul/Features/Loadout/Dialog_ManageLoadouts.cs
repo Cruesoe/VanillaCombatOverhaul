@@ -206,7 +206,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>One vanilla carry group: which item, or the primary weapon's ammunition, and how many.</summary>
         private void DoStockRow(Rect row, LoadoutPolicy policy, InventoryStockGroupDef group, string groupLabel)
         {
             var entry = policy.StockFor(group);
@@ -279,7 +278,7 @@ namespace VanillaCombatOverhaul
             return group.DefaultThingDef?.FirstThingCategory?.LabelCap.ToString() ?? group.defName;
         }
 
-        /// <summary>Draws one carried item; returns true when its remove button was clicked.</summary>
+        /// <summary>Returns true when its remove button was clicked.</summary>
         private bool DoItemRow(Rect row, LoadoutItem item)
         {
             var icon = new Rect(row.x + 2f, row.y + 3f, 24f, 24f);

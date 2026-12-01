@@ -27,19 +27,14 @@
     <li>Ludeon.RimWorld.Odyssey</li>
   </loadAfter>
   <incompatibleWith>
-    <!-- Total-conversion combat overhauls that own the same hooks. -->
     <li>CETeam.CombatExtended</li>
     <li>Mlie.YayosCombat3</li>
     <li>Donald.VCR</li>
     <li>astryl.Impact</li>
-    <!-- Both mods would otherwise issue competing automatic equip jobs. -->
     <li>Snues.AutoArm</li>
-    <!-- Both mods would change burst size, aim time and hit chance for the same shot. -->
     <li>Aliza.VanillaFireModes</li>
-    <!-- Both mods would suppress the same pawns, stacking the penalties. -->
     <li>Mlie.Suppression</li>
     <li>misstall.combattweaks</li>
-    <!-- Both mods would start shots on the move and change the same stances. -->
     <li>roolo.RunAndGun</li>
     <li>MemeGoddess.RunAndGun</li>
   </incompatibleWith>

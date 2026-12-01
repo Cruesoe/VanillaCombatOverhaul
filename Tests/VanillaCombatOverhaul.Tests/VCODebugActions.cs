@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Dev-mode debug actions that run the checks on the current map and log the results.</summary>
     public static class VCODebugActions
     {
         private const string Category = "Vanilla Combat Overhaul";

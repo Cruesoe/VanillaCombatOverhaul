@@ -1,16 +1,6 @@
-<#
-    Fast static checks, run by Deploy-Mod.ps1 before every deploy. Exits 1 on any failure.
-
-    - Every translation key the code uses exists in the English keyed file, and every key in it is used.
-    - XML patches gate optional content by def or package ID, never by mod display name.
-    - Every texture the code loads with ContentFinder or MaterialPool exists.
-    - No code uses GameFont.Tiny.
-
-    The in-game combat suite is slower and separate: Tools\Run-CombatTest.ps1.
-#>
+# Static checks: translation keys, XML gating, textures and fonts. Exits 1 on any failure.
 [CmdletBinding()]
 param(
-    # Passed by Deploy-Mod.ps1; these checks only read the repo.
     [string] $RimWorldRoot
 )
 
@@ -24,7 +14,6 @@ $code = Get-ChildItem $source -Recurse -Filter *.cs |
     ForEach-Object { [System.IO.File]::ReadAllText($_.FullName) }
 $allCode = $code -join "`n"
 
-# --- translation keys -----------------------------------------------------------
 $keyedPath = Join-Path $repo 'Languages\English\Keyed\VanillaCombatOverhaul.xml'
 $keyed = [xml][System.IO.File]::ReadAllText($keyedPath)
 $defined = @{}
@@ -55,7 +44,6 @@ foreach ($key in $defined.Keys) {
     if (-not $used.ContainsKey($key)) { $failures.Add("Unused translation key: $key") }
 }
 
-# --- XML gating -----------------------------------------------------------------
 Get-ChildItem (Join-Path $repo 'Common') -Recurse -Filter *.xml | ForEach-Object {
     $text = [System.IO.File]::ReadAllText($_.FullName)
     if ($text -match 'PatchOperationFindMod') {
@@ -63,10 +51,8 @@ Get-ChildItem (Join-Path $repo 'Common') -Recurse -Filter *.xml | ForEach-Object
     }
 }
 
-# --- fonts ----------------------------------------------------------------------
 if ($allCode -match 'GameFont\.Tiny') { $failures.Add('GameFont.Tiny is used') }
 
-# --- textures -------------------------------------------------------------------
 $textureRoots = @('Textures', 'Common\Textures') | ForEach-Object { Join-Path $repo $_ } | Where-Object { Test-Path $_ }
 foreach ($m in [regex]::Matches($allCode, '(?:ContentFinder<Texture2D>\.Get|MaterialPool\.MatFrom)\("([^"]+)"')) {
     $path = $m.Groups[1].Value

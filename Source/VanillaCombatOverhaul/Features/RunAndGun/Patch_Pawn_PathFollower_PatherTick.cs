@@ -4,7 +4,6 @@ using Verse.AI;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Gives moving pawns a chance to start a shot every CheckInterval ticks.</summary>
     [HarmonyPatch(typeof(Pawn_PathFollower), nameof(Pawn_PathFollower.PatherTick))]
     public static class Patch_Pawn_PathFollower_PatherTick
     {

@@ -7,7 +7,7 @@
     </value>
   </Operation>
 
-  <!-- The column is added at load, so turning loadouts on or off needs a restart to show or hide it. -->
+  <!-- Added at load, so turning loadouts on or off needs a restart to show or hide the column. -->
   <Operation Class="VanillaCombatOverhaul.PatchOperationSettingGated">
     <setting>Loadouts</setting>
     <match Class="PatchOperationInsert">

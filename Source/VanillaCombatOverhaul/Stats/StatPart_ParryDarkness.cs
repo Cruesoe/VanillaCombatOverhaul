@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Applies Ideology's light-level melee offsets to parry aptitude.</summary>
     public class StatPart_ParryDarkness : StatPart
     {
         public override void TransformValue(StatRequest req, ref float val)

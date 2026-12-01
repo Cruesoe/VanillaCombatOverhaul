@@ -5,10 +5,7 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Vanilla drops old raw food and drugs the drug policy does not carry; items the loadout keeps are dropped
-    /// only beyond the loadout's count.
-    /// </summary>
+    /// <summary>Items the loadout keeps are dropped only beyond the loadout's count.</summary>
     [HarmonyPatch(typeof(JobGiver_DropUnusedInventory), "Drop")]
     public static class Patch_JobGiver_DropUnusedInventory_Drop
     {

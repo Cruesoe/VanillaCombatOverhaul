@@ -2,7 +2,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>A loadout's setting for one vanilla carry group: which item and how many.</summary>
     public class LoadoutStock : IExposable
     {
         public InventoryStockGroupDef group;

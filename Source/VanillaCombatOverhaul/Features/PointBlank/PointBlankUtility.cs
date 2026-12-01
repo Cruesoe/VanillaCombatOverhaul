@@ -6,14 +6,9 @@ using Verse.AI.Group;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Point-blank shooting: a skilled shooter in melee sometimes fires the gun in hand instead of
-    /// swinging it. The shot is the weapon's own verb with no warmup, started from the melee verb's
-    /// TryStartCastOn when called by Pawn_MeleeVerbs.TryMeleeAttack.
-    /// </summary>
+    /// <summary>The shot is the weapon's own verb with no warmup, started from the melee verb's TryStartCastOn when called by Pawn_MeleeVerbs.TryMeleeAttack.</summary>
     public static class PointBlankUtility
     {
-        /// <summary>Chance per eligible attack, indexed by Shooting level.</summary>
         private static readonly float[] ChanceBySkill =
         {
             0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f,
@@ -25,11 +20,9 @@ namespace VanillaCombatOverhaul
         /// <summary>Test-only: lets the arena's ordered (player-forced) attacks roll.</summary>
         public static bool IgnorePlayerForcedForTesting;
 
-        // Pawn and target of the TryMeleeAttack call in progress.
         private static Pawn meleeAttacker;
         private static Thing meleeTarget;
 
-        // Ranged verb being started as a point-blank shot.
         private static Verb startingVerb;
 
         // Point-blank verbs partway through a burst, so later shots also skip the melee lock. Not saved.
@@ -97,16 +90,15 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Called as a melee verb starts its cast; true when a point-blank shot was fired instead.</summary>
+        /// <summary>True when a point-blank shot was fired instead.</summary>
         public static bool TryReplace(Verb meleeVerb, LocalTargetInfo castTarg)
         {
             var pawn = meleeVerb.CasterPawn;
             if (pawn == null || pawn != meleeAttacker || castTarg.Thing != meleeTarget)
             {
-                return false;   // Not the attack TryMeleeAttack is making.
+                return false;
             }
 
-            // Only pawns holding a ranged weapon count as opportunities.
             var ranged = pawn.equipment?.PrimaryEq?.PrimaryVerb;
             if (ranged == null || ranged.verbProps.IsMeleeAttack)
             {
@@ -123,7 +115,6 @@ namespace VanillaCombatOverhaul
 
             if (!(castTarg.Thing is Pawn target) || target.Downed)
             {
-                // Pawns only, and never a downed one.
                 VCODiagnostics.CountFor(pawn, "pointblank.reject.target");
                 return false;
             }
@@ -205,7 +196,6 @@ namespace VanillaCombatOverhaul
             return job != null && job.playerForced && job.def == JobDefOf.AttackMelee;
         }
 
-        /// <summary>True while this verb is starting or bursting a point-blank shot.</summary>
         public static bool IsPointBlankCast(Verb verb)
         {
             if (verb == startingVerb)
@@ -229,7 +219,6 @@ namespace VanillaCombatOverhaul
             return false;
         }
 
-        /// <summary>Stops tracking a verb once its burst is over.</summary>
         public static void NotifyBurstProgress(Verb verb)
         {
             if (burstingVerbs.Count > 0 && !verb.Bursting)
@@ -277,7 +266,6 @@ namespace VanillaCombatOverhaul
             }
 
             VCODiagnostics.CountFor(pawn, "pointblank.success");
-            // Shot cooldown against the replaced swing's cooldown.
             VCODiagnostics.SampleFor(pawn, "pointblank.rangedCooldownTicks",
                 ranged.verbProps.AdjustedCooldownTicks(ranged, pawn));
             VCODiagnostics.SampleFor(pawn, "pointblank.meleeCooldownTicks",

@@ -109,7 +109,6 @@ namespace VanillaCombatOverhaul
         public static bool IsBurstMode(FireMode mode) =>
             mode == FireMode.ShortBurst || mode == FireMode.Suppression;
 
-        /// <summary>Whether the menu should list this mode for the pawn's current weapon.</summary>
         public static bool Offers(Pawn pawn, FireMode mode)
         {
             var verb = PrimaryVerb(pawn);
@@ -120,10 +119,7 @@ namespace VanillaCombatOverhaul
             return !IsBurstMode(mode) || CanChangeBurst(verb, verb.BurstShotCount);
         }
 
-        /// <summary>
-        /// The mode in force for this pawn firing this verb, or Default. <paramref name="distance"/> lets
-        /// Auto answer for a target not yet engaged; <paramref name="baseBurst"/> avoids re-reading BurstShotCount.
-        /// </summary>
+        /// <summary><paramref name="distance"/> lets Auto answer for a target not yet engaged; <paramref name="baseBurst"/> avoids re-reading BurstShotCount.</summary>
         public static FireMode ActiveMode(Pawn pawn, Verb verb, float? distance = null, int baseBurst = -1)
         {
             if (!ModesApplyTo(pawn) || !IsModeVerb(pawn, verb))
@@ -165,7 +161,6 @@ namespace VanillaCombatOverhaul
             return distance >= settings.fireModeShortBurstRange ? FireMode.ShortBurst : FireMode.Suppression;
         }
 
-        /// <summary>Records the distance-picked mode as a cast starts.</summary>
         public static void NoteTarget(Pawn pawn, LocalTargetInfo target)
         {
             if (!target.IsValid)
@@ -218,7 +213,6 @@ namespace VanillaCombatOverhaul
             return adjusted;
         }
 
-        /// <summary>Applies the shooter's mode to a freshly built shot report.</summary>
         public static void ApplyToShotReport(ref ShotReport report, Thing caster, Verb verb)
         {
             if (!(caster is Pawn pawn) || !ModesApplyTo(pawn))

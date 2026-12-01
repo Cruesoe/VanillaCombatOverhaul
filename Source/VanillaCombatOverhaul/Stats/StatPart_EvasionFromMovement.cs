@@ -4,7 +4,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Evasion from current movement; zero while stationary.</summary>
     public class StatPart_EvasionFromMovement : StatPart
     {
         public override void TransformValue(StatRequest req, ref float val)

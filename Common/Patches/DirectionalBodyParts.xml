@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
-  <!-- Adds directional groups to every BodyDef, modded races included (approach from Vanilla Combat Reloaded by Donald):
-       parts labeled "left" only from the left, "right" only from the right, everything else from both and midline,
-       the core part from every angle. Existing groups are kept. -->
+  <!-- Parts labeled "left" are reachable from the left, "right" from the right, the rest from both and the midline, the core part from every side. -->
 
   <Operation Class="VanillaCombatOverhaul.PatchOperationSettingGated">
     <setting>DirectionalDamage</setting>
     <match Class="PatchOperationSequence">
       <operations>
 
-        <!-- 1. Guarantee every part has a groups list to add to. -->
         <li Class="PatchOperationAdd">
           <success>Always</success>
           <xpath>Defs/BodyDef//li[def and not(groups)]</xpath>
@@ -19,8 +16,6 @@
           </value>
         </li>
 
-        <!-- 2. Not left-labeled, so reachable from the right.
-                translate() folds case, so "Left", "LEFT" and "left" all match. -->
         <li Class="PatchOperationAdd">
           <success>Always</success>
           <xpath>Defs/BodyDef//li[def][not(customLabel) or not(contains(translate(customLabel,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'left'))]/groups</xpath>
@@ -29,7 +24,6 @@
           </value>
         </li>
 
-        <!-- 3. Not right-labeled, so reachable from the left. -->
         <li Class="PatchOperationAdd">
           <success>Always</success>
           <xpath>Defs/BodyDef//li[def][not(customLabel) or not(contains(translate(customLabel,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'right'))]/groups</xpath>
@@ -38,7 +32,6 @@
           </value>
         </li>
 
-        <!-- 4. Reachable from both sides means it sits on the midline. -->
         <li Class="PatchOperationAdd">
           <success>Always</success>
           <xpath>Defs/BodyDef//groups[li[.='VCO_Left'] and li[.='VCO_Right']]</xpath>
@@ -47,7 +40,7 @@
           </value>
         </li>
 
-        <!-- 5. The core part is not an <li>, so it is missed above; it gets every side. -->
+        <!-- The core part is not an <li>, so the patches above miss it. -->
         <li Class="PatchOperationAdd">
           <success>Always</success>
           <xpath>Defs/BodyDef/corePart[not(groups)]</xpath>

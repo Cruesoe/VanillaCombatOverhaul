@@ -4,10 +4,7 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Runs <c>match</c> when the named settings flag is on, otherwise <c>nomatch</c>. Adapted from
-    /// Vanilla Combat Reloaded by Donald (DonaldKar). Flags are snapshotted on first use during def load.
-    /// </summary>
+    /// <summary>Runs match when the settings flag is on, else nomatch; flags are snapshotted on first use. Adapted from Vanilla Combat Reloaded by Donald (DonaldKar).</summary>
     public class PatchOperationSettingGated : PatchOperation
     {
         // Populated by RimWorld's XML deserializer via reflection, never assigned in code.
@@ -34,7 +31,7 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Drops the snapshot so a settings change is picked up on next restart's load.</summary>
+        /// <summary>Drops the snapshot so a settings change is picked up on the next restart.</summary>
         public static void InvalidateSnapshot() => activeFlags = null;
 
         protected override bool ApplyWorker(XmlDocument xml)

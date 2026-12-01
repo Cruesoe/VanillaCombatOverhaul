@@ -4,10 +4,8 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Scenario matrices and report formatting, shared by the debug actions and the headless run.</summary>
     public static class TestSuite
     {
-        /// <summary>Even fights, a mismatch each way, an unarmed control, crowd scenarios and the point-blank matrix.</summary>
         public static IEnumerable<MeleeArenaSpec> DefaultMatrix()
         {
             yield return new MeleeArenaSpec { label = "even-novice",   attackerMeleeSkill = 0,  defenderMeleeSkill = 0 };
@@ -35,7 +33,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Point-blank: the skill threshold, the chance table's low, middle and top, burst and bow weapons, and cases that must never shoot.</summary>
         public static IEnumerable<MeleeArenaSpec> PointBlankMatrix()
         {
             MeleeArenaSpec Shooter(string label, int shooting, string weapon = "Gun_Autopistol", int ticks = 6000) =>
@@ -75,8 +72,6 @@ namespace VanillaCombatOverhaul
             }
             return results;
         }
-
-        // ------------------------------------------------------------------ report
 
         public static string FormatReport(List<MeleeArenaResult> results, List<AssertionResult> facing,
                                           List<AssertionResult> armor = null)

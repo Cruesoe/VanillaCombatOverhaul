@@ -3,7 +3,7 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Field references to ShotReport's private fields; a renamed field throws at startup.</summary>
+    /// <summary>A renamed field throws at startup.</summary>
     internal static class ShotReportAccess
     {
         private static readonly AccessTools.StructFieldRef<ShotReport, float> EquipmentRef =

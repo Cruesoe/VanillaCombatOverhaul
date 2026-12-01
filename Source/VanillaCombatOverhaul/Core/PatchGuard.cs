@@ -9,7 +9,6 @@ namespace VanillaCombatOverhaul
         private static readonly Dictionary<string, TranspilerGuard> Guards =
             new Dictionary<string, TranspilerGuard>();
 
-        /// <summary>Declares the expected splice count for a named transpiler, from a static field of its patch class.</summary>
         public static TranspilerGuard Declare(string id, int expected = 1)
         {
             if (Guards.TryGetValue(id, out var existing))
@@ -21,7 +20,7 @@ namespace VanillaCombatOverhaul
             return guard;
         }
 
-        /// <summary>Logs an error for each transpiler that did not splice the expected number of times; call after PatchAll.</summary>
+        /// <summary>Logs an error for each transpiler that missed its expected splice count; call after PatchAll.</summary>
         public static void VerifyAll()
         {
             var broken = Guards.Values.Where(g => !g.Satisfied).ToList();
@@ -43,7 +42,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Snapshot for the in-game diagnostics readout.</summary>
         public static IEnumerable<TranspilerGuard> All => Guards.Values;
     }
 }

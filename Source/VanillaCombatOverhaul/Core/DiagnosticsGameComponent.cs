@@ -2,7 +2,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Writes the diagnostic counters to the log on an interval while verbose logging is on.</summary>
     public class DiagnosticsGameComponent : GameComponent
     {
         private int lastDumpTick;
@@ -26,7 +25,6 @@ namespace VanillaCombatOverhaul
             }
             lastDumpTick = now;
 
-            // Nothing recorded since the last dump.
             if (!VCODiagnostics.HasData)
             {
                 return;

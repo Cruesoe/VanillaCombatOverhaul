@@ -4,7 +4,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Clears the square around the map center the test arenas use to flat, open, unroofed soil.</summary>
     public static class TestArenaUtility
     {
         // Arenas reach 40 cells east of the center (long-range ranged tests) and about 24 north and south.
@@ -12,7 +11,7 @@ namespace VanillaCombatOverhaul
 
         private static readonly List<Thing> TmpThings = new List<Thing>();
 
-        /// <summary>Removes everything but player pawns from the arena square and lays soil; returns how many things went.</summary>
+        /// <summary>Returns how many things were removed.</summary>
         public static int PrepareArena(Map map)
         {
             var removed = 0;

@@ -7,7 +7,6 @@ using Verse.AI;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Loadout checks on a live map: kept inventory, sidearm swaps, item stocking and save migration.</summary>
     public static class LoadoutAssertions
     {
         public static List<AssertionResult> MapTests(Map map)
@@ -76,7 +75,6 @@ namespace VanillaCombatOverhaul
                 inventory.Remove(steel);
                 steel.Destroy();
 
-                // Sidearm swap when an enemy reaches a drafted shooter.
                 pawn.drafter.Drafted = true;
                 var enemy = PawnGenerator.GeneratePawn(enemyFaction.def.basicMemberKind ?? PawnKindDefOf.Villager, enemyFaction);
                 enemy.equipment?.DestroyAllEquipment();
@@ -107,7 +105,6 @@ namespace VanillaCombatOverhaul
                 comp.ToggleSidearm();
                 pawn.drafter.Drafted = false;
 
-                // Stocking: the job giver fetches missing items.
                 inventory.Remove(herbs);
                 policy.carrySidearm = false;
                 var pile = ThingMaker.MakeThing(medicine);
@@ -130,7 +127,6 @@ namespace VanillaCombatOverhaul
                           + $"job {pawn.CurJobDef?.defName}"
                         : $"{job.def.defName} {job.targetA.Thing?.def.defName} x{job.count}"));
 
-                // Migration of an old apparel-policy weapon filter.
                 var apparel = pawn.outfits.CurrentApparelPolicy;
                 var legacyFilter = new ThingFilter();
                 legacyFilter.SetAllow(knife, true);
@@ -175,7 +171,6 @@ namespace VanillaCombatOverhaul
             return results;
         }
 
-        /// <summary>Loadout stock drives vanilla's carry settings, seeds from colonists, and replaces the carry columns.</summary>
         private static List<AssertionResult> StockTests(Pawn pawn, LoadoutPolicy policy, AutoEquipPolicyComponent scratch)
         {
             var results = new List<AssertionResult>();
@@ -216,7 +211,6 @@ namespace VanillaCombatOverhaul
             return results;
         }
 
-        /// <summary>With Progression: Ammunition, the ammo stock follows the primary weapon.</summary>
         private static List<AssertionResult> AmmunitionTests(Pawn pawn, LoadoutPolicy policy)
         {
             var results = new List<AssertionResult>();
@@ -267,7 +261,6 @@ namespace VanillaCombatOverhaul
             return results;
         }
 
-        /// <summary>A locked sidearm beats a better one, and strong shooters keep the gun up close.</summary>
         private static List<AssertionResult> SidearmChoiceTests(Map map, Pawn pawn, CompLoadout comp, ThingDef knife, List<Thing> spawned)
         {
             var results = new List<AssertionResult>();

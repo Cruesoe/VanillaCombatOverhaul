@@ -3,10 +3,7 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Pins Rand across map generation in a seeded test run; inert otherwise. Parallel parts of map
-    /// generation still vary between runs, so the suite's tolerances are statistical.
-    /// </summary>
+    /// <summary>Pins Rand across map generation in a seeded test run; inert otherwise. Parallel parts of map generation still vary, so the suite's tolerances are statistical.</summary>
     [HarmonyPatch(typeof(MapGenerator), nameof(MapGenerator.GenerateMap))]
     public static class Patch_MapGenerator_GenerateMap
     {

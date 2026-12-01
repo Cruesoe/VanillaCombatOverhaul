@@ -3,7 +3,7 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Explains how much suppression this pawn takes to be suppressed and pinned; leaves the value alone.</summary>
+    /// <summary>Explains the threshold; leaves the value alone.</summary>
     public class StatPart_SuppressionThreshold : StatPart
     {
         public override void TransformValue(StatRequest req, ref float val)

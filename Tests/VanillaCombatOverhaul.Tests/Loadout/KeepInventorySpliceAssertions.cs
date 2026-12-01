@@ -6,7 +6,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Runs the kept-inventory splice on synthetic foreach and for loops over innerContainer, the two shapes the game compiles.</summary>
     public static class KeepInventorySpliceAssertions
     {
         private static readonly FieldInfo InnerContainer =

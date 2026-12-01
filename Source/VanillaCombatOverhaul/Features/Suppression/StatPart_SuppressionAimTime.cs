@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Slower aiming while suppressed.</summary>
     public class StatPart_SuppressionAimTime : StatPart
     {
         public override void TransformValue(StatRequest req, ref float val)

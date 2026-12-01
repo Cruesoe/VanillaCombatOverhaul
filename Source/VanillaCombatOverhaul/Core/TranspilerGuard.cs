@@ -1,6 +1,5 @@
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Expected splice count for a transpiler; checked after patching so a transpiler that finds no target logs an error.</summary>
     public sealed class TranspilerGuard
     {
         public readonly string Id;

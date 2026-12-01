@@ -6,10 +6,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Adds the loadout's items, sidearm and swapped-out primary to the list of things a pawn keeps
-    /// when unloading its inventory, beside vanilla's drug policy and medicine entries.
-    /// </summary>
     [HarmonyPatch(typeof(Pawn_InventoryTracker), nameof(Pawn_InventoryTracker.FirstUnloadableThing), MethodType.Getter)]
     public static class Patch_Pawn_InventoryTracker_FirstUnloadableThing
     {
@@ -37,7 +33,7 @@ namespace VanillaCombatOverhaul
         public static void Postfix(Pawn_InventoryTracker __instance, ref ThingCount __result) =>
             LoadoutUtility.AvoidUnloadingKeptWeapon(__instance.pawn, ref __result);
 
-        /// <summary>Inserts the AddKeptItems call before the loop over innerContainer; returns false if no loop was found.</summary>
+        /// <summary>Returns false if no loop was found.</summary>
         internal static bool Splice(List<CodeInstruction> codes)
         {
             var index = FindItemLoopStart(codes);
@@ -60,7 +56,7 @@ namespace VanillaCombatOverhaul
             return true;
         }
 
-        /// <summary>Finds the first instruction of the loop over innerContainer, compiled as a foreach or an indexed for loop.</summary>
+        /// <summary>The loop over innerContainer, compiled as a foreach or an indexed for loop.</summary>
         private static int FindItemLoopStart(List<CodeInstruction> codes)
         {
             for (var i = 0; i < codes.Count; i++)

@@ -4,7 +4,6 @@ using Verse.AI;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Right-click option to pick up a melee weapon and lock it as the colonist's sidearm.</summary>
     public class FloatMenuOptionProvider_CarrySidearm : FloatMenuOptionProvider
     {
         protected override bool Drafted => true;

@@ -5,12 +5,6 @@ using Verse.AI;
 
 namespace VanillaCombatOverhaul
 {
-    public class CompProperties_Suppression : CompProperties
-    {
-        public CompProperties_Suppression() => compClass = typeof(CompSuppression);
-    }
-
-    /// <summary>A pawn's suppression level, its decay, its overhead icon, and going prone when pinned.</summary>
     public class CompSuppression : ThingComp
     {
         public const float CoverSearchRadius = 5.9f;
@@ -27,10 +21,8 @@ namespace VanillaCombatOverhaul
 
         public Pawn Pawn => parent as Pawn;
 
-        /// <summary>Raw suppression, as added by each round.</summary>
         public float Level => level;
 
-        /// <summary>Raw suppression at which this pawn is suppressed, from mood and nerves, cached briefly.</summary>
         public float Threshold
         {
             get
@@ -84,7 +76,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Pinned pawns drop prone and stop firing; non-player pawns first crawl to nearby cover.</summary>
         private void TryPinDown(Pawn pawn, IntVec3 source)
         {
             var settings = VCOMod.Settings;
@@ -119,7 +110,6 @@ namespace VanillaCombatOverhaul
             VCODiagnostics.CountFor(pawn, "suppression.pinned");
         }
 
-        /// <summary>Called when the pawn gets up after the longest prone stretch while still pinned.</summary>
         public void Notify_MaxProneReached()
         {
             nextPinTick = Find.TickManager.TicksGame + UnpinnedAfterMaxProneTicks;

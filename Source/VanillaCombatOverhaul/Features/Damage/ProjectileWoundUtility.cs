@@ -4,13 +4,10 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>
-    /// Vanilla Combat Reloaded's bullet and arrow wounds, applied by intercepting
-    /// <see cref="DamageWorker_AddInjury"/>. Armor that reduced the hit cancels them.
-    /// </summary>
+    /// <summary>Armor that reduced the hit cancels the wounds.</summary>
     public static class ProjectileWoundUtility
     {
-        /// <summary>Reloaded's cut-extra-targets curve, used when stopping power is below 1.</summary>
+        /// <summary>Used when stopping power is below 1.</summary>
         public static readonly SimpleCurve FragmentTargets = new SimpleCurve
         {
             new CurvePoint(0f, 0f),
@@ -38,10 +35,7 @@ namespace VanillaCombatOverhaul
                 : BulletWoundKind.Mushroom;
         }
 
-        /// <summary>
-        /// Stopping power of the round that produced this <see cref="DamageInfo"/>, cached per weapon.
-        /// Multi-projectile weapons only expose the first verb's projectile.
-        /// </summary>
+        /// <summary>Cached per weapon; multi-projectile weapons only expose the first verb's projectile.</summary>
         public static float StoppingPowerFor(DamageInfo dinfo)
         {
             var weapon = dinfo.Weapon;
@@ -63,10 +57,7 @@ namespace VanillaCombatOverhaul
             return dinfo.Def?.defaultStoppingPower ?? 0f;
         }
 
-        /// <summary>
-        /// Vanilla's Bullet, or any ranged damage that wounds with gunshots through the base injury worker
-        /// (Biotech's toxic needles, Odyssey's trait bullets, modded bullets); cached per def.
-        /// </summary>
+        /// <summary>Any ranged damage that wounds through the base injury worker (Bullet, Biotech's toxic needles, Odyssey's trait bullets, modded bullets); cached per def.</summary>
         public static bool IsBulletDef(DamageDef def)
         {
             if (def == null)
@@ -131,7 +122,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Adds nearby outside parts the pawn still has, for an arrow's second wound.</summary>
         public static void AddNearbyExternalParts(Pawn pawn, BodyPartRecord hit, List<BodyPartRecord> into)
         {
             var start = into.Count;
@@ -146,7 +136,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Adds the hit part and its parents out to the first outside part.</summary>
         public static void AddPassThroughChain(BodyPartRecord hit, List<BodyPartRecord> into)
         {
             for (var part = hit; part != null; part = part.parent)
@@ -159,7 +148,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Moves <paramref name="count"/> randomly chosen entries to the front of the list.</summary>
         public static void ShuffleFront(List<BodyPartRecord> list, int count)
         {
             for (var i = 0; i < count && i < list.Count; i++)

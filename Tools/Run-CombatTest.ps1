@@ -1,28 +1,6 @@
 <#
-    Runs the in-game combat test suite against the deployed mod on RimWorld 1.7 and reports pass/fail.
-
-    RimWorld starts with -savedatafolder pointing at a throwaway folder, so the run has its own config
-    and saves, and with -mod naming the mods to load, so your real ModsConfig.xml is not touched.
-    1.7 always writes Player.log to the real LocalLow\...\Logs folder (and renames the previous one to
-    Player-prev.log on start), so the run passes -NoFileLog and captures the game's console log from
-    standard output into the sandbox instead. Your saves and Player.log are left alone.
-
-    The suite itself is a separate dev-only mod, Tests\Mod (cruesoe.vanillacombatoverhaul.tests), built by
-    Deploy-Mod.ps1 from Tests\VanillaCombatOverhaul.Tests and never shipped. For the run it is copied into
-    Mods\Vanilla Combat Overhaul Tests and loaded after the mod; the folder is removed afterwards.
-
-    A run fails if any check fails, if the game logs an exception, or if it logs any warning or error
-    other than the known engine and other-mod noise listed in $noise.
-
-    Exit codes:  0 = all checks passed, no exceptions
-                 1 = a check failed or an exception was logged
-                 2 = no report (crash, timeout, bad setup or stale deploy)
-
-    Usage:
-        .\Run-CombatTest.ps1                  # unseeded
-        .\Run-CombatTest.ps1 -Seed 12345      # pinned seed, for regression checks
-        .\Run-CombatTest.ps1 -KeepSandbox     # keep the folder with the log and results
-        .\Run-CombatTest.ps1 -ExtraMods ferny.ProgressionAmmunition   # also load other installed mods by package ID
+    Runs the in-game combat test suite against the deployed mod on RimWorld 1.7, in a throwaway save-data folder.
+    Exit codes: 0 all checks passed, 1 a check failed or an exception was logged, 2 no report.
 #>
 [CmdletBinding()]
 param(
@@ -38,10 +16,8 @@ $ErrorActionPreference = 'Stop'
 $exe = Join-Path $RimWorldPath 'RimWorld.exe'
 if (-not (Test-Path $exe)) { Write-Error "RimWorld 1.7 not found at $exe"; exit 2 }
 
-# --- the deployed copy must be the build in this repo -------------------------
 $repo = Split-Path $PSScriptRoot -Parent
 $dllName = 'VanillaCombatOverhaul.dll'
-# Each version folder's built assembly must match its deployed copy.
 $builds = @('1.6', '1.7') | ForEach-Object { Join-Path $repo "$_\Assemblies\$dllName" } | Where-Object { Test-Path $_ }
 if (-not $builds) { Write-Error "Mod assembly not built under $repo\1.6 or 1.7"; exit 2 }
 
@@ -59,7 +35,6 @@ foreach ($dll in $builds) {
     }
 }
 
-# --- the test suite mod, copied into Mods for the run only -----------------------
 $testMod = Join-Path $repo 'Tests\Mod'
 $testPackageId = ([xml](Get-Content (Join-Path $testMod 'About\About.xml') -Raw)).ModMetaData.packageId
 if (-not (Test-Path (Join-Path $testMod '1.7\Assemblies\VanillaCombatOverhaul.Tests.dll'))) {
@@ -75,7 +50,6 @@ if (Test-Path $testTarget) {
     }
 }
 
-# --- throwaway save-data folder -------------------------------------------------
 $sandbox = Join-Path $env:TEMP "vco-test-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
 $configDir = Join-Path $sandbox 'Config'
 New-Item -ItemType Directory -Path $configDir -Force | Out-Null
@@ -150,7 +124,6 @@ try {
     }
 }
 finally {
-    # The test suite lives in Mods only for the run.
     if (Test-Path $testTarget) { Remove-Item -LiteralPath $testTarget -Recurse -Force -ErrorAction SilentlyContinue }
     if ($KeepSandbox -or $exitCode -ne 0) {
         Write-Host "Sandbox kept at $sandbox"

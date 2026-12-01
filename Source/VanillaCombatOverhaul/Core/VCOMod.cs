@@ -13,7 +13,7 @@ namespace VanillaCombatOverhaul
         private Vector2 scrollPosition;
         private SettingsTab drawnTab = SettingsTab.Combat;
 
-        /// <summary>Content height measured on the previous frame, per tab, for sizing the scroll view.</summary>
+        /// <summary>Content height per tab, measured on the previous frame.</summary>
         private readonly Dictionary<SettingsTab, float> contentHeights =
             new Dictionary<SettingsTab, float>();
 
@@ -128,8 +128,6 @@ namespace VanillaCombatOverhaul
 
         private static TabRecord Tab(string key, SettingsTab tab) =>
             new TabRecord(key.Translate(), () => Settings.CurrentTab = tab, () => Settings.CurrentTab == tab);
-
-        // ------------------------------------------------------------------ tabs
 
         private static void DrawCombat(Listing_Standard l, VCOSettings s)
         {
@@ -287,8 +285,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        // --------------------------------------------------------------- helpers
-
         /// <summary>Clickable foldout heading; returns true while the section is expanded.</summary>
         private static bool Section(Listing_Standard l, string key)
         {
@@ -326,7 +322,6 @@ namespace VanillaCombatOverhaul
         private static void Toggle(Listing_Standard l, string key, ref bool value,
                                    bool restartRequired = false, string requirementKey = null)
         {
-            // A requirement grays the option out and makes it inert.
             requirementKey ??= requirement;
             if (!ToggleText.TryGetValue((key, restartRequired, requirementKey), out var text))
             {
@@ -363,7 +358,7 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>A labeled slider snapped to <paramref name="step"/>; the label takes the value as {0}. Inert while a requirement is set.</summary>
+        /// <summary>Snapped to step; the label takes the value as {0}. Inert while a requirement is set.</summary>
         private static float Slider(Listing_Standard l, string key, float value, float min, float max,
                                     float step, string format)
         {
@@ -391,7 +386,7 @@ namespace VanillaCombatOverhaul
             return requirement != null ? value : Mathf.Clamp(GenMath.RoundTo(result, step), min, max);
         }
 
-        /// <summary>Starts options that depend on a switch, grayed out and inert with the requirement in their tooltip while it is off; returns the requirement to restore after them.</summary>
+        /// <summary>Grays out the options that follow while their switch is off; returns the requirement to restore after them.</summary>
         private static string BeginDependent(bool available, string requirementKey)
         {
             var previous = requirement;

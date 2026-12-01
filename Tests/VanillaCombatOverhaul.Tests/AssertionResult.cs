@@ -1,6 +1,5 @@
 namespace VanillaCombatOverhaul
 {
-    /// <summary>One named pass/fail check in a test report.</summary>
     public class AssertionResult
     {
         public string Name;

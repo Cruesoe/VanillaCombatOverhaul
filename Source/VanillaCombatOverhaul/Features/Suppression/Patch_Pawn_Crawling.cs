@@ -3,7 +3,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Pinned pawns that move use vanilla's crawling pose and gait.</summary>
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.Crawling), MethodType.Getter)]
     public static class Patch_Pawn_Crawling
     {

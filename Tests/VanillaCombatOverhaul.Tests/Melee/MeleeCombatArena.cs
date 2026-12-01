@@ -8,10 +8,8 @@ using Verse.AI;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Spawns a melee fight with pinned skills and weapons, ticks it directly and reports the diagnostic counters.</summary>
     public static class MeleeCombatArena
     {
-        /// <summary>Attacker positions around a defender, orthogonals first.</summary>
         private static readonly IntVec3[] RingOffsets =
         {
             IntVec3.East, IntVec3.West, IntVec3.North, IntVec3.South,
@@ -47,7 +45,6 @@ namespace VanillaCombatOverhaul
                 Rand.PushState(spec.seed);
             }
 
-            // Overrides for this run, restored afterwards.
             var settings = VCOMod.Settings;
             var restoreBudget = settings?.parryBudgetPerWindow ?? 0;
             var budgetOverridden = settings != null && spec.parryBudgetOverride > 0;
@@ -119,10 +116,7 @@ namespace VanillaCombatOverhaul
             return result;
         }
 
-        /// <summary>
-        /// A humanlike faction for the attackers, chosen by defName and made hostile if needed; <paramref name="restore"/>
-        /// puts its goodwill or relation back afterwards, or is null when nothing changed.
-        /// </summary>
+        /// <summary>Made hostile if needed; <paramref name="restore"/> puts its goodwill or relation back afterwards, or is null when nothing changed.</summary>
         private static Faction HostileHumanlikeFaction(out Action restore)
         {
             restore = null;
@@ -163,7 +157,6 @@ namespace VanillaCombatOverhaul
             return faction;
         }
 
-        /// <summary>Ends a run that could not start with a failed assertion.</summary>
         private static MeleeArenaResult Abort(MeleeArenaResult result, string reason)
         {
             Log.Error("[VCO] Arena aborted: " + reason);
@@ -176,9 +169,6 @@ namespace VanillaCombatOverhaul
             return result;
         }
 
-        // ------------------------------------------------------------------ setup
-
-        /// <summary>Places each defender with its attackers around it, keeping groups apart.</summary>
         private static void SpawnCombatants(MeleeArenaSpec spec, Map map, Faction enemyFaction,
                                             ThingDef attackerWeapon, ThingDef defenderWeapon,
                                             List<Pawn> attackers, List<int> attackerTarget,
@@ -188,7 +178,6 @@ namespace VanillaCombatOverhaul
             var perDefender = Mathf.Clamp(spec.attackersPerDefender, 1, RingOffsets.Length);
             var used = new HashSet<IntVec3>();
 
-            // Wider spacing for groups larger than a pair.
             var radius = 25 + (perDefender * 10);
 
             for (var i = 0; i < spec.pairs; i++)
@@ -259,7 +248,6 @@ namespace VanillaCombatOverhaul
             return n;
         }
 
-        /// <summary>How many generated pawns to discard before giving up on a clean one.</summary>
         private const int GenerationAttempts = 25;
 
         /// <summary>Sets a skill and reads it back, since aptitudes and disabled skills change the result.</summary>
@@ -293,7 +281,6 @@ namespace VanillaCombatOverhaul
                     continue;
                 }
 
-                // Strips what would move MeleeHitChance between pawns.
                 candidate.health.RemoveAllHediffs();
                 candidate.story?.traits?.allTraits?.Clear();
                 candidate.apparel?.DestroyAll();
@@ -342,8 +329,6 @@ namespace VanillaCombatOverhaul
             return def;
         }
 
-        // ------------------------------------------------------------------ run
-
         private static void RunTicks(MeleeArenaSpec spec, List<Pawn> attackers, List<int> attackerTarget,
                                      List<Pawn> defenders, ThingDef attackerWeapon, ThingDef defenderWeapon)
         {
@@ -363,7 +348,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Heals combatants, replaces lost weapons and re-issues orders; only the attackers attack.</summary>
         private static void Refresh(List<Pawn> attackers, List<int> attackerTarget, List<Pawn> defenders,
                                     ThingDef attackerWeapon, ThingDef defenderWeapon,
                                     int attackerSkill, int defenderSkill, int attackerShootingSkill)
@@ -381,14 +365,12 @@ namespace VanillaCombatOverhaul
 
                 Revive(attacker, attackerWeapon, attackerSkill, attackerShootingSkill);
 
-                // Samples the live stat values the formula sees.
                 SampleFormulaInputs(attacker, defender);
 
                 Engage(attacker, defender);
             }
         }
 
-        /// <summary>Samples the two live values the parry formula uses.</summary>
         private static void SampleFormulaInputs(Pawn attacker, Pawn defender)
         {
             if (attacker == null || defender == null || attacker.Dead || defender.Dead
@@ -412,7 +394,6 @@ namespace VanillaCombatOverhaul
 
         }
 
-        /// <summary>Independent prediction for one parry attempt, from the probe's inputs; averaged per attempt.</summary>
         private static void SampleExpectedChance(Pawn defender, Pawn attacker, float directionFactor)
         {
             var aptitude = defender.GetStatValue(VCO_StatDefOf.VCO_ParryChance);
@@ -465,7 +446,6 @@ namespace VanillaCombatOverhaul
             }
         }
 
-        /// <summary>Keeps the defender standing in a combat stance without attacking.</summary>
         private static void HoldPosition(Pawn pawn)
         {
             if (pawn == null || pawn.Dead || !pawn.Spawned || pawn.Downed)

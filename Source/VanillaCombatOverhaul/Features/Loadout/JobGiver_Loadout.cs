@@ -6,7 +6,6 @@ using Verse.AI;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Keeps a colonist's gear in line with its loadout: primary weapon, melee sidearm, carried items.</summary>
     public sealed class JobGiver_Loadout : ThinkNode_JobGiver
     {
         public const int WeaponRetryTicks = 600;
@@ -26,7 +25,6 @@ namespace VanillaCombatOverhaul
             nextPruneTick = 0;
         }
 
-        /// <summary>Drops passed retry times, which act the same as none, so pawns no longer around are forgotten.</summary>
         private static void Prune(int now)
         {
             if (now < nextPruneTick)
@@ -120,7 +118,7 @@ namespace VanillaCombatOverhaul
             return weaponJob;
         }
 
-        /// <summary>The next primary weapon or sidearm job; a null policy means primary-only, from any weapon.</summary>
+        /// <summary>A null policy means primary-only, from any weapon.</summary>
         private static Job WeaponJob(Pawn pawn, LoadoutPolicy policy, int now)
         {
             var settings = VCOMod.Settings;
@@ -255,10 +253,7 @@ namespace VanillaCombatOverhaul
             return null;
         }
 
-        /// <summary>
-        /// A job carrying one melee weapon other than the sidearm and a swapped-out primary to storage. Only on a
-        /// home map with no unload pending, so weapons brought back by a caravan or carried on an away map are left alone.
-        /// </summary>
+        /// <summary>Only on a home map with no unload pending, so weapons brought back by a caravan or carried on an away map are left alone.</summary>
         private static Job StowSurplusSidearmJob(Pawn pawn)
         {
             if (!pawn.Map.IsPlayerHome || pawn.inventory.UnloadEverything)

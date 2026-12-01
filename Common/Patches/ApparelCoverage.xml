@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-  <!-- Vanilla Combat Reloaded's coverage and layering pack, settings-gated. DLC items are matched by def, so each patch is skipped when its DLC or item is absent. -->
+  <!-- Settings-gated; each patch is skipped when its DLC or item is absent. -->
 
   <Operation Class="VanillaCombatOverhaul.PatchOperationSettingGated">
     <setting>ThumpBluntPatch</setting>

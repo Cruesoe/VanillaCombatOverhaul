@@ -3,10 +3,8 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Which side of a target an attack arrives from, shared by parrying and directional damage.</summary>
     public static class FacingUtility
     {
-        /// <summary>Facing of an attack traveling from <paramref name="origin"/> onto <paramref name="target"/>.</summary>
         public static AttackFacing Relative(IntVec3 origin, Thing target)
         {
             // Downed pawns count every attack as frontal.
@@ -23,7 +21,6 @@ namespace VanillaCombatOverhaul
             return FromTravelAngle(Quaternion.LookRotation(offset).eulerAngles.y, target);
         }
 
-        /// <summary>Facing from a direction of travel, for damage whose instigator is gone or unspawned.</summary>
         public static AttackFacing FromTravelAngle(float travelAngle, Thing target)
         {
             if (target is Pawn p && p.Downed)
@@ -33,7 +30,6 @@ namespace VanillaCombatOverhaul
             return FromTravelAngleFor(travelAngle, target.Rotation);
         }
 
-        /// <summary>Facing for a travel angle against a target rotation.</summary>
         public static AttackFacing FromTravelAngleFor(float travelAngle, Rot4 targetRotation)
         {
             var incoming = Rot4.FromAngleFlat(travelAngle);

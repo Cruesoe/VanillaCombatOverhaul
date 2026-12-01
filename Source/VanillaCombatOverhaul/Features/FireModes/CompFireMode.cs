@@ -4,12 +4,7 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    public class CompProperties_FireMode : CompProperties
-    {
-        public CompProperties_FireMode() => compClass = typeof(CompFireMode);
-    }
-
-    /// <summary>A pawn's chosen fire mode, kept across drafts; Auto stores its distance-picked mode separately.</summary>
+    /// <summary>Kept across drafts; Auto stores its distance-picked mode separately.</summary>
     public class CompFireMode : ThingComp
     {
         private FireMode mode = FireMode.Default;
@@ -22,7 +17,6 @@ namespace VanillaCombatOverhaul
 
         public bool AutoSelect => autoSelect;
 
-        /// <summary>The mode auto selection picked for the current target.</summary>
         public FireMode AutoMode => autoMode;
 
         public void SetMode(FireMode value)

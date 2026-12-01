@@ -4,7 +4,6 @@ using Verse;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Rolls the parry before vanilla's hit roll; a parried attack ends as a miss.</summary>
     [HarmonyPatch(typeof(Verb_MeleeAttack), "TryCastShot")]
     public static class Patch_Verb_MeleeAttack_TryCastShot
     {
@@ -18,7 +17,7 @@ namespace VanillaCombatOverhaul
             }
             if (!ParryUtility.TryParry(__instance))
             {
-                return true;   // Nothing parried; let vanilla resolve the attack.
+                return true;
             }
 
             // Reported as a miss, so cooldown and stance handling stay vanilla's.

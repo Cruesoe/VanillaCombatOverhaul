@@ -2,7 +2,7 @@ using System;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>Checks for point-blank scenarios; the expected chance table is written out independently of the mod's.</summary>
+    /// <summary>The expected chance table is written out independently of the mod's.</summary>
     public static class PointBlankAssertions
     {
         private static readonly double[] DesignTable =
@@ -15,7 +15,6 @@ namespace VanillaCombatOverhaul
         private const long MinimumMeleeAttacks = 200;
         private const double SigmaTolerance = 4d;
 
-        /// <summary>Share of passed rolls allowed to fall back to melee because the shot would not start.</summary>
         private const double MaxFallbackShare = 0.05;
 
         public static double ExpectedChance(int shootingSkill) =>
@@ -102,7 +101,6 @@ namespace VanillaCombatOverhaul
                 $"expected shooting {expected}, saw {reading.Min:0.#} to {reading.Max:0.#}"));
         }
 
-        /// <summary>Every opportunity must end in exactly one recorded outcome.</summary>
         private static void AssertOpportunitiesAccounted(MeleeArenaResult r)
         {
             var opportunities = r.Counter("pointblank.opportunity");
@@ -124,7 +122,6 @@ namespace VanillaCombatOverhaul
                 $"{context:N0} context rejections, {reasons:N0} with a reason"));
         }
 
-        /// <summary>The chance offered must be the table value exactly, not approximately.</summary>
         private static void AssertChanceMatchesTable(MeleeArenaResult r, double expected)
         {
             r.Readings.TryGetValue("pointblank.chanceRolled", out var reading);
@@ -138,7 +135,6 @@ namespace VanillaCombatOverhaul
                 $"offered {reading.Min:P1} to {reading.Max:P1}"));
         }
 
-        /// <summary>Passed rolls against the table, within four binomial standard errors.</summary>
         private static void AssertRollHonorsChance(MeleeArenaResult r, long rolls, double expected)
         {
             var passed = rolls - r.Counter("pointblank.reject.rollFailed");
