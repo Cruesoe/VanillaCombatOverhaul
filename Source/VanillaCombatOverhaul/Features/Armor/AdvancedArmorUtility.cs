@@ -65,6 +65,24 @@ namespace VanillaCombatOverhaul
             }
         }
 
+        /// <summary>Rating that gives rating minus penetration the same stretch as ScaleLeftoverInputs, for armor checks that only subtract penetration.</summary>
+        public static float StretchRatingAgainst(float armorRating, float armorPenetration)
+        {
+            var settings = VCOMod.Settings;
+            if (settings == null || !settings.enableAdvancedArmor)
+            {
+                return armorRating;
+            }
+
+            var stretch = settings.armorScale;
+            if (stretch <= 0f || Mathf.Approximately(stretch, 1f))
+            {
+                return armorRating;
+            }
+
+            return stretch * armorRating - (stretch - 1f) * armorPenetration;
+        }
+
         public static float ScaleDisplayedPenetration(float armorPenetration)
         {
             var settings = VCOMod.Settings;
