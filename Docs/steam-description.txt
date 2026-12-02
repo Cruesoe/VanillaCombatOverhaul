@@ -24,7 +24,7 @@ The depth of Combat Extended without its ammo, calibers or compatibility patches
 [list]
 [*]Bullets landing near or flying past a pawn suppress them, making them aim worse and slower.
 [*]Sustained fire pins pawns, sending them diving for cover and flat on the ground.
-[*]Armor shrugs off rounds that cannot match it, and being under fire hurts mood.
+[*]Armor shrugs off rounds that cannot match it, cover between a pawn and the shooter softens incoming fire, and being under fire hurts mood.
 [/list]
 
 [h2]Armor and gear[/h2]

@@ -230,7 +230,7 @@ namespace VanillaCombatOverhaul
                     var amount = damage * falloff * pawn.GetStatValue(VCO_StatDefOf.VCO_Suppressability, true, 60);
                     if (!explosion)
                     {
-                        amount *= ArmorFactor(OverallSharpArmor(pawn), penetration);
+                        amount *= ArmorFactor(OverallSharpArmor(pawn), penetration) * CoverFactor(pawn, source, map);
                     }
                     if (amount > 0f)
                     {
@@ -284,7 +284,8 @@ namespace VanillaCombatOverhaul
                 }
                 var amount = damage * Falloff(distance, FlybyRadius)
                              * pawn.GetStatValue(VCO_StatDefOf.VCO_Suppressability, true, 60)
-                             * ArmorFactor(OverallSharpArmor(pawn), penetration);
+                             * ArmorFactor(OverallSharpArmor(pawn), penetration)
+                             * CoverFactor(pawn, source, map);
                 if (amount > 0f)
                 {
                     VCODiagnostics.CountFor(pawn, "suppression.flyby");
@@ -292,6 +293,10 @@ namespace VanillaCombatOverhaul
                 }
             }
         }
+
+        /// <summary>Bullets suppress less by the chance the pawn's cover would block a shot from the shooter, as vanilla rolls it.</summary>
+        public static float CoverFactor(Pawn pawn, IntVec3 source, Map map) =>
+            1f - CoverUtility.CalculateOverallBlockChance(pawn, source, map);
 
         public static float DistanceToSegment(Vector3 point, Vector3 origin, Vector3 path, float lengthSquared)
         {
@@ -302,7 +307,7 @@ namespace VanillaCombatOverhaul
 
         public static bool CanBeSuppressedBy(Pawn pawn, Thing launcher)
         {
-            if (pawn.Dead || pawn.Downed || !pawn.Spawned || !pawn.RaceProps.Humanlike)
+            if (pawn.Dead || pawn.Downed || !pawn.Spawned || !pawn.RaceProps.Humanlike || pawn.IsShambler)
             {
                 return false;
             }

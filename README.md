@@ -13,7 +13,7 @@ game's familiar systems and broad mod compatibility.
 - Bullets in flight no longer follow targets that have moved away or out of sight.
 - Selectable fire modes for drafted shooters: Precision, Short Burst, Suppression, or Auto by distance.
 - Run and gun: shooters fire on the move instead of stopping.
-- Suppression: incoming fire makes pawns aim worse and slower, and pins them flat in cover.
+- Suppression: incoming fire makes pawns aim worse and slower, and pins them flat in cover; cover between a pawn and the shooter reduces it.
 - Distinct bullet and arrow wounds.
 - Armor that stops weak hits outright, with weapon armor penetration raised to match.
 - Damaged armor protects less, so sustained fire wears down heavily armored enemies.
