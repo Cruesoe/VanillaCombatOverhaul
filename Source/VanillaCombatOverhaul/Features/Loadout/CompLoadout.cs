@@ -11,6 +11,9 @@ namespace VanillaCombatOverhaul
         public const int CheckIntervalTicks = 30;
         public const int StockIntervalTicks = 250;
         public const int CalmChecksBeforeSwapBack = 4;
+        // Any value other than -1 groups the switch button across pawns whatever its icon.
+        private const int SwitchToMeleeGroup = 76_430_101;
+        private const int SwitchToRangedGroup = 76_430_102;
 
         private LoadoutPolicy loadout;
         // The loadout whose stock was last written to the pawn's carry settings.
@@ -123,7 +126,11 @@ namespace VanillaCombatOverhaul
             var policy = Loadout;
             var primary = pawn.equipment?.Primary;
             if (policy == null || !(policy.carrySidearm || LockedSidearm != null) || !LoadoutUtility.IsRanged(primary)
-                || !InCombat(pawn) || !LoadoutUtility.AdjacentThreat(pawn) || LoadoutUtility.KeepsGunUpClose(pawn))
+                || !InCombat(pawn))
+            {
+                return;
+            }
+            if (!OrderedMelee(pawn) && (!LoadoutUtility.AdjacentThreat(pawn) || LoadoutUtility.KeepsGunUpClose(pawn)))
             {
                 return;
             }
@@ -148,7 +155,7 @@ namespace VanillaCombatOverhaul
             {
                 return;
             }
-            if (LoadoutUtility.AdjacentThreat(pawn))
+            if (LoadoutUtility.AdjacentThreat(pawn) || OrderedMelee(pawn))
             {
                 calmChecks = 0;
                 return;
@@ -169,6 +176,9 @@ namespace VanillaCombatOverhaul
             autoSwapped = false;
             calmChecks = 0;
         }
+
+        /// <summary>A melee attack the player ordered, on any target: a door, a downed pawn or a building as well as a standing enemy.</summary>
+        private static bool OrderedMelee(Pawn pawn) => pawn.CurJobDef == JobDefOf.AttackMelee && pawn.CurJob.playerForced;
 
         private static bool InCombat(Pawn pawn)
         {
@@ -234,12 +244,14 @@ namespace VanillaCombatOverhaul
             {
                 yield break;
             }
+            var toMelee = LoadoutUtility.IsMelee(target);
             yield return new Command_Action
             {
-                defaultLabel = "VCO_Loadout_Switch".Translate(target.LabelShortCap),
+                defaultLabel = toMelee ? "VCO_Loadout_SwitchMelee".Translate() : "VCO_Loadout_SwitchRanged".Translate(),
                 defaultDesc = "VCO_Loadout_Switch_Tip".Translate(),
                 icon = target.def.uiIcon,
                 iconAngle = target.def.uiIconAngle,
+                groupKeyIgnoreContent = toMelee ? SwitchToMeleeGroup : SwitchToRangedGroup,
                 action = ToggleSidearm
             };
         }

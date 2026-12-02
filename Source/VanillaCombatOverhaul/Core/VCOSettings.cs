@@ -25,6 +25,8 @@ namespace VanillaCombatOverhaul
         public bool enableMeleeFlanking = Shipped;
         public bool enableHeightTargeting = Shipped;
 
+        public bool downedEnemiesCanDie = true;
+
         public bool enableBulletWorker = Shipped;
         public float bulletStoppingPowerCap = 10f;
         public bool enableArrowWorker = Shipped;
@@ -41,6 +43,7 @@ namespace VanillaCombatOverhaul
         // Miss-spread distribution, 0 to 5 (see FiringArcUtility.RadiusFor).
         public int firingArcType = 0;
         public bool enableVisibleTracers = Shipped;
+        public bool enableMovedTargetMisses = true;
         public float tracerScale = 1f;
         // Drafted colonists with Fire at Will shoot while walking; runAndGunForNpcs extends it to everyone else.
         public bool enableRunAndGun = Shipped;
@@ -105,6 +108,8 @@ namespace VanillaCombatOverhaul
             Scribe_Values.Look(ref enableMeleeFlanking, nameof(enableMeleeFlanking), Shipped);
             Scribe_Values.Look(ref enableHeightTargeting, nameof(enableHeightTargeting), Shipped);
 
+            Scribe_Values.Look(ref downedEnemiesCanDie, nameof(downedEnemiesCanDie), true);
+
             Scribe_Values.Look(ref enableBulletWorker, nameof(enableBulletWorker), Shipped);
             Scribe_Values.Look(ref bulletStoppingPowerCap, nameof(bulletStoppingPowerCap), 10f);
             Scribe_Values.Look(ref enableArrowWorker, nameof(enableArrowWorker), Shipped);
@@ -119,6 +124,7 @@ namespace VanillaCombatOverhaul
             Scribe_Values.Look(ref firingArcDegrees, nameof(firingArcDegrees), 45f);
             Scribe_Values.Look(ref firingArcType, nameof(firingArcType), 0);
             Scribe_Values.Look(ref enableVisibleTracers, nameof(enableVisibleTracers), Shipped);
+            Scribe_Values.Look(ref enableMovedTargetMisses, nameof(enableMovedTargetMisses), true);
             Scribe_Values.Look(ref tracerScale, nameof(tracerScale), 1f);
             Scribe_Values.Look(ref enableRunAndGun, nameof(enableRunAndGun), Shipped);
             Scribe_Values.Look(ref runAndGunForNpcs, nameof(runAndGunForNpcs), true);
