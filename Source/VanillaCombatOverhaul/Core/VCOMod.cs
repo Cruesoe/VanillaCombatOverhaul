@@ -154,6 +154,7 @@ namespace VanillaCombatOverhaul
                 Toggle(l, "VCO_MeleeFlanking", ref s.enableMeleeFlanking,
                        requirementKey: s.enableDirectionalDamage ? null : "VCO_RequiresDirectionalDamage");
                 Toggle(l, "VCO_HeightTargeting", ref s.enableHeightTargeting);
+                Toggle(l, "VCO_DeathOnDowned", ref s.deathOnDowned);
             }
 
             if (Section(l, "VCO_Section_Wounds"))
@@ -173,6 +174,7 @@ namespace VanillaCombatOverhaul
                 Toggle(l, "VCO_AdvancedAccuracy", ref s.enableAdvancedAccuracy);
                 Toggle(l, "VCO_Evasion", ref s.enableEvasion);
                 Toggle(l, "VCO_FiringArc", ref s.enableFiringArc);
+                Toggle(l, "VCO_MovedTargetMisses", ref s.enableMovedTargetMisses);
                 Toggle(l, "VCO_VisibleTracers", ref s.enableVisibleTracers);
                 var otherMod = RulesOfEngagementCompat.Active ? "VCO_HandledByRulesOfEngagement" : null;
                 Toggle(l, "VCO_RunAndGun", ref s.enableRunAndGun, requirementKey: otherMod);

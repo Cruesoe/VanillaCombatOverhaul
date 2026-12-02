@@ -41,6 +41,9 @@
 
   <VCO_HeightTargeting>Skilled drafted pawns can aim high or low</VCO_HeightTargeting>
   <VCO_HeightTargeting_Tip>Drafted colonists with Shooting or Melee 10 or higher get a button to aim at the head, torso or legs. Shots need Shooting 10 and melee attacks need Melee 10. Greater skill raises the chance of actually landing there; a miss still hits that side of the body, just not the band you asked for.\n\nOther pawns with Shooting or Melee 10 or higher, including allies and visitors, pick a random height when they spawn. Explosives ignore this.</VCO_HeightTargeting_Tip>
+  <VCO_DeathOnDowned>Death on downed</VCO_DeathOnDowned>
+  <VCO_DeathOnDowned_Tip>Vanilla's death on downed chance for pawns that aren't yours: enemies, visitors, traders, animals, mechanoids and entities. Turn it off and none of them die from going down, as in Combat Extended.\n\nPawns that always die when downed still do.</VCO_DeathOnDowned_Tip>
+
   <VCO_Height_None>None</VCO_Height_None>
   <VCO_Height_Bottom>Legs</VCO_Height_Bottom>
   <VCO_Height_Middle>Torso</VCO_Height_Middle>
@@ -61,6 +64,9 @@
   <VCO_FiringArc>Missed shots spread out with distance</VCO_FiringArc>
   <VCO_FiringArc_Tip>Normally a missed shot lands somewhere near the target no matter how far away the shooter is. With this on, misses spread out in a cone, so shots from far away go much wider.\n\nThis makes long range shooting less reliable and closing the distance more worthwhile.</VCO_FiringArc_Tip>
 
+  <VCO_MovedTargetMisses>Shots miss targets that have moved out of sight</VCO_MovedTargetMisses>
+  <VCO_MovedTargetMisses_Tip>Normally a shot that rolls a hit follows its target wherever it moves while the bullet is in flight, even behind a wall. With this on, the shot only hits if the target is still in sight of where it was fired from, leaning around corners included. Otherwise it lands where it was aimed and can hit whatever is there.\n\nShells and mortar rounds are left alone.</VCO_MovedTargetMisses_Tip>
+
   <VCO_VisibleTracers>Show vibrant tracers on shots</VCO_VisibleTracers>
   <VCO_VisibleTracers_Tip>Vanilla bullets are a one-pixel speck. This draws a short glowing streak behind each projectile so you can see the shot.\n\nColor follows the damage: bullets yellow, arrows orange, fire red, stun cyan. Shells, grenades and shotgun blasts are left alone.</VCO_VisibleTracers_Tip>
 
@@ -76,7 +82,7 @@
   <VCO_RequiresFireModes>Requires "Drafted pawns can choose a fire mode" to be on.</VCO_RequiresFireModes>
   <VCO_Section_Suppression>Suppression</VCO_Section_Suppression>
   <VCO_Suppression>Incoming fire suppresses</VCO_Suppression>
-  <VCO_Suppression_Tip>Bullets that land near or fly past an enemy of the shooter, and explosions nearby, build suppression. Suppressed pawns aim worse and take longer to aim. Pinned pawns are hit harder by both.\n\nHow much depends on the shot's damage, how close it passes or lands, and the target's nerves and mood. Armor resists bullets that cannot match its rating, so weak rounds barely trouble a power-armored trooper. Explosions and the Suppression fire mode suppress more. Active shield belts, mechanoids and animals are unaffected.\n\nPinning takes sustained fire: suppression starts fading half a second after the last nearby hit.</VCO_Suppression_Tip>
+  <VCO_Suppression_Tip>Bullets that land near or fly past an enemy of the shooter, and explosions nearby, build suppression. Suppressed pawns aim worse and take longer to aim. Pinned pawns are hit harder by both.\n\nHow much depends on the shot's damage, how close it passes or lands, and the target's nerves and mood. Armor resists bullets that cannot match its rating, so weak rounds barely trouble a power-armored trooper, and cover between the pawn and the shooter cuts bullet suppression by its chance to block the shot. Explosions and the Suppression fire mode suppress more. Active shield belts, mechanoids, animals and shamblers are unaffected.\n\nPinning takes sustained fire: suppression starts fading half a second after the last nearby hit.</VCO_Suppression_Tip>
   <VCO_SuppressionPinning>Pinned pawns hit the dirt</VCO_SuppressionPinning>
   <VCO_SuppressionPinning_Tip>A pinned pawn stops what it is doing, drops prone and holds fire until the shooting eases, staying down for at least four seconds. Enemies and allies crawl to nearby cover first; your colonists drop where they stand.\n\nA pinned pawn that moves crawls, at 65% speed. Order a pinned colonist to move and they crawl there without being pinned down again on the way.\n\nLying down makes a pawn much harder to hit from 4.5 cells or more, but point-blank shots hit far more easily, and a pawn attacked in melee gets up to fight.\n\nWith this off, pinned pawns only aim worse.</VCO_SuppressionPinning_Tip>
   <VCO_SuppressionMood>Being under fire hurts mood</VCO_SuppressionMood>
@@ -145,7 +151,7 @@
   <VCO_Loadout_AutoPrimary>Choose primary weapon automatically</VCO_Loadout_AutoPrimary>
   <VCO_Loadout_AutoPrimary_Tip>Colonists equip the best allowed weapon they can reach, and swap to a clearly better one when it turns up. Off: they keep whatever weapon you give them.</VCO_Loadout_AutoPrimary_Tip>
   <VCO_Loadout_CarrySidearm>Carry a backup melee weapon</VCO_Loadout_CarrySidearm>
-  <VCO_Loadout_CarrySidearm_Tip>Colonists with a ranged weapon carry the best allowed melee weapon in their inventory. When an enemy reaches them in a fight they switch to it, and switch back once the enemy is gone.\n\nAny melee weapon in a colonist's inventory can serve as the sidearm. To choose one, right-click a melee weapon with the colonist selected and pick "carry as sidearm"; it is kept over better ones until you release it.\n\nStrong shooters (Shooting 15 or more, and better at Shooting than Melee) keep their gun up close and fire point-blank instead of switching. Drafted colonists also get a button to switch by hand.</VCO_Loadout_CarrySidearm_Tip>
+  <VCO_Loadout_CarrySidearm_Tip>Colonists with a ranged weapon carry the best allowed melee weapon in their inventory. When an enemy reaches them in a fight, or you order them to melee attack anything (a door, a downed enemy), they switch to it, and switch back once the fight is over.\n\nAny melee weapon in a colonist's inventory can serve as the sidearm. To choose one, right-click a melee weapon with the colonist selected and pick "carry as sidearm"; it is kept over better ones until you release it.\n\nStrong shooters (Shooting 15 or more, and better at Shooting than Melee) keep their gun up close and fire point-blank instead of switching, unless you order the melee attack. Drafted colonists also get a button to switch by hand; with several selected, one button switches them all.</VCO_Loadout_CarrySidearm_Tip>
   <VCO_Loadout_SidearmsByOtherMod>Simple Sidearms is active, so it handles backup weapons. Loadouts still choose the primary weapon and carried items.</VCO_Loadout_SidearmsByOtherMod>
   <VCO_Loadout_SidearmOff>Colonists with this loadout do not carry a backup weapon.</VCO_Loadout_SidearmOff>
   <VCO_Loadout_ItemsIntro>Colonists keep these items in their inventory, fetching more when they run low. They stop picking up items that would leave them over-encumbered. Medicine (and ammunition, with Progression: Ammunition) replace the Assign tab's carry columns.</VCO_Loadout_ItemsIntro>
@@ -167,7 +173,8 @@
   <VCO_Loadout_Melee>Melee</VCO_Loadout_Melee>
   <VCO_Loadout_Disabled>Loadouts off</VCO_Loadout_Disabled>
   <VCO_Loadout_Disabled_Tip>Loadouts are turned off in the Vanilla Combat Overhaul settings. Restart to remove this column.</VCO_Loadout_Disabled_Tip>
-  <VCO_Loadout_Switch>Switch to {0}</VCO_Loadout_Switch>
+  <VCO_Loadout_SwitchMelee>Switch to melee weapon</VCO_Loadout_SwitchMelee>
+  <VCO_Loadout_SwitchRanged>Switch to ranged weapon</VCO_Loadout_SwitchRanged>
   <VCO_Loadout_Switch_Tip>Swap between the primary weapon and the backup weapon carried in the inventory.</VCO_Loadout_Switch_Tip>
 
   <VCO_AdjWeapon>Weapon, with skill</VCO_AdjWeapon>

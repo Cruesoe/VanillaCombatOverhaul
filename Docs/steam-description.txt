@@ -12,6 +12,7 @@ The depth of Combat Extended without its ammo, calibers or compatibility patches
 [h2]Shooting[/h2]
 [list]
 [*]Shooting skill counts for more, overcoming bad weapons and weather, while moving targets are harder to hit.
+[*]A bullet in flight no longer follows its target: a pawn who has ducked out of the shooter's sight by the time it arrives is missed.
 [*]Misses spread realistically around the target, and glowing tracers show where fire is coming from.
 [*]Drafted shooters choose Precision, Short Burst or Suppression fire, or let Auto pick by distance.
 [*]Run and gun: shooters fire on the move instead of stopping, at a small cost to accuracy and pace.
@@ -23,7 +24,7 @@ The depth of Combat Extended without its ammo, calibers or compatibility patches
 [list]
 [*]Bullets landing near or flying past a pawn suppress them, making them aim worse and slower.
 [*]Sustained fire pins pawns, sending them diving for cover and flat on the ground.
-[*]Armor shrugs off rounds that cannot match it, and being under fire hurts mood.
+[*]Armor shrugs off rounds that cannot match it, cover between a pawn and the shooter softens incoming fire, and being under fire hurts mood.
 [/list]
 
 [h2]Armor and gear[/h2]
@@ -33,15 +34,15 @@ The depth of Combat Extended without its ammo, calibers or compatibility patches
 [*]Damaged armor protects less: below half its hit points it loses armor, down to half at 0, so sustained fire wears down heavily armored enemies.
 [*]Gloves, boots, masks, helmets and glasses protect the parts they cover and layer sensibly.
 [*]Loadouts in the Assign tab set each colonist's weapons, a backup melee weapon, medicine and other supplies.
-[*]Colonists upgrade their weapons by skill and draw their sidearm when an enemy reaches them.
+[*]Colonists upgrade their weapons by skill and draw their sidearm when an enemy reaches them or you order a melee attack.
 [/list]
 
 [h2]Settings[/h2]
 Every system can be switched on or off individually, so you keep only the parts that suit your colony.
 [list]
 [*][b]Melee[/b]: parrying, counter-attacks and point-blank shots.
-[*][b]Damage and hit location[/b]: hits by side, melee flanking and aiming at a height.
-[*][b]Ranged[/b]: skill-based accuracy, evasion, miss spread, tracers and run and gun, which can be limited to your colonists.
+[*][b]Damage and hit location[/b]: hits by side, melee flanking, aiming at a height, and death on downed for every pawn that isn't yours.
+[*][b]Ranged[/b]: skill-based accuracy, evasion, misses on targets out of sight, miss spread, tracers and run and gun, which can be limited to your colonists.
 [*][b]Suppression[/b]: pinning, the mood penalty and overall strength.
 [*][b]Fire modes[/b]: whether other factions use them, the Auto distances, and each mode's accuracy, aiming time, recovery and burst size.
 [*][b]Armor[/b]: the armor rules, how far weapon armor penetration is raised, and armor durability.

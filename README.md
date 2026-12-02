@@ -10,16 +10,17 @@ game's familiar systems and broad mod compatibility.
 - Height-aware targeting for more believable hit locations.
 - Stronger influence from shooting skill, weather, movement, and distance.
 - More natural missed-shot spread and visible projectile trails.
+- Bullets in flight no longer follow targets that have moved out of sight.
 - Selectable fire modes for drafted shooters: Precision, Short Burst, Suppression, or Auto by distance.
 - Run and gun: shooters fire on the move instead of stopping.
-- Suppression: incoming fire makes pawns aim worse and slower, and pins them flat in cover.
+- Suppression: incoming fire makes pawns aim worse and slower, and pins them flat in cover; cover between a pawn and the shooter reduces it.
 - Distinct bullet and arrow wounds.
 - Armor that stops weak hits outright, with weapon armor penetration raised to match.
 - Damaged armor protects less, so sustained fire wears down heavily armored enemies.
 - Improved coverage for gloves, boots, masks, helmets, glasses, and similar apparel.
-- Loadouts in the Assign tab: allowed weapons, a backup melee weapon swapped in when enemies close in, medicine and items to carry, and Progression: Ammunition refills matched to each colonist's weapon.
+- Loadouts in the Assign tab: allowed weapons, a backup melee weapon swapped in when enemies close in or a melee attack is ordered, medicine and items to carry, and Progression: Ammunition refills matched to each colonist's weapon.
 
-Combat and equipment features can be enabled individually from the mod settings.
+Combat and equipment features can be enabled individually from the mod settings, including death on downed for every pawn that isn't yours.
 
 ## Compatibility
 
