@@ -25,7 +25,7 @@ namespace VanillaCombatOverhaul
         public bool enableMeleeFlanking = Shipped;
         public bool enableHeightTargeting = Shipped;
 
-        public bool downedEnemiesCanDie = true;
+        public bool deathOnDowned = true;
 
         public bool enableBulletWorker = Shipped;
         public float bulletStoppingPowerCap = 10f;
@@ -108,7 +108,7 @@ namespace VanillaCombatOverhaul
             Scribe_Values.Look(ref enableMeleeFlanking, nameof(enableMeleeFlanking), Shipped);
             Scribe_Values.Look(ref enableHeightTargeting, nameof(enableHeightTargeting), Shipped);
 
-            Scribe_Values.Look(ref downedEnemiesCanDie, nameof(downedEnemiesCanDie), true);
+            Scribe_Values.Look(ref deathOnDowned, nameof(deathOnDowned), true);
 
             Scribe_Values.Look(ref enableBulletWorker, nameof(enableBulletWorker), Shipped);
             Scribe_Values.Look(ref bulletStoppingPowerCap, nameof(bulletStoppingPowerCap), 10f);

@@ -41,10 +41,8 @@
 
   <VCO_HeightTargeting>Skilled drafted pawns can aim high or low</VCO_HeightTargeting>
   <VCO_HeightTargeting_Tip>Drafted colonists with Shooting or Melee 10 or higher get a button to aim at the head, torso or legs. Shots need Shooting 10 and melee attacks need Melee 10. Greater skill raises the chance of actually landing there; a miss still hits that side of the body, just not the band you asked for.\n\nOther pawns with Shooting or Melee 10 or higher, including allies and visitors, pick a random height when they spawn. Explosives ignore this.</VCO_HeightTargeting_Tip>
-  <VCO_DownedDeath>Downed enemies can die</VCO_DownedDeath>
-  <VCO_DownedDeath_Tip>When an enemy, animal, mechanoid or entity goes down from an attack, the game may kill it outright instead. Turn this off and none of them die from going down; they only die from their wounds.
-
-Pawns that always die when downed still do.</VCO_DownedDeath_Tip>
+  <VCO_DeathOnDowned>Death on downed</VCO_DeathOnDowned>
+  <VCO_DeathOnDowned_Tip>Vanilla's death on downed chance for pawns that aren't yours: enemies, visitors, traders, animals, mechanoids and entities. Turn it off and none of them die from going down, as in Combat Extended.\n\nPawns that always die when downed still do.</VCO_DeathOnDowned_Tip>
 
   <VCO_Height_None>None</VCO_Height_None>
   <VCO_Height_Bottom>Legs</VCO_Height_Bottom>
@@ -67,9 +65,7 @@ Pawns that always die when downed still do.</VCO_DownedDeath_Tip>
   <VCO_FiringArc_Tip>Normally a missed shot lands somewhere near the target no matter how far away the shooter is. With this on, misses spread out in a cone, so shots from far away go much wider.\n\nThis makes long range shooting less reliable and closing the distance more worthwhile.</VCO_FiringArc_Tip>
 
   <VCO_MovedTargetMisses>Shots miss targets that have moved away</VCO_MovedTargetMisses>
-  <VCO_MovedTargetMisses_Tip>Normally a shot that rolls a hit follows its target wherever it moves while the bullet is in flight, even behind a wall. With this on, the shot only hits if the target is still within one cell of where it was aimed and in sight of where it was fired from. Otherwise it lands where it was aimed and can hit whatever is there.
-
-Shells and mortar rounds are left alone.</VCO_MovedTargetMisses_Tip>
+  <VCO_MovedTargetMisses_Tip>Normally a shot that rolls a hit follows its target wherever it moves while the bullet is in flight, even behind a wall. With this on, the shot only hits if the target is still within one cell of where it was aimed and in sight of where it was fired from. Otherwise it lands where it was aimed and can hit whatever is there.\n\nShells and mortar rounds are left alone.</VCO_MovedTargetMisses_Tip>
 
   <VCO_VisibleTracers>Show vibrant tracers on shots</VCO_VisibleTracers>
   <VCO_VisibleTracers_Tip>Vanilla bullets are a one-pixel speck. This draws a short glowing streak behind each projectile so you can see the shot.\n\nColor follows the damage: bullets yellow, arrows orange, fire red, stun cyan. Shells, grenades and shotgun blasts are left alone.</VCO_VisibleTracers_Tip>

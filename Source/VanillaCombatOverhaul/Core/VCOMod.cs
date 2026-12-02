@@ -154,7 +154,7 @@ namespace VanillaCombatOverhaul
                 Toggle(l, "VCO_MeleeFlanking", ref s.enableMeleeFlanking,
                        requirementKey: s.enableDirectionalDamage ? null : "VCO_RequiresDirectionalDamage");
                 Toggle(l, "VCO_HeightTargeting", ref s.enableHeightTargeting);
-                Toggle(l, "VCO_DownedDeath", ref s.downedEnemiesCanDie);
+                Toggle(l, "VCO_DeathOnDowned", ref s.deathOnDowned);
             }
 
             if (Section(l, "VCO_Section_Wounds"))

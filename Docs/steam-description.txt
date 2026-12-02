@@ -41,7 +41,7 @@ The depth of Combat Extended without its ammo, calibers or compatibility patches
 Every system can be switched on or off individually, so you keep only the parts that suit your colony.
 [list]
 [*][b]Melee[/b]: parrying, counter-attacks and point-blank shots.
-[*][b]Damage and hit location[/b]: hits by side, melee flanking, aiming at a height, and whether downed enemies can die.
+[*][b]Damage and hit location[/b]: hits by side, melee flanking, aiming at a height, and death on downed for every pawn that isn't yours.
 [*][b]Ranged[/b]: skill-based accuracy, evasion, misses on targets that moved, miss spread, tracers and run and gun, which can be limited to your colonists.
 [*][b]Suppression[/b]: pinning, the mood penalty and overall strength.
 [*][b]Fire modes[/b]: whether other factions use them, the Auto distances, and each mode's accuracy, aiming time, recovery and burst size.

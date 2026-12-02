@@ -20,7 +20,7 @@ game's familiar systems and broad mod compatibility.
 - Improved coverage for gloves, boots, masks, helmets, glasses, and similar apparel.
 - Loadouts in the Assign tab: allowed weapons, a backup melee weapon swapped in when enemies close in or a melee attack is ordered, medicine and items to carry, and Progression: Ammunition refills matched to each colonist's weapon.
 
-Combat and equipment features can be enabled individually from the mod settings, including whether downed enemies can die.
+Combat and equipment features can be enabled individually from the mod settings, including death on downed for every pawn that isn't yours.
 
 ## Compatibility
 

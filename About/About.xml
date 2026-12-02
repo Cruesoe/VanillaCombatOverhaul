@@ -70,7 +70,7 @@ EQUIPMENT
 CLOTHING
 - Gloves and boots protect hands and feet. Masks, helmets and glasses cover the face properly.
 
-Combat and equipment systems can be configured individually in the mod settings, including whether downed enemies can die.
+Combat and equipment systems can be configured individually in the mod settings, including death on downed for every pawn that isn't yours.
 
 Not compatible with Auto Arm, Combat Extended, Yayo's Combat, Vanilla Combat Reloaded, Vanilla Fire Modes, Suppression (Continued), Misstall's Combat Tweaks, IMPACT - Combat Overhaul, or Run and Gun. With Simple Sidearms active, Simple Sidearms handles backup weapons and loadouts handle the rest. With another loadout mod, turn Loadouts off in the settings.</description>
 </ModMetaData>

@@ -11,7 +11,7 @@ namespace VanillaCombatOverhaul
         public static void Prefix(Pawn_HealthTracker __instance, out float __state)
         {
             __state = float.NaN;
-            if (VCOMod.Settings?.downedEnemiesCanDie ?? true)
+            if (VCOMod.Settings?.deathOnDowned ?? true)
             {
                 return;
             }
