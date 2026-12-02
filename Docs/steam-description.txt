@@ -12,7 +12,7 @@ The depth of Combat Extended without its ammo, calibers or compatibility patches
 [h2]Shooting[/h2]
 [list]
 [*]Shooting skill counts for more, overcoming bad weapons and weather, while moving targets are harder to hit.
-[*]A bullet in flight no longer follows its target: a pawn who has moved away or ducked out of sight by the time it arrives is missed.
+[*]A bullet in flight no longer follows its target: a pawn who has ducked out of the shooter's sight by the time it arrives is missed.
 [*]Misses spread realistically around the target, and glowing tracers show where fire is coming from.
 [*]Drafted shooters choose Precision, Short Burst or Suppression fire, or let Auto pick by distance.
 [*]Run and gun: shooters fire on the move instead of stopping, at a small cost to accuracy and pace.
@@ -42,7 +42,7 @@ Every system can be switched on or off individually, so you keep only the parts 
 [list]
 [*][b]Melee[/b]: parrying, counter-attacks and point-blank shots.
 [*][b]Damage and hit location[/b]: hits by side, melee flanking, aiming at a height, and death on downed for every pawn that isn't yours.
-[*][b]Ranged[/b]: skill-based accuracy, evasion, misses on targets that moved, miss spread, tracers and run and gun, which can be limited to your colonists.
+[*][b]Ranged[/b]: skill-based accuracy, evasion, misses on targets out of sight, miss spread, tracers and run and gun, which can be limited to your colonists.
 [*][b]Suppression[/b]: pinning, the mood penalty and overall strength.
 [*][b]Fire modes[/b]: whether other factions use them, the Auto distances, and each mode's accuracy, aiming time, recovery and burst size.
 [*][b]Armor[/b]: the armor rules, how far weapon armor penetration is raised, and armor durability.

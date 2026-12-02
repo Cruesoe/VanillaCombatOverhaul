@@ -49,7 +49,7 @@ MELEE
 RANGED
 - Shooting skill matters more, and the gap between a good shot and a bad one is wider.
 - Moving targets are harder to hit than standing ones.
-- A bullet in flight no longer follows its target: a pawn who has moved away or ducked out of sight by the time it arrives is missed.
+- A bullet in flight no longer follows its target: a pawn who has ducked out of the shooter's sight by the time it arrives is missed.
 - Missed shots go wide of the target rather than landing anywhere nearby, and spread further at long range.
 - Bullets and arrows wound differently - bullets by force, arrows by cutting deep.
 - Projectiles leave a short glowing trail, so you can see where fire is coming from.

@@ -25,8 +25,7 @@ namespace VanillaCombatOverhaul
             {
                 return;
             }
-            if (pawn.Position.AdjacentTo8WayOrInside(aimed)
-                && InSight(ProjectileAccess.Origin(__instance).ToIntVec3(), pawn.Position, __instance.Map))
+            if (InSight(ProjectileAccess.Origin(__instance).ToIntVec3(), pawn.Position, __instance.Map))
             {
                 return;
             }
