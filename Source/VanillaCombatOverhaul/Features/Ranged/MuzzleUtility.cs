@@ -20,7 +20,8 @@ namespace VanillaCombatOverhaul
             {
                 var drawFactor = pawn.ageTracker?.CurLifeStage?.equipmentDrawDistanceFactor ?? 1f;
                 var length = equipment.graphicData?.drawSize.x ?? 1f;
-                return (0.4f + equipment.equippedDistanceOffset) * drawFactor + length * BarrelShare;
+                // Weapons that draw themselves (on the back, in a sheath) hide the vanilla one with a large negative offset.
+                return Mathf.Max(0f, 0.4f + equipment.equippedDistanceOffset) * drawFactor + length * BarrelShare;
             }
             // Manned turrets record the turret building as equipment; unmanned ones are the launcher.
             var turret = equipment.building?.turretGunDef != null ? equipment : projectile.Launcher?.def;
