@@ -46,7 +46,7 @@ Drafted colonists holding a gun get a fire mode button:
 [*]Suppressed pawns (amber icon) aim worse and slower. Pinned pawns (red icon) are hit hardest, drop prone and hold fire until the shooting eases; enemies crawl to cover first.
 [*]Concentrated fire is what counts: one assault rifle burst falls just short of suppressing an average pawn, an LMG burst suppresses them, and pinning takes a minigun or several shooters.
 [*]Being shot at hurts mood: -5 under fire, -10 suppressed, -15 pinned.
-[*]Shield belts, mechanoids and animals are never suppressed.
+[*]Shield belts, mechanoids, animals and mutants such as shamblers and ghouls are never suppressed.
 [/list]
 
 [h2]Armor and clothing[/h2]
