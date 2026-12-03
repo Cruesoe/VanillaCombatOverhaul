@@ -51,9 +51,16 @@ Every system can be switched on or off individually, so you keep only the parts 
 [/list]
 
 [h2]Compatibility[/h2]
-Works with vanilla-style weapon, apparel and race mods without patches. With [b]Progression: Ammunition[/b], loadouts carry the refills each colonist's weapon needs. With [b]Dubs Mint Menus[/b], its meal and drug carry settings appear in each loadout's supplies. With [b]Simple Sidearms[/b], it handles backup weapons and loadouts handle the rest. With [b]Rules of Engagement[/b], it handles walk-firing and loadouts, and Run and gun and Loadouts turn off automatically, but colonists still choose their primary weapon unless its loadout sets one. With [b]Vehicle Framework[/b], vehicle armor follows the same armor rules as apparel. With [b]Grievous Wounds[/b], its wound spread works alongside this mod; turn off its Hardened Armor and Sharp Shots modules, which stack with this mod's armor and accuracy.With another loadout mod, turn Loadouts off.
+Works with vanilla-style weapon, apparel and race mods without patches. With [b]Progression: Ammunition[/b], loadouts carry the refills each colonist's weapon needs. With [b]Dubs Mint Menus[/b], its meal and drug carry settings appear in each loadout's supplies. With [b]Simple Sidearms[/b], it handles backup weapons and loadouts handle the rest. With [b]Rules of Engagement[/b], it handles walk-firing and loadouts, and Run and gun and Loadouts turn off automatically, but colonists still choose their primary weapon unless its loadout sets one. With [b]Vehicle Framework[/b], vehicle armor follows the same armor rules as apparel. With [b]Grievous Wounds[/b], its wound spread works alongside this mod; turn off its Hardened Armor and Sharp Shots modules, which stack with this mod's armor and accuracy. With another loadout mod, turn Loadouts off.
 Not compatible with Combat Extended, Yayo's Combat, Vanilla Combat Reloaded, Vanilla Fire Modes, Auto Arm, Suppression (Continued), Misstall's Combat Tweaks, IMPACT - Combat Overhaul or Run and Gun, because they control the same systems.
 Safe to add to an existing save: old weapon policies become loadouts and colonists keep their medicine settings. A new game is still recommended, as a colony armed and armored for vanilla combat will feel the change.
+
+[h2]FAQ[/h2]
+[b]Is it compatible with Pocket Sand?[/b]
+Yes. Its buttons for moving weapons between a colonist's hands and inventory work alongside loadouts.
+
+[b]Is it compatible with Rules of Engagement?[/b]
+Yes. Rules of Engagement handles walk-firing and loadouts, and this mod's Run and gun and Loadouts turn off automatically.
 
 [h2]Credits[/h2]
 Thanks to the [b]Combat Extended[/b] team, whose mod showed how deep RimWorld combat can go and whose suppression rules this mod follows. Thanks also to [b]Vanilla Combat Reloaded[/b] for the combat systems that inspired much of this mod, [b]Vanilla Fire Modes[/b] for fire modes, and [b]Auto Arm[/b] for automatic weapon selection.
