@@ -311,6 +311,11 @@ namespace VanillaCombatOverhaul
             {
                 return false;
             }
+            // Mutants the game never gives a mental break, such as ghouls
+            if (pawn.IsMutant && pawn.mutant.Def.preventsMentalBreaks)
+            {
+                return false;
+            }
             if (pawn.InAggroMentalState || !pawn.HostileTo(launcher) || HasActiveShield(pawn))
             {
                 return false;
