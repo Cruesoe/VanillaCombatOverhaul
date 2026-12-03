@@ -3,64 +3,46 @@
 The depth of Combat Extended without its ammo, calibers or compatibility patches: every system reads vanilla stats, so modded weapons and apparel work as they are. The mod is still being tuned, so if a fight feels off or something breaks, please leave a comment with what happened and, for errors, the red text from the log.
 
 [h2]Melee[/h2]
-[list]
-[*]Armed pawns parry incoming blows, and a successful parry earns a counter-attack.
-[*]Flanking matters: attacks from behind cannot be parried, and a surrounded defender is soon overwhelmed.
-[*]Skilled shooters caught in melee sometimes fire point-blank instead of swinging.
-[/list]
+Armed pawns parry blows and strike back after a successful parry, but attacks from behind can't be parried, so flanking a defender pays off. Skilled shooters caught in melee may fire point-blank instead of swinging.
 
 [h2]Shooting[/h2]
-[list]
-[*]Shooting skill counts for more, overcoming bad weapons and weather, while moving targets are harder to hit.
-[*]A bullet in flight no longer follows its target: a pawn who has ducked out of the shooter's sight by the time it arrives is missed.
-[*]Misses spread realistically around the target, and glowing tracers show where fire is coming from.
-[*]Drafted shooters choose Precision, Short Burst or Suppression fire, or let Auto pick by distance.
-[*]Run and gun: shooters fire on the move instead of stopping, at a small cost to accuracy and pace.
-[*]Skilled shooters and fighters can aim for the head, torso or legs, and hits land on the side the attack came from.
-[*]Bullets and arrows wound differently: rounds from any gun fragment, pass through or mushroom, while arrows and thrown pila cut deep.
-[/list]
+Shooting skill counts for more and moving targets are harder to hit. Drafted shooters pick a fire mode, can fire on the move and, when skilled, aim for the head, torso or legs. Misses spread around the target, tracers show where fire comes from, and bullets and arrows wound differently.
 
 [h2]Suppression[/h2]
-[list]
-[*]Bullets landing near or flying past a pawn suppress them, making them aim worse and slower.
-[*]Sustained fire pins pawns, sending them diving for cover and flat on the ground.
-[*]Armor shrugs off rounds that cannot match it, cover between a pawn and the shooter softens incoming fire, and being under fire hurts mood.
-[/list]
+Incoming fire spoils a pawn's aim, and sustained fire pins them flat. Armor and cover reduce it.
 
 [h2]Armor and gear[/h2]
-[list]
-[*]Good armor stops weak hits outright instead of turning them into bruises.
-[*]Weapon armor penetration is doubled, melee included, so light armor does less than in vanilla and heavy armor does more. A slider in the settings changes this.
-[*]Damaged armor protects less: below half its hit points it loses armor, down to half at 0, so sustained fire wears down heavily armored enemies.
-[*]Gloves, boots, masks, helmets and glasses protect the parts they cover and layer sensibly.
-[*]Loadouts in the Assign tab set each colonist's weapons, a backup melee weapon, medicine and other supplies.
-[*]Colonists upgrade their weapons by skill and draw their sidearm when an enemy reaches them or you order a melee attack.
-[/list]
+Good armor stops weak hits outright, weapons penetrate armor more, and damaged armor protects less. Loadouts in the Assign tab set each colonist's weapons, backup melee weapon and supplies, and colonists upgrade their weapons on their own.
 
 [h2]Settings[/h2]
-Every system can be switched on or off individually, so you keep only the parts that suit your colony.
-[list]
-[*][b]Melee[/b]: parrying, counter-attacks and point-blank shots.
-[*][b]Damage and hit location[/b]: hits by side, melee flanking, aiming at a height, and death on downed for every pawn that isn't yours.
-[*][b]Ranged[/b]: skill-based accuracy, evasion, misses on targets out of sight, miss spread, tracers and run and gun, which can be limited to your colonists.
-[*][b]Suppression[/b]: pinning, the mood penalty and overall strength.
-[*][b]Fire modes[/b]: whether other factions use them, the Auto distances, and each mode's accuracy, aiming time, recovery and burst size.
-[*][b]Armor[/b]: the armor rules, how far weapon armor penetration is raised, and armor durability.
-[*][b]Loadouts[/b]: loadouts as a whole, and whether colonists choose their own primary weapon.
-[*][b]Projectile wounds[/b] and [b]Apparel and coverage[/b] can each be turned off as a whole.
-[/list]
+Every feature can be switched on or off to suit your game.
 
 [h2]Compatibility[/h2]
-Works with vanilla-style weapon, apparel and race mods without patches. With [b]Progression: Ammunition[/b], loadouts carry the refills each colonist's weapon needs. With [b]Dubs Mint Menus[/b], its meal and drug carry settings appear in each loadout's supplies. With [b]Simple Sidearms[/b], it handles backup weapons and loadouts handle the rest. With [b]Rules of Engagement[/b], it handles walk-firing and loadouts, and Run and gun and Loadouts turn off automatically, but colonists still choose their primary weapon unless its loadout sets one. With [b]Vehicle Framework[/b], vehicle armor follows the same armor rules as apparel. With [b]Grievous Wounds[/b], its wound spread works alongside this mod; turn off its Hardened Armor and Sharp Shots modules, which stack with this mod's armor and accuracy. With another loadout mod, turn Loadouts off.
-Not compatible with Combat Extended, Yayo's Combat, Vanilla Combat Reloaded, Vanilla Fire Modes, Auto Arm, Suppression (Continued), Misstall's Combat Tweaks, IMPACT - Combat Overhaul or Run and Gun, because they control the same systems.
-Safe to add to an existing save: old weapon policies become loadouts and colonists keep their medicine settings. A new game is still recommended, as a colony armed and armored for vanilla combat will feel the change.
-
-[h2]FAQ[/h2]
-[b]Is it compatible with Pocket Sand?[/b]
-Yes. Its buttons for moving weapons between a colonist's hands and inventory work alongside loadouts.
-
-[b]Is it compatible with Rules of Engagement?[/b]
-Yes. Rules of Engagement handles walk-firing and loadouts, and this mod's Run and gun and Loadouts turn off automatically.
+Works with vanilla-style weapon, apparel and race mods without patches. Safe to add to an existing save, though a colony armed and armored for vanilla combat will feel the change.
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3798845290]Progression: Ammunition[/url]: compatible. Loadouts carry the ammo each colonist's weapon needs.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=1446523594]Dubs Mint Menus[/url]: compatible. Its meal and drug carry settings appear in each loadout's supplies.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=927155256]Simple Sidearms[/url]: compatible. It handles backup weapons, and loadouts handle the rest.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2226330302]Pocket Sand[/url]: compatible. Its buttons for moving weapons between hands and inventory work alongside loadouts.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3809985752]Rules of Engagement[/url]: compatible. It handles walk-firing and loadouts, so this mod's Run and gun and Loadouts turn off automatically. Colonists still choose their primary weapon unless its loadout sets one.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3673768803]CAI 5000[/url]: compatible. It changes where the AI stands and this mod changes the shooting.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3014915404]Vehicle Framework[/url]: compatible. Vehicle armor follows the same armor rules as apparel.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3459265518]Grievous Wounds[/url]: compatible. Turn off its Hardened Armor and Sharp Shots modules, which stack with this mod's armor and accuracy.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3531630021]Thick Armor - Continued[/url]: compatible. This mod's armor rules apply to each of its per-layer armor rolls.
+[*]Other loadout mods: turn this mod's Loadouts off.
+[/list]
+Not compatible, because they control the same systems:
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044]Combat Extended[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2854006492]Yayo's Combat 3[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2860414285]Vanilla Combat Reloaded[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812370282]IMPACT - Combat Overhaul[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3782606428]Misstall's Combat Tweaks[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3662471742]Vanilla Fire Modes[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2559826227]Suppression (Continued)[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3516409503]Auto Arm[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3562365100]Run and Gun[/url]
+[/list]
 
 [h2]Credits[/h2]
 Thanks to the [b]Combat Extended[/b] team, whose mod showed how deep RimWorld combat can go and whose suppression rules this mod follows. Thanks also to [b]Vanilla Combat Reloaded[/b] for the combat systems that inspired much of this mod, [b]Vanilla Fire Modes[/b] for fire modes, and [b]Auto Arm[/b] for automatic weapon selection.
