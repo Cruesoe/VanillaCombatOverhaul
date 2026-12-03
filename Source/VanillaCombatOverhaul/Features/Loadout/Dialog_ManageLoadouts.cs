@@ -55,6 +55,10 @@ namespace VanillaCombatOverhaul
             autoPrimaryOffTip = "VCO_Loadout_AutoPrimaryOff".Translate();
             carrySidearmLabel = "VCO_Loadout_CarrySidearm".Translate();
             carrySidearmTip = "VCO_Loadout_CarrySidearm_Tip".Translate();
+            if (LoadoutUtility.SwitchingByOtherMod)
+            {
+                carrySidearmTip += "\n\n" + "VCO_Loadout_SwitchingByOtherMod".Translate();
+            }
             sidearmsByOtherModTip = "VCO_Loadout_SidearmsByOtherMod".Translate();
             sidearmOffTip = "VCO_Loadout_SidearmOff".Translate();
             itemsIntro = "VCO_Loadout_ItemsIntro".Translate();

@@ -29,6 +29,11 @@ namespace VanillaCombatOverhaul
 
         public static bool SidearmsEnabled => Enabled && !SidearmsByOtherMod;
 
+        public const string PocketSandPackageId = "usagirei.pocketsand";
+
+        /// <summary>Pocket Sand switches carried weapons by hand, so colonists never switch to or from their sidearm on their own.</summary>
+        public static readonly bool SwitchingByOtherMod = ModsConfig.IsActive(PocketSandPackageId);
+
         public static ThingFilter WeaponParentFilter => weaponParentFilter ??= NewWeaponFilter(ranged: true, melee: true);
 
         public static ThingFilter MeleeParentFilter => meleeParentFilter ??= NewWeaponFilter(ranged: false, melee: true);

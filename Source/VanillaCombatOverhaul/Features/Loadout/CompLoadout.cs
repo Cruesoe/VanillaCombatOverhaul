@@ -107,7 +107,8 @@ namespace VanillaCombatOverhaul
                 }
                 return;
             }
-            if (!pawn.Spawned || pawn.Downed || pawn.InMentalState || !pawn.IsColonistPlayerControlled)
+            if (!pawn.Spawned || pawn.Downed || pawn.InMentalState || !pawn.IsColonistPlayerControlled
+                || LoadoutUtility.SwitchingByOtherMod)
             {
                 return;
             }
