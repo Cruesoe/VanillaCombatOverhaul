@@ -12,7 +12,9 @@ namespace VanillaCombatOverhaul
             yield return new MeleeArenaSpec { label = "even-skilled",  attackerMeleeSkill = 10, defenderMeleeSkill = 10 };
             yield return new MeleeArenaSpec { label = "even-master",   attackerMeleeSkill = 20, defenderMeleeSkill = 20 };
             yield return new MeleeArenaSpec { label = "weak-attacker", attackerMeleeSkill = 0,  defenderMeleeSkill = 20 };
-            yield return new MeleeArenaSpec { label = "weak-defender", attackerMeleeSkill = 20, defenderMeleeSkill = 0 };
+            // Runs longer: in 4000 ticks it lands only 150 to 200 eligible attacks.
+            yield return new MeleeArenaSpec { label = "weak-defender", attackerMeleeSkill = 20, defenderMeleeSkill = 0,
+                                         ticks = 8000 };
             yield return new MeleeArenaSpec { label = "unarmed-control", attackerMeleeSkill = 10, defenderMeleeSkill = 10,
                                          defenderUnarmed = true };
 

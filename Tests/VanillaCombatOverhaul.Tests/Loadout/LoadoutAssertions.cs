@@ -11,6 +11,10 @@ namespace VanillaCombatOverhaul
     {
         public static List<AssertionResult> MapTests(Map map)
         {
+            if (RulesOfEngagementCompat.Active)
+            {
+                return RulesOfEngagementLoadoutAssertions.MapTests(map);
+            }
             var results = new List<AssertionResult>();
             var settings = VCOMod.Settings;
             var database = AutoEquipPolicyComponent.Current;

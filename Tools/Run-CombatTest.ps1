@@ -1,6 +1,8 @@
 <#
     Runs the in-game combat test suite against the deployed mod on RimWorld 1.7, in a throwaway save-data folder.
     Exit codes: 0 all checks passed, 1 a check failed or an exception was logged, 2 no report.
+    -ExtraMods takes package IDs; -ExtraModPaths takes mod folders that aren't installed. The game only loads
+    command-line mods from its local Mods folder, so any that aren't there are copied in for the run and removed after.
 #>
 [CmdletBinding()]
 param(
@@ -8,7 +10,8 @@ param(
     [int]    $TimeoutMinutes = 12,
     [string] $RimWorldPath = $(if ($env:RimWorldRoot) { $env:RimWorldRoot } elseif ($env:RIMWORLD_DIR) { $env:RIMWORLD_DIR } else { 'C:\Program Files (x86)\Steam\steamapps\common\RimWorld' }),
     [switch] $KeepSandbox,
-    [string[]] $ExtraMods = @()
+    [string[]] $ExtraMods = @(),
+    [string[]] $ExtraModPaths = @()
 )
 
 $ErrorActionPreference = 'Stop'
@@ -61,8 +64,39 @@ foreach ($f in @('Prefs.xml', 'KeyPrefs.xml')) {
     if (Test-Path $src) { Copy-Item $src (Join-Path $configDir $f) -Force }
 }
 
+function Get-PackageId([string] $folder) {
+    $about = Join-Path $folder 'About\About.xml'
+    if (-not (Test-Path $about)) { return $null }
+    return ([xml](Get-Content $about -Raw)).ModMetaData.packageId
+}
+
+function Find-Mod([string] $root, [string] $id) {
+    if (-not (Test-Path $root)) { return $null }
+    return Get-ChildItem $root -Directory | Where-Object { (Get-PackageId $_.FullName) -eq $id } | Select-Object -First 1
+}
+
+$modsDir = Join-Path $RimWorldPath 'Mods'
+$workshopDir = Join-Path (Split-Path (Split-Path $RimWorldPath -Parent) -Parent) 'workshop\content\294100'
+$tempCopies = [ordered]@{}
+$wanted = @('brrainz.harmony') + $ExtraMods
+foreach ($path in $ExtraModPaths) {
+    $id = Get-PackageId $path
+    if (-not $id) { Write-Error "No About\About.xml with a packageId in $path"; exit 2 }
+    $wanted += $id
+    if (-not (Find-Mod $modsDir $id)) { $tempCopies[(Join-Path $modsDir "$(Split-Path $path -Leaf) (VCO test copy)")] = $path }
+}
+foreach ($id in $ExtraMods + @('brrainz.harmony')) {
+    if ((Find-Mod $modsDir $id) -or ($tempCopies.Values | Where-Object { (Get-PackageId $_) -eq $id })) { continue }
+    $workshop = Find-Mod $workshopDir $id
+    if (-not $workshop) { Write-Error "$id is in neither $modsDir nor $workshopDir; pass its folder with -ExtraModPaths."; exit 2 }
+    $tempCopies[(Join-Path $modsDir "$($workshop.Name) (VCO test copy)")] = $workshop.FullName
+}
+foreach ($target in $tempCopies.Keys) {
+    if (Test-Path $target) { Write-Error "$target already exists; remove it or let the run that made it finish."; exit 2 }
+}
+
 # -mod takes a comma-separated list; Core and the DLCs are added automatically.
-$mods = @('brrainz.harmony') + $ExtraMods + @($packageId, $testPackageId)
+$mods = @($wanted | Select-Object -Unique) + @($packageId, $testPackageId)
 $modArg = '-mod=' + (($mods | ForEach-Object { $_.ToLowerInvariant() }) -join ',')
 
 # The trigger file is what the mod watches for; its contents are the RNG seed.
@@ -81,13 +115,38 @@ try {
     # Mirrored, so a copy left by an interrupted run is brought up to date; robocopy codes below 8 are success.
     robocopy $testMod $testTarget /MIR /NJH /NJS /NP /NFL /NDL | Out-Null
     if ($LASTEXITCODE -ge 8) { throw "Copying the test suite to $testTarget failed (robocopy $LASTEXITCODE)." }
+    foreach ($target in $tempCopies.Keys) {
+        Write-Host "Copying $($tempCopies[$target]) in for this run"
+        robocopy $tempCopies[$target] $target /E /NJH /NJS /NP /NFL /NDL | Out-Null
+        if ($LASTEXITCODE -ge 8) { throw "Copying $($tempCopies[$target]) to $target failed (robocopy $LASTEXITCODE)." }
+    }
 
+    # Not minimized: the game stops advancing frames in a minimized window and never reaches the map.
     $proc = Start-Process -FilePath $exe -ArgumentList "-savedatafolder=`"$sandbox`"", $modArg, '-NoFileLog' `
-        -WindowStyle Minimized -RedirectStandardOutput $logPath -RedirectStandardError $errPath -PassThru
-    if (-not $proc.WaitForExit($TimeoutMinutes * 60 * 1000)) {
-        Write-Warning "Timed out after $TimeoutMinutes minutes; terminating."
-        try { $proc.Kill() } catch { }
-        Start-Sleep -Seconds 2
+        -WindowStyle Normal -RedirectStandardOutput $logPath -RedirectStandardError $errPath -PassThru
+    $deadline = (Get-Date).AddMinutes($TimeoutMinutes)
+    $modsChecked = $false
+    while (-not $proc.WaitForExit(2000)) {
+        if (-not $modsChecked -and (Test-Path $logPath)) {
+            $line = Select-String -Path $logPath -Pattern 'Running with command line mod list: (.*)$' | Select-Object -First 1
+            if ($line) {
+                $modsChecked = $true
+                $loaded = $line.Matches[0].Groups[1].Value -split ',\s*'
+                $missing = $mods | Where-Object { $loaded -notcontains $_.ToLowerInvariant() }
+                if ($missing) {
+                    Write-Warning "The game didn't load $($missing -join ', '); terminating."
+                    try { $proc.Kill() } catch { }
+                    Start-Sleep -Seconds 2
+                    break
+                }
+            }
+        }
+        if ((Get-Date) -gt $deadline) {
+            Write-Warning "Timed out after $TimeoutMinutes minutes; terminating."
+            try { $proc.Kill() } catch { }
+            Start-Sleep -Seconds 2
+            break
+        }
     }
 
     if (Test-Path $resultPath) {
@@ -125,6 +184,9 @@ try {
 }
 finally {
     if (Test-Path $testTarget) { Remove-Item -LiteralPath $testTarget -Recurse -Force -ErrorAction SilentlyContinue }
+    foreach ($target in $tempCopies.Keys) {
+        if (Test-Path $target) { Remove-Item -LiteralPath $target -Recurse -Force -ErrorAction SilentlyContinue }
+    }
     if ($KeepSandbox -or $exitCode -ne 0) {
         Write-Host "Sandbox kept at $sandbox"
     }
