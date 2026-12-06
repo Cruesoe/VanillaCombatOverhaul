@@ -40,3 +40,7 @@ Not compatible with:
 
 Vanilla Combat Reloaded inspired several combat systems, Vanilla Fire Modes inspired selectable
 fire modes, and Auto Arm inspired automatic weapon selection.
+
+## Discord
+
+Questions, bug reports and suggestions are welcome on [Discord](https://discord.gg/3Sfwq5C7np).
