@@ -46,3 +46,6 @@ Not compatible, because they control the same systems:
 
 [h2]Credits[/h2]
 Thanks to the [b]Combat Extended[/b] team, whose mod showed how deep RimWorld combat can go and whose suppression rules this mod follows. Thanks also to [b]Vanilla Combat Reloaded[/b] for the combat systems that inspired much of this mod, [b]Vanilla Fire Modes[/b] for fire modes, and [b]Auto Arm[/b] for automatic weapon selection.
+
+[h2]Discord[/h2]
+Questions, bug reports and suggestions are welcome on [url=https://discord.gg/3Sfwq5C7np]Discord[/url].
