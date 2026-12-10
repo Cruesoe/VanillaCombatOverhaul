@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace VanillaCombatOverhaul
@@ -124,11 +123,7 @@ namespace VanillaCombatOverhaul
         {
             var stoppingPower = ProjectileWoundUtility.StoppingPowerFor(dinfo);
             var kind = ProjectileWoundUtility.KindFor(stoppingPower);
-            // A pass-through wounds the parts around the hit itself, so vanilla's outer-layer copy is skipped.
-            var toOuterParts = kind != BulletWoundKind.PassThrough;
 
-            totalDamage /= 2f;
-            AddWound(worker, pawn, totalDamage, dinfo, result, toOuterParts);
             var parts = RentParts();
             try
             {
@@ -146,32 +141,31 @@ namespace VanillaCombatOverhaul
                     }
                     VCODiagnostics.Count("wound.bullet.fragment");
                 }
+                else if (kind == BulletWoundKind.PassThrough)
+                {
+                    ProjectileWoundUtility.AddPassThroughChain(dinfo.HitPart, parts);
+                    parts.Remove(dinfo.HitPart);
+                    VCODiagnostics.Count("wound.bullet.passThrough");
+                }
                 else
                 {
-                    totalDamage *= Mathf.Min(stoppingPower, Mathf.Max(cap, 1f));
-                    if (kind == BulletWoundKind.PassThrough)
-                    {
-                        ProjectileWoundUtility.AddPassThroughChain(dinfo.HitPart, parts);
-                        totalDamage *= parts.Count;
-                        VCODiagnostics.Count("wound.bullet.passThrough");
-                    }
-                    else
-                    {
-                        VCODiagnostics.Count("wound.bullet.mushroom");
-                    }
+                    VCODiagnostics.Count("wound.bullet.mushroom");
                 }
 
-                if (!parts.Contains(dinfo.HitPart))
+                // Each part takes one wound, so vanilla's chance to spare an outside part is rolled once per part.
+                var hitShare = ProjectileWoundUtility.HitPartShare(kind, stoppingPower, cap, parts.Count);
+                // A pass-through that reaches the parts in front wounds them itself, so vanilla's outer-layer copy is skipped.
+                var toOuterParts = kind != BulletWoundKind.PassThrough || hitShare >= 1f;
+                AddWound(worker, pawn, totalDamage * hitShare, dinfo, result, toOuterParts);
+                if (parts.Count > 0 && hitShare < 1f)
                 {
-                    parts.Add(dinfo.HitPart);
-                }
-
-                var share = totalDamage / parts.Count;
-                for (var i = 0; i < parts.Count; i++)
-                {
-                    var slice = dinfo;
-                    slice.SetHitPart(parts[i]);
-                    AddWound(worker, pawn, share, slice, result, toOuterParts);
+                    var share = totalDamage * (1f - hitShare) / parts.Count;
+                    for (var i = 0; i < parts.Count; i++)
+                    {
+                        var slice = dinfo;
+                        slice.SetHitPart(parts[i]);
+                        AddWound(worker, pawn, share, slice, result, toOuterParts);
+                    }
                 }
             }
             finally

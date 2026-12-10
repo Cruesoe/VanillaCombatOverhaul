@@ -35,6 +35,27 @@ namespace VanillaCombatOverhaul
                 "fragment curve is 3 at 1",
                 Mathf.Approximately(ProjectileWoundUtility.FragmentTargets.Evaluate(1f), 3f),
                 ProjectileWoundUtility.FragmentTargets.Evaluate(1f).ToString("F2")));
+            foreach (var (kind, power, others) in new[]
+                     {
+                         (BulletWoundKind.Fragment, 0.5f, 1), (BulletWoundKind.Fragment, 0.5f, 3),
+                         (BulletWoundKind.PassThrough, 1.5f, 2), (BulletWoundKind.PassThrough, 1f, 1),
+                         (BulletWoundKind.Mushroom, 3f, 0)
+                     })
+            {
+                var hit = ProjectileWoundUtility.HitPartShare(kind, power, 10f, others);
+                var total = hit + (others > 0 ? (1f - hit) : 0f);
+                results.Add(Check($"{kind} at stopping power {power} with {others} other parts keeps the bullet's damage",
+                    hit > 0f && hit <= 1f && Mathf.Approximately(total, 1f),
+                    $"hit part {hit:F3}, total {total:F3}"));
+            }
+            results.Add(Check(
+                "a hit with no other wounded parts keeps all its damage",
+                Mathf.Approximately(ProjectileWoundUtility.HitPartShare(BulletWoundKind.PassThrough, 1.5f, 10f, 0), 1f),
+                ProjectileWoundUtility.HitPartShare(BulletWoundKind.PassThrough, 1.5f, 10f, 0).ToString("F3")));
+            results.Add(Check(
+                "a mushroom keeps all its damage on the hit part",
+                Mathf.Approximately(ProjectileWoundUtility.HitPartShare(BulletWoundKind.Mushroom, 3f, 10f, 2), 1f),
+                ProjectileWoundUtility.HitPartShare(BulletWoundKind.Mushroom, 3f, 10f, 2).ToString("F3")));
             results.Add(Check(
                 "arrow scratch split is Reloaded's 0.67",
                 Mathf.Approximately(ProjectileWoundUtility.ArrowScratchSplit, 0.67f),
@@ -77,7 +98,43 @@ namespace VanillaCombatOverhaul
                     dealt.bullet == (family == "bullet" ? 1 : 0) && dealt.arrow == (family == "arrow" ? 1 : 0),
                     $"bullet wounds {dealt.bullet}, arrow wounds {dealt.arrow}"));
             }
+
+            // Shotgun (stopping power 3) and sniper rifle (1.5) on a fresh leg: one wound carrying exactly the bullet's damage.
+            foreach (var weaponName in new[] { "Gun_PumpShotgun", "Gun_SniperRifle" })
+            {
+                var weapon = DefDatabase<ThingDef>.GetNamedSilentFail(weaponName);
+                if (weapon == null)
+                {
+                    continue;
+                }
+                var (wounds, severity) = DealLegWound(map, cell, weapon, 10f);
+                results.Add(Check($"{weaponName} bullet on a leg makes one wound of the bullet's damage",
+                    wounds == 1 && Mathf.Approximately(severity, 10f),
+                    $"wounds {wounds}, total {severity:F2}"));
+            }
             return results;
+        }
+
+        private static (int wounds, float severity) DealLegWound(Map map, IntVec3 cell, ThingDef weapon, float damage)
+        {
+            var pawn = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist);
+            pawn.apparel?.DestroyAll();
+            GenSpawn.Spawn(pawn, cell, map);
+            try
+            {
+                var leg = pawn.RaceProps.body.AllParts.Find(p => p.def == BodyPartDefOf.Leg);
+                var before = Injuries(pawn);
+                pawn.TakeDamage(new DamageInfo(DamageDefOf.Bullet, damage, 0f, -1f, null, leg, weapon));
+                var after = Injuries(pawn);
+                return (after.wounds - before.wounds, after.severity - before.severity);
+            }
+            finally
+            {
+                if (!pawn.Destroyed)
+                {
+                    pawn.Destroy(DestroyMode.Vanish);
+                }
+            }
         }
 
         private static (long bullet, long arrow) DealWound(Map map, IntVec3 cell, DamageDef def)
@@ -100,6 +157,21 @@ namespace VanillaCombatOverhaul
                     pawn.Destroy(DestroyMode.Vanish);
                 }
             }
+        }
+
+        private static (int wounds, float severity) Injuries(Pawn pawn)
+        {
+            var wounds = 0;
+            var severity = 0f;
+            foreach (var hediff in pawn.health.hediffSet.hediffs)
+            {
+                if (hediff is Hediff_Injury injury)
+                {
+                    wounds++;
+                    severity += injury.Severity;
+                }
+            }
+            return (wounds, severity);
         }
 
         private static long Increase(Dictionary<string, long> before, Dictionary<string, long> after, string prefix)

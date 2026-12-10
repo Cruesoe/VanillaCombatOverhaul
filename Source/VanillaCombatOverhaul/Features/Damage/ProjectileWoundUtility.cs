@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace VanillaCombatOverhaul
@@ -33,6 +34,24 @@ namespace VanillaCombatOverhaul
             return stoppingPower <= PassThroughCeiling
                 ? BulletWoundKind.PassThrough
                 : BulletWoundKind.Mushroom;
+        }
+
+        /// <summary>Fraction of a bullet's damage the hit part keeps; the other wounded parts share the rest equally, so the total stays the bullet's damage.</summary>
+        public static float HitPartShare(BulletWoundKind kind, float stoppingPower, float cap, int otherParts)
+        {
+            if (otherParts <= 0)
+            {
+                return 1f;
+            }
+            switch (kind)
+            {
+                case BulletWoundKind.Fragment:
+                    return 0.5f + 0.5f / (otherParts + 1);
+                case BulletWoundKind.PassThrough:
+                    return 1f / Mathf.Clamp(stoppingPower, 1f, Mathf.Max(cap, 1f));
+                default:
+                    return 1f;
+            }
         }
 
         /// <summary>Cached per weapon; multi-projectile weapons only expose the first verb's projectile.</summary>

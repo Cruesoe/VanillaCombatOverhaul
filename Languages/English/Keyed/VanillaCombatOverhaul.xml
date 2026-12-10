@@ -53,7 +53,7 @@
 
   <VCO_Section_Wounds>Projectile wounds</VCO_Section_Wounds>
   <VCO_ProjectileWounds>Distinct bullet and arrow wounds</VCO_ProjectileWounds>
-  <VCO_ProjectileWounds_Tip>Bullets fragment, pass through or mushroom according to their stopping power. Arrows can stab inward or slice across adjacent outer parts.</VCO_ProjectileWounds_Tip>
+  <VCO_ProjectileWounds_Tip>Bullets fragment, pass through or mushroom according to their stopping power, spreading their damage without adding to it. Arrows can stab inward or slice across adjacent outer parts.</VCO_ProjectileWounds_Tip>
 
   <VCO_AdvancedAccuracy>Skilled shooters overcome bad weapons and weather</VCO_AdvancedAccuracy>
   <VCO_AdvancedAccuracy_Tip>A good shooter partially overcomes penalties from a poor weapon at range and from bad weather.\n\nCover, smoke and target size are not affected — only equipment and weather factors.</VCO_AdvancedAccuracy_Tip>

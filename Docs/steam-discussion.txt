@@ -36,7 +36,7 @@ Drafted colonists holding a gun get a fire mode button:
 [list]
 [*]Hits land on the side the attack comes from: shoot a raider from their left and you can hit their left arm, eye or lung, but not their right ones. Melee follows the same rule.
 [*]Drafted colonists with Shooting or Melee 10 or higher can aim for the head, torso or legs. More skill lands the chosen band more often. Other pawns with the skill pick a height when they arrive.
-[*]Light rounds fragment into nearby parts, medium rounds pass through to the parts behind, and heavy rounds mushroom into one deeper wound. Arrows and pila stab inward or slice across a neighboring part.
+[*]Light rounds fragment into nearby parts, medium rounds pass through to the parts behind, and heavy rounds mushroom into one deeper wound, all without adding to the bullet's damage. Arrows and pila stab inward or slice across a neighboring part.
 [/list]
 
 [h2]Suppression[/h2]
