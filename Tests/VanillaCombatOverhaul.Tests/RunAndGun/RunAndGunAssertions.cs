@@ -63,6 +63,21 @@ namespace VanillaCombatOverhaul
                     $"{walk.ShotsWhileMoving} shots on the move, {walk.AimTicksWhileMoving} aiming ticks walked"));
                 results.Add(Check("it keeps walking to where it was sent", walk.Arrived,
                     $"{walk.Ticks} ticks, at {shooter.Position}"));
+
+                results.Add(RedirectKeepsAim(shooter, origin + IntVec3.North * WalkDistance, origin + IntVec3.North * (WalkDistance - 1)));
+                Walk(shooter, origin);
+
+                settings.enableSuppression = true;
+                for (var i = 0; i < 3; i++)
+                {
+                    var gunner = SpawnHostile(map, origin + IntVec3.East * EnemyDistance + IntVec3.North * (WalkDistance / 2 + i - 1), enemyFaction);
+                    spawned.Add(gunner);
+                    gunner?.equipment?.AddEquipment((ThingWithComps)ThingMaker.MakeThing(rifle));
+                    gunner?.jobs.StartJob(JobMaker.MakeJob(JobDefOf.AttackStatic, shooter), JobCondition.InterruptForced);
+                }
+                var underFire = Walk(shooter, origin + IntVec3.North * WalkDistance);
+                results.Add(Check("a drafted shooter fires while walking under fire", underFire.ShotsWhileMoving > 0,
+                    $"{underFire.ShotsWhileMoving} shots on the move, {underFire.SuppressedTicksWhileMoving} of {underFire.MovingTicks} moving ticks suppressed"));
             }
             catch (Exception e)
             {
@@ -89,6 +104,8 @@ namespace VanillaCombatOverhaul
             public int Ticks;
             public int ShotsWhileMoving;
             public int AimTicksWhileMoving;
+            public int MovingTicks;
+            public int SuppressedTicksWhileMoving;
         }
 
         private static WalkResult Walk(Pawn pawn, IntVec3 dest)
@@ -103,6 +120,11 @@ namespace VanillaCombatOverhaul
                 {
                     continue;
                 }
+                result.MovingTicks++;
+                if (SuppressionUtility.LevelOf(pawn) >= SuppressionUtility.SuppressedLevel)
+                {
+                    result.SuppressedTicksWhileMoving++;
+                }
                 if (pawn.stances.curStance is Stance_Warmup)
                 {
                     result.AimTicksWhileMoving++;
@@ -115,6 +137,23 @@ namespace VanillaCombatOverhaul
             }
             result.Arrived = pawn.Position == dest;
             return result;
+        }
+
+        private static AssertionResult RedirectKeepsAim(Pawn pawn, IntVec3 dest, IntVec3 newDest)
+        {
+            const string name = "a new move order keeps the aim taken on the move";
+            pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.Goto, dest));
+            for (var i = 0; i < MaxWalkTicks && pawn.Position != dest; i++)
+            {
+                Find.TickManager.DoSingleTick();
+                if (pawn.pather.Moving && pawn.stances.curStance is Stance_Warmup aim)
+                {
+                    pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.Goto, newDest));
+                    var kept = pawn.stances.curStance == aim && pawn.CurJob?.targetA.Cell == newDest;
+                    return Check(name, kept, kept ? "aim kept" : $"stance {pawn.stances.curStance}, job {pawn.CurJob}");
+                }
+            }
+            return Check(name, false, "never aimed on the move");
         }
 
         private static bool TryFindArena(Map map, out IntVec3 origin)
