@@ -28,7 +28,6 @@ namespace VanillaCombatOverhaul
         public bool deathOnDowned = true;
 
         public bool enableBulletWorker = Shipped;
-        public float bulletStoppingPowerCap = 10f;
         public bool enableArrowWorker = Shipped;
 
         public bool enableAdvancedAccuracy = Shipped;
@@ -111,7 +110,6 @@ namespace VanillaCombatOverhaul
             Scribe_Values.Look(ref deathOnDowned, nameof(deathOnDowned), true);
 
             Scribe_Values.Look(ref enableBulletWorker, nameof(enableBulletWorker), Shipped);
-            Scribe_Values.Look(ref bulletStoppingPowerCap, nameof(bulletStoppingPowerCap), 10f);
             Scribe_Values.Look(ref enableArrowWorker, nameof(enableArrowWorker), Shipped);
 
             Scribe_Values.Look(ref enableAdvancedAccuracy, nameof(enableAdvancedAccuracy), Shipped);

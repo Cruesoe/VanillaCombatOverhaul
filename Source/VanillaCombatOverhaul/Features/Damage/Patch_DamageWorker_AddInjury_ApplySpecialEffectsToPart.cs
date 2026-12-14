@@ -81,7 +81,7 @@ namespace VanillaCombatOverhaul
 
             if (settings.enableBulletWorker && ProjectileWoundUtility.IsBulletDef(dinfo.Def))
             {
-                ApplyBullet(__instance, pawn, totalDamage, dinfo, result, settings.bulletStoppingPowerCap);
+                ApplyBullet(__instance, pawn, totalDamage, dinfo, result);
                 return false;
             }
 
@@ -119,10 +119,9 @@ namespace VanillaCombatOverhaul
         }
 
         private static void ApplyBullet(DamageWorker_AddInjury worker, Pawn pawn, float totalDamage,
-                                        DamageInfo dinfo, DamageWorker.DamageResult result, float cap)
+                                        DamageInfo dinfo, DamageWorker.DamageResult result)
         {
-            var stoppingPower = ProjectileWoundUtility.StoppingPowerFor(dinfo);
-            var kind = ProjectileWoundUtility.KindFor(stoppingPower);
+            var kind = ProjectileWoundUtility.KindFor(ProjectileWoundUtility.StoppingPowerFor(dinfo));
 
             var parts = RentParts();
             try
@@ -141,22 +140,14 @@ namespace VanillaCombatOverhaul
                     }
                     VCODiagnostics.Count("wound.bullet.fragment");
                 }
-                else if (kind == BulletWoundKind.PassThrough)
-                {
-                    ProjectileWoundUtility.AddPassThroughChain(dinfo.HitPart, parts);
-                    parts.Remove(dinfo.HitPart);
-                    VCODiagnostics.Count("wound.bullet.passThrough");
-                }
                 else
                 {
-                    VCODiagnostics.Count("wound.bullet.mushroom");
+                    VCODiagnostics.Count("wound.bullet.single");
                 }
 
                 // Each part takes one wound, so vanilla's chance to spare an outside part is rolled once per part.
-                var hitShare = ProjectileWoundUtility.HitPartShare(kind, stoppingPower, cap, parts.Count);
-                // A pass-through that reaches the parts in front wounds them itself, so vanilla's outer-layer copy is skipped.
-                var toOuterParts = kind != BulletWoundKind.PassThrough || hitShare >= 1f;
-                AddWound(worker, pawn, totalDamage * hitShare, dinfo, result, toOuterParts);
+                var hitShare = ProjectileWoundUtility.HitPartShare(kind, parts.Count);
+                AddWound(worker, pawn, totalDamage * hitShare, dinfo, result);
                 if (parts.Count > 0 && hitShare < 1f)
                 {
                     var share = totalDamage * (1f - hitShare) / parts.Count;
@@ -164,7 +155,8 @@ namespace VanillaCombatOverhaul
                     {
                         var slice = dinfo;
                         slice.SetHitPart(parts[i]);
-                        AddWound(worker, pawn, share, slice, result, toOuterParts);
+                        // Fragments get no copy on the outer layers, so they add no damage beyond the bullet's.
+                        AddWound(worker, pawn, share, slice, result, toOuterParts: false);
                     }
                 }
             }

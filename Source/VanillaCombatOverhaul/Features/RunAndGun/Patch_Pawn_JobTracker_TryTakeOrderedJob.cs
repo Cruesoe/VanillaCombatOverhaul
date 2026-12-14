@@ -9,17 +9,14 @@ namespace VanillaCombatOverhaul
     [HarmonyPatch(typeof(Pawn_JobTracker), nameof(Pawn_JobTracker.TryTakeOrderedJob))]
     public static class Patch_Pawn_JobTracker_TryTakeOrderedJob
     {
-        public static void Prefix(Pawn ___pawn, Job job)
+        public static void Prefix(Pawn ___pawn, Job job, out Pawn __state)
         {
-            if (RunAndGunUtility.AnyActive)
-            {
-                RunAndGunUtility.BeginOrder(___pawn, job);
-            }
+            __state = RunAndGunUtility.BeginOrder(___pawn, job);
         }
 
-        public static Exception Finalizer(Exception __exception)
+        public static Exception Finalizer(Exception __exception, Pawn __state)
         {
-            RunAndGunUtility.EndOrder();
+            RunAndGunUtility.EndOrder(__state);
             return __exception;
         }
     }

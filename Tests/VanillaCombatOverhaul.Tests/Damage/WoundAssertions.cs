@@ -15,16 +15,12 @@ namespace VanillaCombatOverhaul
                 ProjectileWoundUtility.KindFor(0.5f) == BulletWoundKind.Fragment,
                 ProjectileWoundUtility.KindFor(0.5f).ToString()));
             results.Add(Check(
-                "stopping power 1 passes through",
-                ProjectileWoundUtility.KindFor(1f) == BulletWoundKind.PassThrough,
+                "stopping power 1 makes a single wound",
+                ProjectileWoundUtility.KindFor(1f) == BulletWoundKind.Single,
                 ProjectileWoundUtility.KindFor(1f).ToString()));
             results.Add(Check(
-                "stopping power 1.5 still passes through",
-                ProjectileWoundUtility.KindFor(1.5f) == BulletWoundKind.PassThrough,
-                ProjectileWoundUtility.KindFor(1.5f).ToString()));
-            results.Add(Check(
-                "stopping power above 1.5 mushrooms",
-                ProjectileWoundUtility.KindFor(2f) == BulletWoundKind.Mushroom,
+                "stopping power 2 makes a single wound",
+                ProjectileWoundUtility.KindFor(2f) == BulletWoundKind.Single,
                 ProjectileWoundUtility.KindFor(2f).ToString()));
 
             results.Add(Check(
@@ -35,27 +31,20 @@ namespace VanillaCombatOverhaul
                 "fragment curve is 3 at 1",
                 Mathf.Approximately(ProjectileWoundUtility.FragmentTargets.Evaluate(1f), 3f),
                 ProjectileWoundUtility.FragmentTargets.Evaluate(1f).ToString("F2")));
-            foreach (var (kind, power, others) in new[]
-                     {
-                         (BulletWoundKind.Fragment, 0.5f, 1), (BulletWoundKind.Fragment, 0.5f, 3),
-                         (BulletWoundKind.PassThrough, 1.5f, 2), (BulletWoundKind.PassThrough, 1f, 1),
-                         (BulletWoundKind.Mushroom, 3f, 0)
-                     })
+            foreach (var others in new[] { 1, 3 })
             {
-                var hit = ProjectileWoundUtility.HitPartShare(kind, power, 10f, others);
-                var total = hit + (others > 0 ? (1f - hit) : 0f);
-                results.Add(Check($"{kind} at stopping power {power} with {others} other parts keeps the bullet's damage",
-                    hit > 0f && hit <= 1f && Mathf.Approximately(total, 1f),
-                    $"hit part {hit:F3}, total {total:F3}"));
+                var hit = ProjectileWoundUtility.HitPartShare(BulletWoundKind.Fragment, others);
+                results.Add(Check($"a fragmenting hit with {others} fragments keeps between half and all of the damage",
+                    hit >= 0.5f && hit < 1f, $"hit part {hit:F3}"));
             }
             results.Add(Check(
-                "a hit with no other wounded parts keeps all its damage",
-                Mathf.Approximately(ProjectileWoundUtility.HitPartShare(BulletWoundKind.PassThrough, 1.5f, 10f, 0), 1f),
-                ProjectileWoundUtility.HitPartShare(BulletWoundKind.PassThrough, 1.5f, 10f, 0).ToString("F3")));
+                "a hit with no fragments keeps all its damage",
+                Mathf.Approximately(ProjectileWoundUtility.HitPartShare(BulletWoundKind.Fragment, 0), 1f),
+                ProjectileWoundUtility.HitPartShare(BulletWoundKind.Fragment, 0).ToString("F3")));
             results.Add(Check(
-                "a mushroom keeps all its damage on the hit part",
-                Mathf.Approximately(ProjectileWoundUtility.HitPartShare(BulletWoundKind.Mushroom, 3f, 10f, 2), 1f),
-                ProjectileWoundUtility.HitPartShare(BulletWoundKind.Mushroom, 3f, 10f, 2).ToString("F3")));
+                "a single wound keeps all its damage on the hit part",
+                Mathf.Approximately(ProjectileWoundUtility.HitPartShare(BulletWoundKind.Single, 2), 1f),
+                ProjectileWoundUtility.HitPartShare(BulletWoundKind.Single, 2).ToString("F3")));
             results.Add(Check(
                 "arrow scratch split is Reloaded's 0.67",
                 Mathf.Approximately(ProjectileWoundUtility.ArrowScratchSplit, 0.67f),
@@ -107,26 +96,48 @@ namespace VanillaCombatOverhaul
                 {
                     continue;
                 }
-                var (wounds, severity) = DealLegWound(map, cell, weapon, 10f);
+                var (wounds, severity, expected) = DealWound(map, cell, weapon, 10f, BodyPartDefOf.Leg);
                 results.Add(Check($"{weaponName} bullet on a leg makes one wound of the bullet's damage",
-                    wounds == 1 && Mathf.Approximately(severity, 10f),
-                    $"wounds {wounds}, total {severity:F2}"));
+                    wounds == 1 && Mathf.Approximately(severity, expected),
+                    $"wounds {wounds}, total {severity:F2} of {expected:F2}"));
+            }
+
+            // Assault rifle (stopping power 0.5) into the torso: fragments into the organs never add to the bullet's damage.
+            var rifle = DefDatabase<ThingDef>.GetNamedSilentFail("Gun_AssaultRifle");
+            if (rifle != null)
+            {
+                var worst = 0f;
+                var detail = "";
+                for (var i = 0; i < 8; i++)
+                {
+                    var (wounds, severity, expected) = DealWound(map, cell, rifle, 10f, null);
+                    if (severity - expected > worst || i == 0)
+                    {
+                        worst = severity - expected;
+                        detail = $"wounds {wounds}, total {severity:F2} of {expected:F2}";
+                    }
+                }
+                results.Add(Check("a fragmenting bullet in the torso deals no more than its damage", worst <= 0.01f, detail));
             }
             return results;
         }
 
-        private static (int wounds, float severity) DealLegWound(Map map, IntVec3 cell, ThingDef weapon, float damage)
+        // A null part hits the torso. Expected damage allows for the pawn's incoming damage factor (traits, genes).
+        private static (int wounds, float severity, float expected) DealWound(Map map, IntVec3 cell, ThingDef weapon, float damage, BodyPartDef partDef)
         {
             var pawn = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist);
             pawn.apparel?.DestroyAll();
             GenSpawn.Spawn(pawn, cell, map);
             try
             {
-                var leg = pawn.RaceProps.body.AllParts.Find(p => p.def == BodyPartDefOf.Leg);
+                var part = partDef == null
+                    ? pawn.RaceProps.body.corePart
+                    : pawn.RaceProps.body.AllParts.Find(p => p.def == partDef);
+                var expected = damage * pawn.GetStatValue(StatDefOf.IncomingDamageFactor);
                 var before = Injuries(pawn);
-                pawn.TakeDamage(new DamageInfo(DamageDefOf.Bullet, damage, 0f, -1f, null, leg, weapon));
+                pawn.TakeDamage(new DamageInfo(DamageDefOf.Bullet, damage, 0f, -1f, null, part, weapon));
                 var after = Injuries(pawn);
-                return (after.wounds - before.wounds, after.severity - before.severity);
+                return (after.wounds - before.wounds, after.severity - before.severity, expected);
             }
             finally
             {

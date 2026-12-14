@@ -34,16 +34,19 @@ namespace VanillaCombatOverhaul
 
         public static bool KeepsAim(Pawn pawn) => pawn != null && pawn == keepingAim;
 
-        public static void BeginOrder(Pawn pawn, Job job)
+        /// <summary>Returns the pawn kept before this order, for <see cref="EndOrder"/> to restore.</summary>
+        public static Pawn BeginOrder(Pawn pawn, Job job)
         {
-            if (job?.def == JobDefOf.Goto && pawn?.CurJobDef == JobDefOf.Goto && Active.TryGetValue(pawn, out var verb)
+            var previous = keepingAim;
+            if (Active.Count > 0 && job?.def == JobDefOf.Goto && pawn?.CurJobDef == JobDefOf.Goto && Active.TryGetValue(pawn, out var verb)
                 && (pawn.stances.curStance is Stance_Busy busy && busy.verb == verb || verb.Bursting))
             {
                 keepingAim = pawn;
             }
+            return previous;
         }
 
-        public static void EndOrder() => keepingAim = null;
+        public static void EndOrder(Pawn previous) => keepingAim = previous;
 
         public static void TryShoot(Pawn pawn)
         {
@@ -70,7 +73,7 @@ namespace VanillaCombatOverhaul
                 return;
             }
             if (pawn.Map.attackTargetsCache.TargetsHostileToFaction(pawn.Faction).Count == 0
-                || SuppressionUtility.LevelOf(pawn) >= SuppressionUtility.PinnedLevel)
+                || settings.enableSuppressionPinning && SuppressionUtility.LevelOf(pawn) >= SuppressionUtility.PinnedLevel)
             {
                 return;
             }

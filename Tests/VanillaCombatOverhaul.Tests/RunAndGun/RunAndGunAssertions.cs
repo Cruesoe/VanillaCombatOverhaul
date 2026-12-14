@@ -76,7 +76,8 @@ namespace VanillaCombatOverhaul
                     gunner?.jobs.StartJob(JobMaker.MakeJob(JobDefOf.AttackStatic, shooter), JobCondition.InterruptForced);
                 }
                 var underFire = Walk(shooter, origin + IntVec3.North * WalkDistance);
-                results.Add(Check("a drafted shooter fires while walking under fire", underFire.ShotsWhileMoving > 0,
+                results.Add(Check("a drafted shooter fires while walking under fire",
+                    underFire.ShotsWhileMoving > 0 && underFire.SuppressedTicksWhileMoving > 0,
                     $"{underFire.ShotsWhileMoving} shots on the move, {underFire.SuppressedTicksWhileMoving} of {underFire.MovingTicks} moving ticks suppressed"));
             }
             catch (Exception e)
