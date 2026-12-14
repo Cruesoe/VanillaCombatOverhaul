@@ -17,22 +17,23 @@ namespace VanillaCombatOverhaul
         };
 
         public const float ArrowScratchSplit = 0.67f;
-        public const float PassThroughCeiling = 1.5f;
 
         private static readonly Dictionary<ThingDef, float> WeaponStoppingPower = new Dictionary<ThingDef, float>();
         private static DamageDef arrowDef;
         private static DamageDef rangedStabDef;
         private static bool arrowDefsResolved;
 
-        public static BulletWoundKind KindFor(float stoppingPower)
+        public static BulletWoundKind KindFor(float stoppingPower) =>
+            stoppingPower < 1f ? BulletWoundKind.Fragment : BulletWoundKind.Single;
+
+        /// <summary>Fraction of a bullet's damage the hit part keeps; the fragments share the rest equally, so the total stays the bullet's damage.</summary>
+        public static float HitPartShare(BulletWoundKind kind, int otherParts)
         {
-            if (stoppingPower < 1f)
+            if (otherParts <= 0 || kind != BulletWoundKind.Fragment)
             {
-                return BulletWoundKind.Fragment;
+                return 1f;
             }
-            return stoppingPower <= PassThroughCeiling
-                ? BulletWoundKind.PassThrough
-                : BulletWoundKind.Mushroom;
+            return 0.5f + 0.5f / (otherParts + 1);
         }
 
         /// <summary>Cached per weapon; multi-projectile weapons only expose the first verb's projectile.</summary>
@@ -132,18 +133,6 @@ namespace VanillaCombatOverhaul
                 if (part.depth != BodyPartDepth.Outside || pawn.health.hediffSet.PartIsMissing(part))
                 {
                     into.RemoveAt(i);
-                }
-            }
-        }
-
-        public static void AddPassThroughChain(BodyPartRecord hit, List<BodyPartRecord> into)
-        {
-            for (var part = hit; part != null; part = part.parent)
-            {
-                into.Add(part);
-                if (part.depth == BodyPartDepth.Outside)
-                {
-                    return;
                 }
             }
         }

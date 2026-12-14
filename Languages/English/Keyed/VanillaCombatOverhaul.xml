@@ -53,7 +53,7 @@
 
   <VCO_Section_Wounds>Projectile wounds</VCO_Section_Wounds>
   <VCO_ProjectileWounds>Distinct bullet and arrow wounds</VCO_ProjectileWounds>
-  <VCO_ProjectileWounds_Tip>Bullets fragment, pass through or mushroom according to their stopping power. Arrows can stab inward or slice across adjacent outer parts.</VCO_ProjectileWounds_Tip>
+  <VCO_ProjectileWounds_Tip>Light bullets break into fragments that wound nearby parts, sharing the bullet's damage without adding to it; heavier bullets wound as in vanilla. Arrows can stab inward or slice across adjacent outer parts.</VCO_ProjectileWounds_Tip>
 
   <VCO_AdvancedAccuracy>Skilled shooters overcome bad weapons and weather</VCO_AdvancedAccuracy>
   <VCO_AdvancedAccuracy_Tip>A good shooter partially overcomes penalties from a poor weapon at range and from bad weather.\n\nCover, smoke and target size are not affected — only equipment and weather factors.</VCO_AdvancedAccuracy_Tip>
@@ -71,7 +71,7 @@
   <VCO_VisibleTracers_Tip>Vanilla bullets are a one-pixel speck. This draws a short glowing streak behind each projectile so you can see the shot.\n\nColor follows the damage: bullets yellow, arrows orange, fire red, stun cyan. Shells, grenades and shotgun blasts are left alone.</VCO_VisibleTracers_Tip>
 
   <VCO_RunAndGun>Run and gun</VCO_RunAndGun>
-  <VCO_RunAndGun_Tip>Drafted colonists with Fire at Will on shoot at enemies while walking to where you sent them, instead of stopping or holding fire.\n\nShooting on the move costs 10% accuracy, and the shooter walks 10% slower while aiming and firing, or 40% with a heavy weapon of 5 kg or more (LMG, minigun). Suppressed pawns and explosive or one-use weapons don't run and gun. Turn off Fire at Will to move a colonist without shooting.</VCO_RunAndGun_Tip>
+  <VCO_RunAndGun_Tip>Drafted colonists with Fire at Will on shoot at enemies while walking to where you sent them, instead of stopping or holding fire.\n\nShooting on the move costs 10% accuracy, and the shooter walks 10% slower while aiming and firing, or 40% with a heavy weapon of 5 kg or more (LMG, minigun). Pinned pawns and explosive or one-use weapons don't run and gun. Turn off Fire at Will to move a colonist without shooting.</VCO_RunAndGun_Tip>
   <VCO_RunAndGunNpcs>Enemies and allies run and gun too</VCO_RunAndGunNpcs>
   <VCO_RunAndGunNpcs_Tip>Non-player pawns shoot at their current target while moving to a firing position.</VCO_RunAndGunNpcs_Tip>
   <VCO_RequiresRunAndGun>Requires "Run and gun" to be on.</VCO_RequiresRunAndGun>
