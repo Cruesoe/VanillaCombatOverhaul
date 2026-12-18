@@ -27,6 +27,10 @@
 
   <VCO_AdvancedArmor>Good leftover armor stops hits</VCO_AdvancedArmor>
   <VCO_AdvancedArmor_Tip>Vanilla armor rarely says no. Even a suit that beats the gun's penetration usually turns the hit into a bruise instead of stopping it. You only always bounce a hit when leftover armor (armor minus penetration) reaches 200%.\n\nWith this on, leftover 100% actually stops the hit. Armor that only matches the gun still does nothing, so a charge rifle still dumps a flak vest. The half-damage bruise still happens when leftover is lower than the stop point.\n\nWeapon armor penetration is also raised, by the setting below.</VCO_AdvancedArmor_Tip>
+  <VCO_ParryChanceScale>Parry chance: ×{0}</VCO_ParryChanceScale>
+  <VCO_ParryChanceScale_Tip>Multiplies every parry chance. ×1 is the mod's usual chance; ×0 turns parrying off without turning off the rest. Default 1.</VCO_ParryChanceScale_Tip>
+  <VCO_ParryAnimalScale>Parry chance against animals: ×{0}</VCO_ParryAnimalScale>
+  <VCO_ParryAnimalScale_Tip>Multiplies the chance to parry an animal's attack, on top of the parry chance above. Animals have no melee skill, so they count as clumsy attackers and are easy to parry; lower this to make bears and other big animals a real threat to a swordsman. ×1 parries them like any other attacker. Default 0.5.</VCO_ParryAnimalScale_Tip>
   <VCO_PenetrationScale>Weapon armor penetration: ×{0}</VCO_PenetrationScale>
   <VCO_PenetrationScale_Tip>Multiplies the armor penetration of every weapon, melee included, and the number shown on it. ×1 is vanilla's penetration. Default 2.\n\nAt ×2, armor rated above three times a weapon's vanilla penetration does better than in vanilla, and weaker armor does worse. A weapon with 20% vanilla penetration goes straight through 40% armor, where vanilla leaves 20% leftover.</VCO_PenetrationScale_Tip>
   <VCO_RequiresAdvancedArmor>Requires "Good leftover armor stops hits" to be on.</VCO_RequiresAdvancedArmor>

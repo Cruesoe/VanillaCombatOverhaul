@@ -113,7 +113,7 @@ namespace VanillaCombatOverhaul
             return true;
         }
 
-        /// <summary>Vanilla Combat Reloaded's curve: <c>aptitude ^ ((1/d) / (1 - attackerMelee))</c>, with d the facing factor.</summary>
+        /// <summary>Vanilla Combat Reloaded's curve: <c>aptitude ^ ((1/d) / (1 - attackerMelee))</c>, with d the facing factor, scaled by the parry chance settings.</summary>
         public static float ParryChanceAgainst(Pawn defender, Pawn attacker, float directionFactor)
         {
             if (directionFactor <= 0f)
@@ -132,7 +132,17 @@ namespace VanillaCombatOverhaul
             attackerMelee = Mathf.Clamp(attackerMelee, 0f, 0.999f);
 
             var exponent = (1f / directionFactor) / (1f - attackerMelee);
-            return Mathf.Clamp01(Mathf.Pow(aptitude, exponent));
+            var chance = Mathf.Pow(aptitude, exponent);
+            var settings = VCOMod.Settings;
+            if (settings != null)
+            {
+                chance *= settings.parryChanceScale;
+                if (attacker.RaceProps.Animal)
+                {
+                    chance *= settings.parryAnimalScale;
+                }
+            }
+            return Mathf.Clamp01(chance);
         }
 
         private static float FacingFactor(AttackFacing facing, VCOSettings settings)
