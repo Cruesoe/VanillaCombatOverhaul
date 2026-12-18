@@ -5,7 +5,7 @@ game's familiar systems and broad mod compatibility.
 
 ## Features
 
-- Skill-based parries and immediate counter-attacks in melee.
+- Skill-based parries and immediate counter-attacks in melee, with adjustable parry chance (separately against animals).
 - Flanking, directional damage, and protection against unlimited parries when surrounded.
 - Height-aware targeting for more believable hit locations.
 - Stronger influence from shooting skill, weather, movement, and distance.

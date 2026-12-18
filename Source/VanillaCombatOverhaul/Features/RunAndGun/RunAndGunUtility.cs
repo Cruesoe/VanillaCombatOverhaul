@@ -6,7 +6,7 @@ using Verse.AI;
 
 namespace VanillaCombatOverhaul
 {
-    /// <summary>While a shot started on the move, its aim and cooldown stances stop counting as busy so the pather keeps going; the target search runs every CheckInterval ticks.</summary>
+    /// <summary>While a shot started on the move, its aim and cooldown stances stop counting as busy so the pather keeps going; the target search runs every CheckInterval ticks and when a shot ends mid-walk.</summary>
     public static class RunAndGunUtility
     {
         public const int CheckInterval = 15;
@@ -115,7 +115,7 @@ namespace VanillaCombatOverhaul
         public static bool ShootingOnTheMove(Pawn pawn, Verb verb) =>
             Active.TryGetValue(pawn, out var active) && active == verb && pawn.pather != null && pawn.pather.Moving;
 
-        /// <summary>Forgets the pawn once its shot has ended: a stance for another verb, or mobile with no burst left.</summary>
+        /// <summary>Forgets the pawn once its shot has ended: a stance for another verb, or mobile with no burst left. A pawn still walking looks for its next shot at once, so it never turns to its heading between shots.</summary>
         public static void NotifyStanceChanged(Pawn pawn, Stance stance)
         {
             if (!Active.TryGetValue(pawn, out var verb))
@@ -127,6 +127,10 @@ namespace VanillaCombatOverhaul
                 return;
             }
             Active.Remove(pawn);
+            if (stance is Stance_Mobile && pawn.Spawned && pawn.pather != null && pawn.pather.Moving)
+            {
+                TryShoot(pawn);
+            }
         }
 
         public static float MoveTicksFactor(Pawn pawn)

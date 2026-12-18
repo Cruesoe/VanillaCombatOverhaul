@@ -3,7 +3,7 @@
 The depth of Combat Extended without its ammo, calibers or compatibility patches: every system reads vanilla stats, so modded weapons and apparel work as they are. The mod is still being tuned, so if a fight feels off or something breaks, please leave a comment with what happened and, for errors, the red text from the log.
 
 [h2]Melee[/h2]
-Armed pawns parry blows and strike back after a successful parry, but attacks from behind can't be parried, so flanking a defender pays off. Skilled shooters caught in melee may fire point-blank instead of swinging.
+Armed pawns parry blows and strike back after a successful parry, but attacks from behind can't be parried, so flanking a defender pays off. How often pawns parry can be tuned in the settings, with a separate slider for animal attacks. Skilled shooters caught in melee may fire point-blank instead of swinging.
 
 [h2]Shooting[/h2]
 Shooting skill counts for more and moving targets are harder to hit. Drafted shooters pick a fire mode, can fire on the move and, when skilled, aim for the head, torso or legs. Misses spread around the target, tracers show where fire comes from, and bullets and arrows wound differently.

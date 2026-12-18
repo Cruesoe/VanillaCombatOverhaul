@@ -15,6 +15,9 @@ namespace VanillaCombatOverhaul
         // Exponent divisors in the parry formula: higher is easier to parry.
         public float parryFrontFactor = 1.5f;
         public float parrySideFactor = 1.25f;
+        // Multiply the final parry chance; animals have no melee skill, so the formula alone parries them too easily.
+        public float parryChanceScale = 1f;
+        public float parryAnimalScale = 0.5f;
         // Parries allowed per window before further attacks get through.
         public int parryBudgetPerWindow = 2;
         public int parryWindowTicks = 60;
@@ -98,6 +101,8 @@ namespace VanillaCombatOverhaul
             Scribe_Values.Look(ref enableParry, nameof(enableParry), Shipped);
             Scribe_Values.Look(ref parryFrontFactor, nameof(parryFrontFactor), 1.5f);
             Scribe_Values.Look(ref parrySideFactor, nameof(parrySideFactor), 1.25f);
+            Scribe_Values.Look(ref parryChanceScale, nameof(parryChanceScale), 1f);
+            Scribe_Values.Look(ref parryAnimalScale, nameof(parryAnimalScale), 0.5f);
             Scribe_Values.Look(ref parryBudgetPerWindow, nameof(parryBudgetPerWindow), 2);
             Scribe_Values.Look(ref parryWindowTicks, nameof(parryWindowTicks), 60);
             Scribe_Values.Look(ref enableCounterAttack, nameof(enableCounterAttack), Shipped);

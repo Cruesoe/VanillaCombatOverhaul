@@ -41,7 +41,7 @@
   <description>Adds depth to RimWorld's combat without replacing it.
 
 MELEE
-- Armed pawns can parry incoming attacks, and a successful parry earns a counter-attack.
+- Armed pawns can parry incoming attacks, and a successful parry earns a counter-attack. Parry chance can be tuned, separately for animal attacks.
 - Attacks from behind cannot be parried, and a surrounded defender is soon overwhelmed.
 - Skilled shooters caught in melee sometimes fire point-blank instead of swinging.
 - Hits land on the side the attack came from, and skilled fighters and shooters can aim for the head, torso or legs.
