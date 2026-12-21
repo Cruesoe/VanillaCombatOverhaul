@@ -115,8 +115,8 @@ namespace VanillaCombatOverhaul
         public static bool ShootingOnTheMove(Pawn pawn, Verb verb) =>
             Active.TryGetValue(pawn, out var active) && active == verb && pawn.pather != null && pawn.pather.Moving;
 
-        /// <summary>Forgets the pawn once its shot has ended: a stance for another verb, or mobile with no burst left. A pawn still walking looks for its next shot at once, so it never turns to its heading between shots.</summary>
-        public static void NotifyStanceChanged(Pawn pawn, Stance stance)
+        /// <summary>Forgets the pawn once its shot has ended: a stance for another verb, or mobile with no burst left. When the shot's cooldown ends mid-walk, the pawn looks for its next shot at once, so it never turns to its heading between shots.</summary>
+        public static void NotifyStanceChanged(Pawn pawn, Stance stance, Stance previous)
         {
             if (!Active.TryGetValue(pawn, out var verb))
             {
@@ -127,7 +127,7 @@ namespace VanillaCombatOverhaul
                 return;
             }
             Active.Remove(pawn);
-            if (stance is Stance_Mobile && pawn.Spawned && pawn.pather != null && pawn.pather.Moving)
+            if (stance is Stance_Mobile && previous is Stance_Cooldown cooldown && cooldown.verb == verb && pawn.Spawned && pawn.pather != null && pawn.pather.Moving)
             {
                 TryShoot(pawn);
             }
