@@ -134,6 +134,10 @@ namespace VanillaCombatOverhaul
             if (Section(l, "VCO_Section_Melee"))
             {
                 Toggle(l, "VCO_Parry", ref s.enableParry);
+                var previousParry = BeginDependent(s.enableParry, "VCO_RequiresParry");
+                s.parryChanceScale = Slider(l, "VCO_ParryChanceScale", s.parryChanceScale, 0f, 2f, 0.05f, "0.00");
+                s.parryAnimalScale = Slider(l, "VCO_ParryAnimalScale", s.parryAnimalScale, 0f, 1f, 0.05f, "0.00");
+                requirement = previousParry;
                 Toggle(l, "VCO_Counter", ref s.enableCounterAttack,
                        requirementKey: s.enableParry ? null : "VCO_RequiresParry");
                 Toggle(l, "VCO_PointBlank", ref s.enablePointBlank);
