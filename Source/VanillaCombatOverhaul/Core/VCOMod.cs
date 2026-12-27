@@ -158,6 +158,8 @@ namespace VanillaCombatOverhaul
                 Toggle(l, "VCO_MeleeFlanking", ref s.enableMeleeFlanking,
                        requirementKey: s.enableDirectionalDamage ? null : "VCO_RequiresDirectionalDamage");
                 Toggle(l, "VCO_HeightTargeting", ref s.enableHeightTargeting);
+                Toggle(l, "VCO_KeepAimBetweenDrafts", ref s.keepAimBetweenDrafts,
+                       requirementKey: s.enableHeightTargeting ? null : "VCO_RequiresHeightTargeting");
                 Toggle(l, "VCO_DeathOnDowned", ref s.deathOnDowned);
             }
 

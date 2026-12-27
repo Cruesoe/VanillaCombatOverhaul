@@ -27,6 +27,7 @@ namespace VanillaCombatOverhaul
         public bool enableDirectionalDamage = Shipped;
         public bool enableMeleeFlanking = Shipped;
         public bool enableHeightTargeting = Shipped;
+        public bool keepAimBetweenDrafts = false;
 
         public bool deathOnDowned = true;
 
@@ -111,6 +112,7 @@ namespace VanillaCombatOverhaul
             Scribe_Values.Look(ref enableDirectionalDamage, nameof(enableDirectionalDamage), Shipped);
             Scribe_Values.Look(ref enableMeleeFlanking, nameof(enableMeleeFlanking), Shipped);
             Scribe_Values.Look(ref enableHeightTargeting, nameof(enableHeightTargeting), Shipped);
+            Scribe_Values.Look(ref keepAimBetweenDrafts, nameof(keepAimBetweenDrafts), false);
 
             Scribe_Values.Look(ref deathOnDowned, nameof(deathOnDowned), true);
 

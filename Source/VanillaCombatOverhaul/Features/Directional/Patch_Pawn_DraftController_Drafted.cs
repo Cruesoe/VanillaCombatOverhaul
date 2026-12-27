@@ -9,9 +9,19 @@ namespace VanillaCombatOverhaul
     {
         public static void Postfix(Pawn_DraftController __instance, bool value)
         {
-            if (!value)
+            var comp = __instance.pawn?.TryGetComp<CompHeightTarget>();
+            if (comp == null)
             {
-                HeightTargetingUtility.Reset(__instance.pawn);
+                return;
+            }
+            var keep = VCOMod.Settings?.keepAimBetweenDrafts ?? false;
+            if (value)
+            {
+                comp.OnDrafted(keep);
+            }
+            else
+            {
+                comp.OnUndrafted(keep);
             }
         }
     }
