@@ -50,7 +50,10 @@ namespace VanillaCombatOverhaul
             var origin = map.Center + IntVec3.West * (Distance / 2);
             var target = origin + IntVec3.East * Distance;
             var projectile = (Projectile)GenSpawn.Spawn(def, origin, map);
+            // Launch shifts the destination at random; the same shift keeps the flights comparable.
+            Rand.PushState(1);
             projectile.Launch(null, origin.ToVector3Shifted(), target, target, ProjectileHitFlags.None);
+            Rand.PopState();
             var ticks = (int)TicksToImpact.GetValue(projectile);
             projectile.Destroy();
             return ticks;
