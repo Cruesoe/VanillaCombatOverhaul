@@ -63,6 +63,12 @@ foreach ($f in @('Prefs.xml', 'KeyPrefs.xml')) {
     $src = Join-Path $realConfig $f
     if (Test-Path $src) { Copy-Item $src (Join-Path $configDir $f) -Force }
 }
+# Runs muted.
+$prefsPath = Join-Path $configDir 'Prefs.xml'
+if (Test-Path $prefsPath) {
+    $prefs = [System.IO.File]::ReadAllText($prefsPath) -replace '<volumeMaster>[^<]*</volumeMaster>', '<volumeMaster>0</volumeMaster>'
+    [System.IO.File]::WriteAllText($prefsPath, $prefs)
+}
 
 function Get-PackageId([string] $folder) {
     $about = Join-Path $folder 'About\About.xml'
