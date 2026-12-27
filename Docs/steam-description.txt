@@ -27,6 +27,8 @@ Works with vanilla-style weapon, apparel and race mods without patches. Safe to 
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3809985752]Rules of Engagement[/url]: compatible. It handles walk-firing and loadouts, so this mod's Run and gun and Loadouts turn off automatically. Colonists still choose their primary weapon unless its loadout sets one.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3673768803]CAI 5000[/url]: compatible. It changes where the AI stands and this mod changes the shooting.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3014915404]Vehicle Framework[/url]: compatible. Vehicle armor follows the same armor rules as apparel.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857557025]Driveby[/url]: compatible. Drive-by shots cause suppression, but evasion, fire modes and Run and gun don't apply to them.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857279032]Vehicle Physics[/url]: compatible. This mod's armor rules combine with its angled armor and ricochets.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3459265518]Grievous Wounds[/url]: compatible. Turn off its Hardened Armor and Sharp Shots modules, which stack with this mod's armor and accuracy.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3531630021]Thick Armor - Continued[/url]: compatible. This mod's armor rules apply to each of its per-layer armor rolls.
 [*]Other loadout mods: turn this mod's Loadouts off.
