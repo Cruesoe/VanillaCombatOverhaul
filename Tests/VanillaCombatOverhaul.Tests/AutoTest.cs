@@ -126,6 +126,7 @@ namespace VanillaCombatOverhaul
                     map.mapPawns.AllPawnsSpawned.FirstOrDefault(p => p.RaceProps.Humanlike)
                     ?? PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer)));
                 var rangedSelf = RangedAssertions.SelfTests();
+                rangedSelf.AddRange(ProjectileSpeedAssertions.MapTests(map));
                 var rangedResults = TestSuite.RunRangedMatrix(map, Seed);
 
                 var autoEquip = AutoEquipAssertions.SelfTests();

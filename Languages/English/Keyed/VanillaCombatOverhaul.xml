@@ -73,6 +73,8 @@
   <VCO_MovedTargetMisses>Shots miss targets that have moved out of sight</VCO_MovedTargetMisses>
   <VCO_MovedTargetMisses_Tip>Normally a shot that rolls a hit follows its target wherever it moves while the bullet is in flight, even behind a wall. With this on, the shot only hits if the target is still in sight of where it was fired from, leaning around corners included. Otherwise it lands where it was aimed and can hit whatever is there.\n\nShells and mortar rounds are left alone.</VCO_MovedTargetMisses_Tip>
 
+  <VCO_ProjectileSpeedScale>Projectile speed: ×{0}</VCO_ProjectileSpeedScale>
+  <VCO_ProjectileSpeedScale_Tip>Multiplies how fast every projectile flies, including arrows, grenades, shells and those from other mods. Slower shots give a moving target more time to get out of sight; faster ones give it less. Damage, range and accuracy stay the same. ×1 is the normal speed. Default 1.</VCO_ProjectileSpeedScale_Tip>
   <VCO_VisibleTracers>Show vibrant tracers on shots</VCO_VisibleTracers>
   <VCO_VisibleTracers_Tip>Vanilla bullets are a one-pixel speck. This draws a short glowing streak behind each projectile so you can see the shot.\n\nColor follows the damage: bullets yellow, arrows orange, fire red, stun cyan. Shells, grenades and shotgun blasts are left alone.</VCO_VisibleTracers_Tip>
 

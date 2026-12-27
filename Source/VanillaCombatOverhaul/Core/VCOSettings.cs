@@ -45,6 +45,7 @@ namespace VanillaCombatOverhaul
         public float firingArcDegrees = 45f;
         // Miss-spread distribution, 0 to 5 (see FiringArcUtility.RadiusFor).
         public int firingArcType = 0;
+        public float projectileSpeedScale = 1f;
         public bool enableVisibleTracers = Shipped;
         public bool enableMovedTargetMisses = true;
         public float tracerScale = 1f;
@@ -128,6 +129,7 @@ namespace VanillaCombatOverhaul
             Scribe_Values.Look(ref enableFiringArc, nameof(enableFiringArc), Shipped);
             Scribe_Values.Look(ref firingArcDegrees, nameof(firingArcDegrees), 45f);
             Scribe_Values.Look(ref firingArcType, nameof(firingArcType), 0);
+            Scribe_Values.Look(ref projectileSpeedScale, nameof(projectileSpeedScale), 1f);
             Scribe_Values.Look(ref enableVisibleTracers, nameof(enableVisibleTracers), Shipped);
             Scribe_Values.Look(ref enableMovedTargetMisses, nameof(enableMovedTargetMisses), true);
             Scribe_Values.Look(ref tracerScale, nameof(tracerScale), 1f);

@@ -16,6 +16,7 @@ A closer look at what Vanilla Combat Overhaul changes. Every system can be switc
 [*]A pawn running at speed is harder to hit, and better shooters are less put off by it.
 [*]Missed shots spread in a cone, so long-range misses go wider.
 [*]Glowing tracers show where fire is coming from: yellow bullets, orange arrows, red fire, cyan stun.
+[*]A slider sets how fast every projectile flies, from half to double the normal speed.
 [*]Run and gun: drafted colonists with Fire at Will on shoot while walking, at 10% worse accuracy and 10% slower walking (40% with a weapon of 5 kg or more). Turn off Fire at Will to move without shooting.
 [/list]
 
