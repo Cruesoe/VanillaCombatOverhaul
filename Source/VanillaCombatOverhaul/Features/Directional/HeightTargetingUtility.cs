@@ -79,7 +79,7 @@ namespace VanillaCombatOverhaul
         }
 
         public static void Reset(Pawn pawn) =>
-            pawn?.TryGetComp<CompHeightTarget>()?.SetTargetingMode(BodyPartHeight.Undefined);
+            pawn?.TryGetComp<CompHeightTarget>()?.Reset();
 
         public static string LabelFor(BodyPartHeight height)
         {

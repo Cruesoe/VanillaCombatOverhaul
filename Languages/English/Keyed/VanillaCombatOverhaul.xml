@@ -45,6 +45,8 @@
 
   <VCO_HeightTargeting>Skilled drafted pawns can aim high or low</VCO_HeightTargeting>
   <VCO_HeightTargeting_Tip>Drafted colonists with Shooting or Melee 10 or higher get a button to aim at the head, torso or legs. Shots need Shooting 10 and melee attacks need Melee 10. Greater skill raises the chance of actually landing there; a miss still hits that side of the body, just not the band you asked for.\n\nOther pawns with Shooting or Melee 10 or higher, including allies and visitors, pick a random height when they spawn. Explosives ignore this.</VCO_HeightTargeting_Tip>
+  <VCO_KeepAimBetweenDrafts>Keep the aim choice between drafts</VCO_KeepAimBetweenDrafts>
+  <VCO_KeepAimBetweenDrafts_Tip>A colonist drafted again aims where they did last time. With this off, undrafting sets the aim back to None. The kept choice only applies while drafted, and being downed clears it. Default off.</VCO_KeepAimBetweenDrafts_Tip>
   <VCO_DeathOnDowned>Death on downed</VCO_DeathOnDowned>
   <VCO_DeathOnDowned_Tip>Vanilla's death on downed chance for pawns that aren't yours: enemies, visitors, traders, animals, mechanoids and entities. Turn it off and none of them die from going down, as in Combat Extended.\n\nPawns that always die when downed still do.</VCO_DeathOnDowned_Tip>
 
@@ -71,6 +73,8 @@
   <VCO_MovedTargetMisses>Shots miss targets that have moved out of sight</VCO_MovedTargetMisses>
   <VCO_MovedTargetMisses_Tip>Normally a shot that rolls a hit follows its target wherever it moves while the bullet is in flight, even behind a wall. With this on, the shot only hits if the target is still in sight of where it was fired from, leaning around corners included. Otherwise it lands where it was aimed and can hit whatever is there.\n\nShells and mortar rounds are left alone.</VCO_MovedTargetMisses_Tip>
 
+  <VCO_ProjectileSpeedScale>Projectile speed: ×{0}</VCO_ProjectileSpeedScale>
+  <VCO_ProjectileSpeedScale_Tip>Multiplies how fast every projectile flies, including arrows, grenades, shells and those from other mods. Slower shots give a moving target more time to get out of sight; faster ones give it less. Damage, range and accuracy stay the same. ×1 is the normal speed. Default 1.</VCO_ProjectileSpeedScale_Tip>
   <VCO_VisibleTracers>Show vibrant tracers on shots</VCO_VisibleTracers>
   <VCO_VisibleTracers_Tip>Vanilla bullets are a one-pixel speck. This draws a short glowing streak behind each projectile so you can see the shot.\n\nColor follows the damage: bullets yellow, arrows orange, fire red, stun cyan. Shells, grenades and shotgun blasts are left alone.</VCO_VisibleTracers_Tip>
 
@@ -82,6 +86,7 @@
   <VCO_HandledByRulesOfEngagement>Off while Rules of Engagement is active, which has its own version of this. Your choice here returns if you remove that mod.</VCO_HandledByRulesOfEngagement>
   <VCO_RequiresParry>Requires "Pawns can parry melee attacks" to be on.</VCO_RequiresParry>
   <VCO_RequiresDirectionalDamage>Requires "Where you get hit depends on the angle" to be on.</VCO_RequiresDirectionalDamage>
+  <VCO_RequiresHeightTargeting>Requires "Skilled drafted pawns can aim high or low" to be on.</VCO_RequiresHeightTargeting>
   <VCO_RequiresSuppression>Requires "Incoming fire suppresses" to be on.</VCO_RequiresSuppression>
   <VCO_RequiresFireModes>Requires "Drafted pawns can choose a fire mode" to be on.</VCO_RequiresFireModes>
   <VCO_Section_Suppression>Suppression</VCO_Section_Suppression>

@@ -63,7 +63,42 @@ namespace VanillaCombatOverhaul
             melee.Level = 9;
             results.Add(Check("below 10 in both skills there is no aim button",
                 !HeightTargetingUtility.CanAimAny(pawn), "shooting 9, melee 9"));
+
+            results.AddRange(KeptAimTests(comp));
             return results;
+        }
+
+        private static IEnumerable<AssertionResult> KeptAimTests(CompHeightTarget comp)
+        {
+            comp.Reset();
+            comp.SetTargetingMode(BodyPartHeight.Top);
+            comp.OnUndrafted(keep: false);
+            comp.OnDrafted(keep: true);
+            yield return Check("without the setting, undrafting forgets the aim",
+                comp.TargetingMode == BodyPartHeight.Undefined, comp.TargetingMode.ToString());
+
+            comp.SetTargetingMode(BodyPartHeight.Top);
+            comp.OnUndrafted(keep: true);
+            comp.OnUndrafted(keep: true);
+            var undrafted = comp.TargetingMode;
+            comp.OnDrafted(keep: true);
+            yield return Check("a kept aim is idle while undrafted and back when drafted",
+                undrafted == BodyPartHeight.Undefined && comp.TargetingMode == BodyPartHeight.Top,
+                $"undrafted {undrafted}, drafted {comp.TargetingMode}");
+
+            comp.SetTargetingMode(BodyPartHeight.Undefined);
+            comp.OnDrafted(keep: true);
+            comp.OnUndrafted(keep: true);
+            comp.OnDrafted(keep: true);
+            yield return Check("choosing no aim is kept too",
+                comp.TargetingMode == BodyPartHeight.Undefined, comp.TargetingMode.ToString());
+
+            comp.SetTargetingMode(BodyPartHeight.Bottom);
+            comp.OnUndrafted(keep: true);
+            HeightTargetingUtility.Reset(comp.Pawn);
+            comp.OnDrafted(keep: true);
+            yield return Check("being downed clears a kept aim",
+                comp.TargetingMode == BodyPartHeight.Undefined, comp.TargetingMode.ToString());
         }
 
         /// <summary>CoveragePair must match the two-pass Coverage on real bodies, which relies on vanilla's height filter.</summary>

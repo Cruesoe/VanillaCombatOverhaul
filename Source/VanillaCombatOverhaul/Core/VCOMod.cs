@@ -47,6 +47,7 @@ namespace VanillaCombatOverhaul
         {
             base.WriteSettings();
             PatchOperationSettingGated.InvalidateSnapshot();
+            ProjectileSpeedUtility.Apply(Settings.projectileSpeedScale);
             ClearTextCache();
         }
 
@@ -158,6 +159,8 @@ namespace VanillaCombatOverhaul
                 Toggle(l, "VCO_MeleeFlanking", ref s.enableMeleeFlanking,
                        requirementKey: s.enableDirectionalDamage ? null : "VCO_RequiresDirectionalDamage");
                 Toggle(l, "VCO_HeightTargeting", ref s.enableHeightTargeting);
+                Toggle(l, "VCO_KeepAimBetweenDrafts", ref s.keepAimBetweenDrafts,
+                       requirementKey: s.enableHeightTargeting ? null : "VCO_RequiresHeightTargeting");
                 Toggle(l, "VCO_DeathOnDowned", ref s.deathOnDowned);
             }
 
@@ -179,6 +182,7 @@ namespace VanillaCombatOverhaul
                 Toggle(l, "VCO_Evasion", ref s.enableEvasion);
                 Toggle(l, "VCO_FiringArc", ref s.enableFiringArc);
                 Toggle(l, "VCO_MovedTargetMisses", ref s.enableMovedTargetMisses);
+                s.projectileSpeedScale = Slider(l, "VCO_ProjectileSpeedScale", s.projectileSpeedScale, 0.5f, 2f, 0.05f, "0.00");
                 Toggle(l, "VCO_VisibleTracers", ref s.enableVisibleTracers);
                 var otherMod = RulesOfEngagementCompat.Active ? "VCO_HandledByRulesOfEngagement" : null;
                 Toggle(l, "VCO_RunAndGun", ref s.enableRunAndGun, requirementKey: otherMod);

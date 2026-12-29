@@ -11,6 +11,7 @@ game's familiar systems and broad mod compatibility.
 - Stronger influence from shooting skill, weather, movement, and distance.
 - More natural missed-shot spread and visible projectile trails.
 - Bullets in flight no longer follow targets that have moved out of sight.
+- Adjustable projectile speed.
 - Selectable fire modes for drafted shooters: Precision, Short Burst, Suppression, or Auto by distance.
 - Run and gun: shooters fire on the move instead of stopping.
 - Suppression: incoming fire makes pawns aim worse and slower, and pins them flat in cover; cover between a pawn and the shooter reduces it.
