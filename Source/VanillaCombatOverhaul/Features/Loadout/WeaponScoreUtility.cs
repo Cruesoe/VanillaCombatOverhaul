@@ -89,10 +89,54 @@ namespace VanillaCombatOverhaul
 
         public static float MeleeScore(Thing weapon)
         {
-            var dps = weapon.GetStatValue(StatDefOf.MeleeWeapon_AverageDPS, true, StatCacheTicks);
             var penetrationDef = MeleePenetrationStat;
+            // The game includes the holder's own melee modifiers in an equipped weapon's stats, but a weapon on the ground has none.
+            var holder = (weapon.ParentHolder as Pawn_EquipmentTracker)?.pawn;
+            if (holder != null)
+            {
+                var heldDps = weapon.GetStatValue(StatDefOf.MeleeWeapon_AverageDPS);
+                var heldPenetration = penetrationDef == null ? 0f : weapon.GetStatValue(penetrationDef);
+                return MeleeScore(
+                    WithoutHolder(heldDps, AverageDps(weapon, holder), AverageDps(weapon, null)),
+                    WithoutHolder(heldPenetration, AveragePenetration(weapon, holder), AveragePenetration(weapon, null)));
+            }
+            var dps = weapon.GetStatValue(StatDefOf.MeleeWeapon_AverageDPS, true, StatCacheTicks);
             var penetration = penetrationDef == null ? 0f : weapon.GetStatValue(penetrationDef, true, StatCacheTicks);
-            return dps * (1f + Mathf.Max(0f, penetration));
+            return MeleeScore(dps, penetration);
+        }
+
+        private static float MeleeScore(float dps, float penetration) => dps * (1f + Mathf.Max(0f, penetration));
+
+        /// <summary>Rescales a held weapon's stat to what it would be on the ground, keeping any other mod's changes to the stat.</summary>
+        public static float WithoutHolder(float stat, float heldAverage, float unheldAverage) =>
+            heldAverage > 0f ? stat * unheldAverage / heldAverage : unheldAverage;
+
+        private static float AverageDps(Thing weapon, Pawn holder)
+        {
+            var cooldown = MeleeAverage(weapon, holder, v => v.verbProps.AdjustedCooldown(v.tool, holder, weapon));
+            return cooldown <= 0f
+                ? 0f
+                : MeleeAverage(weapon, holder, v => v.verbProps.AdjustedMeleeDamageAmount(v.tool, holder, weapon, null)) / cooldown;
+        }
+
+        private static float AveragePenetration(Thing weapon, Pawn holder) =>
+            MeleeAverage(weapon, holder, v => v.verbProps.AdjustedArmorPenetration(v.tool, holder, weapon, null));
+
+        private static float MeleeAverage(Thing weapon, Pawn holder, Func<VerbUtility.VerbPropertiesWithSource, float> value)
+        {
+            var total = 0f;
+            var totalWeight = 0f;
+            foreach (var verb in VerbUtility.GetAllVerbProperties(weapon.def.Verbs, weapon.def.tools))
+            {
+                if (!verb.verbProps.IsMeleeAttack)
+                {
+                    continue;
+                }
+                var weight = verb.verbProps.AdjustedMeleeSelectionWeight(verb.tool, holder, weapon, null, false);
+                total += weight * value(verb);
+                totalWeight += weight;
+            }
+            return totalWeight > 0f ? total / totalWeight : 0f;
         }
 
         public static float RangedScore(float damage, int burst, float cycleSeconds,

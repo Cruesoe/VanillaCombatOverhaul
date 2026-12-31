@@ -41,6 +41,8 @@ namespace VanillaCombatOverhaul
                 WeaponScoreUtility.IsUpgrade(100f, 60f, 1.10f, false), "policy takes priority"));
             results.Add(Check("a weaker allowed weapon is never an upgrade",
                 !WeaponScoreUtility.IsUpgrade(100f, 90f, 1.10f, true), "90 < 110"));
+            results.Add(Check("a held weapon scores without its holder's modifiers",
+                Approx(WeaponScoreUtility.WithoutHolder(6f, 5f, 10f), 12f), "6 * 10 / 5 = 12"));
             return results;
         }
 
